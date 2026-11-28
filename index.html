@@ -209,6 +209,13 @@ footer.sig b{color:var(--gold)}
   html{scroll-behavior:auto}
 }
 
+/* ---------- AI assistant (Gemini) ---------- */
+.ai-scene{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:.6rem .8rem;margin-bottom:.5rem}
+.ai-scene b{display:block;margin-bottom:.15rem}
+.ai-badge{display:inline-flex;align-items:center;gap:.4rem;font-weight:700}
+.ai-badge i{width:8px;height:8px;border-radius:50%;background:var(--bad);flex:0 0 8px}
+.ai-badge.on i{background:var(--ok)}
+
 /* ---------- Responsive ---------- */
 .hamb{display:none}
 @media (max-width:1020px){ .g4{grid-template-columns:repeat(2,1fr)} .g3{grid-template-columns:repeat(2,1fr)} .studio-wrap{grid-template-columns:1fr} .stage-box{position:static} }
@@ -434,6 +441,23 @@ footer.sig b{color:var(--gold)}
           </div>
 
           <div class="card" style="margin-top:1rem" data-reveal="left">
+            <h3>المساعد الذكي (Gemini)</h3>
+            <p class="small muted">يولّد المشاهد من فكرتك ويطبّق التغييرات حسب طلبك — يحتاج مفتاح Gemini مجانياً يُدخل مرة واحدة من <button class="btn ghost" style="min-height:2rem;padding:.15rem .6rem" onclick="go('settings')">الإعدادات</button><br>
+            <span id="aiStatus" class="ai-badge"><i></i><span>جارٍ التحقق من المفتاح…</span></span></p>
+            <div class="field"><label for="aiIdea">توليد مشاهد من فكرة الدرس</label>
+            <textarea id="aiIdea" rows="2" placeholder="مثال: درس الكسور للسنة الثالثة — النصف والربع بأمثلة من الحياة اليومية"></textarea></div>
+            <button class="btn teal block" id="aiGenBtn" onclick="aiGenerateScenes()">توليد المشاهد بالذكاء الاصطناعي</button>
+            <div id="aiGenOut" style="margin-top:.7rem"></div>
+            <div class="divider">تغيير حسب الطلب</div>
+            <div class="field"><label for="aiReq">اكتب التغيير الذي تريده بالعربية</label>
+            <input id="aiReq" placeholder="مثال: اجعل العنوان أقصر، أو اقترح نمطاً بصرياً دافئاً، أو أعد صياغة نص المشهد الثاني"></div>
+            <button class="btn block" id="aiChgBtn" onclick="aiRequestChange()">طلب التغيير</button>
+            <div id="aiChgOut" style="margin-top:.7rem"></div>
+            <div id="aiUndoRow" class="hidden" style="margin-top:.6rem"><button class="btn ghost block" onclick="aiUndo()">تراجع — استعادة المحتوى السابق لآخر تغيير ذكي</button></div>
+            <p class="small muted" style="margin-top:.6rem">كل اقتراح من المساعد يُعرض عليك أولاً ولا يُطبَّق إلا بموافقتك، وما يُطبَّق يُحفظ تلقائياً. المساعد يغيّر محتوى الاستوديو فقط: المشاهد والنصوص والألوان والعناوين — أما تغيير بنية التطبيق نفسه فيتم عبر النشر من GitHub. وبلا مفتاح يبقى كل شيء يعمل كما هو بالمشاهد اليدوية والبرومبت القواعدي.</p>
+          </div>
+
+          <div class="card" style="margin-top:1rem" data-reveal="left">
             <h3>البرومبت الاحترافي وأمر التثبيت</h3>
             <p class="small muted">لتنفيذ الفيديو بدقة كاملة عبر وكيل برمجة (Claude Code / Cursor / Antigravity…): ثبّت المهارة ثم الصق البرومبت.</p>
             <code class="cmd" id="installCmd"></code>
@@ -458,6 +482,8 @@ footer.sig b{color:var(--gold)}
             <div class="row"><button class="btn grow" onclick="saveProject()">حفظ في «مشاريعي»</button>
             <button class="btn ghost" onclick="exportProjectJSON()">تصدير JSON</button>
             <label class="btn ghost" style="margin:0">استيراد JSON<input type="file" accept=".json,application/json" class="hidden" onchange="importProjectJSON(this)"></label></div>
+            <div class="row" style="margin-top:.6rem"><button class="btn teal grow" onclick="askNewProject()">بدء عمل جديد</button></div>
+            <p class="small muted" style="margin-top:.5rem">«بدء عمل جديد» يحفظ عملك الحالي في «مشاريعي» أولاً ثم يفرّغ المنشئ لعمل آخر — وهكذا تحتفظ بكل أعمالك وتستأنف أيّاً منها متى شئت من صفحة «مشاريعي».</p>
           </div>
         </div>
       </div>
@@ -467,6 +493,15 @@ footer.sig b{color:var(--gold)}
     <div class="page" id="page-projects">
       <h2 style="font-size:1.5rem">مشاريعي</h2>
       <p class="muted">كل مشاريعك محفوظة تلقائياً على هذا الجهاز وتُستعاد كاملة عند إعادة فتح الاستوديو. ويمكنك أيضاً تصدير أي مشروع JSON من «منشئ الفيديو» لنقله إلى جهاز آخر، أو الاحتفاظ بالفيديو المُصدَّر.</p>
+      <div class="card" style="margin-bottom:1rem" data-reveal>
+        <h3>كيف تحتفظ بعملك ثم تبدأ عملاً آخر؟</h3>
+        <ol class="kbd-steps">
+          <li>من «منشئ الفيديو» اضغط <b>«بدء عمل جديد»</b> — فيُحفظ عملك الحالي هنا تلقائياً قبل أن يفرّغ المنشئ (أو اضغط «حفظ في مشاريعي» إن أردت الحفظ فقط دون بدء جديد).</li>
+          <li>ابنِ عملك الجديد في المنشئ الفارغ، واحفظه بالطريقة نفسها — وهكذا تتراكم أعمالك هنا واحداً بعد آخر دون أن يضيع أيٌّ منها.</li>
+          <li>لاستئناف أي عمل سابق اضغط <b>«فتح في المنشئ»</b> على بطاقته بالأسفل.</li>
+        </ol>
+        <button class="btn" onclick="askNewProject()">بدء عمل جديد الآن</button>
+      </div>
       <div class="grid g3" id="projectsGrid"></div>
     </div>
 
@@ -540,6 +575,29 @@ footer.sig b{color:var(--gold)}
           <button class="btn ghost" onclick="exportAllData()">تصدير كل المشاريع JSON</button></div>
           <p class="small muted" style="margin-top:.6rem">يبقى تصدير JSON متاحاً لنقل العمل بين أجهزتك، أما الحفظ اليومي فتلقائي ودائم على هذا الجهاز.</p>
         </div>
+      </div>
+      <div class="card" style="margin-top:1rem" data-reveal>
+        <h3>المساعد الذكي (Gemini)</h3>
+        <p class="small muted">اربط مفتاح Gemini مجانياً من Google AI Studio ليصبح في الاستوديو مساعد ذكي حقيقي: يولّد المشاهد من فكرة درسك، ويطبّق التغييرات حسب طلبك (عنوان أقصر، لوحة ألوان دافئة، إعادة صياغة…) — وكل تغيير يُعرض عليك للموافقة قبل تطبيقه. المفتاح يُحفظ على هذا الجهاز فقط، ولا يُرسَل إلا إلى Google Gemini عند استعمال المساعد، ولا يُضمَّن في النسخ الاحتياطية المحلية ولا في أي ملف نسخ احتياطي تصدّره.</p>
+        <div class="field"><label for="aiKey">مفتاح Gemini API</label>
+          <div class="pwd-wrap"><input id="aiKey" type="password" autocomplete="off" placeholder="الصق مفتاحك هنا (يبدأ عادة بـ AIza)">
+          <button type="button" class="pwd-eye" onclick="togglePwd('aiKey',this)" aria-label="إظهار المفتاح">إظهار</button></div>
+        </div>
+        <div class="row">
+          <button class="btn" onclick="saveAiKey()">حفظ المفتاح</button>
+          <button class="btn ghost" id="aiTestBtn" onclick="testAiKey()">اختبار الاتصال</button>
+          <button class="btn rose" onclick="deleteAiKey()">حذف المفتاح</button>
+          <span class="tag gold" id="aiUses">استعمالات المساعد على هذا الجهاز: 0</span>
+        </div>
+        <div id="aiKeyMsg" style="margin-top:.6rem"></div>
+        <h4 style="margin:.9rem 0 .3rem">كيف تحصل على مفتاح مجاني في دقيقتين؟</h4>
+        <ol class="kbd-steps">
+          <li>افتح <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a> وسجّل الدخول بحساب Google — مجاني تماماً وبلا بطاقة بنكية.</li>
+          <li>اضغط <b dir="ltr">Create API key</b> (إنشاء مفتاح API) ثم انسخ المفتاح الذي يظهر.</li>
+          <li>الصقه في الحقل أعلاه، واضغط «حفظ المفتاح» ثم «اختبار الاتصال» — وبعدها تجد المساعد جاهزاً في «منشئ الفيديو».</li>
+        </ol>
+        <div class="err">تنبيه مهم: مفتاحك سرّي ككلمة المرور — لا ترسله لأي أحد، ولا تلصقه في أي محادثة أو رسالة؛ مكانه الوحيد هو هذا الحقل على جهازك.</div>
+        <p class="small muted">ملاحظة: المساعد يغيّر محتوى الاستوديو (المشاهد والنصوص والألوان والعناوين)، أما تغيير بنية التطبيق نفسه أو إضافة أقسام جديدة فيتم عبر النشر من GitHub. وبلا مفتاح يبقى كل شيء في الاستوديو يعمل كما هو.</p>
       </div>
     </div>
 
@@ -791,9 +849,9 @@ function go(p){
   var pg=$('page-'+p); if(pg)pg.classList.add('on');
   document.querySelectorAll('.navbtn').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-page')===p)});
   $('sidebar').classList.remove('open');
-  if(p==='studio'){buildPrompt();renderScenes();renderTimeline();drawFrame(performance.now())}
+  if(p==='studio'){buildPrompt();renderScenes();renderTimeline();drawFrame(performance.now());refreshAiUI()}
   if(p==='members')renderMembers();
-  if(p==='settings'){renderBackups();renderAccInfo()}
+  if(p==='settings'){renderBackups();renderAccInfo();refreshAiUI()}
   window.scrollTo({top:0});
   bindReveals();
 }
@@ -880,9 +938,15 @@ function renderScenes(){
     '<div class="row" style="justify-content:space-between"><b>مشهد '+(i+1)+'</b><span class="row"><button class="btn ghost" onclick="moveScene('+i+',-1)">↑</button><button class="btn ghost" onclick="moveScene('+i+',1)">↓</button><button class="btn ghost" onclick="delScene('+i+')">حذف</button></span></div>'+
     '<div class="field"><label>العنوان</label><input value="'+esc(sc.title)+'" oninput="state.scenes['+i+'].title=this.value;syncSceneUI()"></div>'+
     '<div class="field"><label>نص الشرح / التعليق</label><textarea rows="2" oninput="state.scenes['+i+'].text=this.value;syncSceneUI()">'+esc(sc.text)+'</textarea></div>'+
-    '<div class="field" style="margin:0"><label>المدة (ثوانٍ): <span>'+sc.dur+'</span></label><input type="range" min="3" max="15" step="1" value="'+sc.dur+'" style="width:100%" oninput="state.scenes['+i+'].dur=+this.value;this.previousElementSibling.querySelector(\'span\').textContent=this.value;syncSceneUI()"></div></div>';
+    '<div class="field" style="margin:0"><label>المدة (ثوانٍ): <span>'+sc.dur+'</span></label><input type="range" min="3" max="15" step="1" value="'+sc.dur+'" style="width:100%" oninput="state.scenes['+i+'].dur=+this.value;this.previousElementSibling.querySelector(\'span\').textContent=this.value;syncSceneUI()"></div>'+
+    '<div class="field" style="margin:.5rem 0 0"><label>النمط البصري لهذا المشهد</label><select onchange="state.scenes['+i+'].style=this.value||undefined;syncSceneUI()">'+styleOptions(sc.style)+'</select></div></div>';
   }).join('');
 }
+function styleOptions(sel){
+  var opts=[['','نمط الفيديو العام'],['board','سبورة بيضاء'],['night','ليلي سينمائي'],['paper','قصاصات ورق'],['water','ألوان مائية'],['chalk','طباشير على سبورة خضراء']];
+  return opts.map(function(o){return '<option value="'+o[0]+'"'+(o[0]===(sel||'')?' selected':'')+'>'+o[1]+'</option>'}).join('');
+}
+function styleName(k){return {board:'سبورة بيضاء',night:'ليلي سينمائي',paper:'قصاصات ورق',water:'ألوان مائية',chalk:'طباشير على سبورة خضراء'}[k]||'نمط الفيديو العام'}
 function syncSceneUI(){renderTimeline();$('statScenes').textContent=state.scenes.length;touch()}
 function addScene(){state.scenes.push({title:'مشهد جديد',text:'اكتب نص الشرح هنا…',dur:5});renderScenes();syncSceneUI()}
 function delScene(i){if(state.scenes.length<=1)return toast('يجب أن يبقى مشهد واحد على الأقل');state.scenes.splice(i,1);if(state.sceneIdx>=state.scenes.length)state.sceneIdx=0;renderScenes();syncSceneUI()}
@@ -931,9 +995,10 @@ var STYLES={
 };
 function drawFrame(now){
   if(!ctx)return;
-  var st=STYLES[$('pStyle').value]||STYLES.board;
   var W=cv.width,H=cv.height;
   var sc=state.scenes[state.sceneIdx]||state.scenes[0];
+  var styleKey=(sc&&sc.style&&STYLES[sc.style])?sc.style:$('pStyle').value;
+  var st=STYLES[styleKey]||STYLES.board;
   var elapsed=state.playing?(now-state.sceneStart)/1000:2.2;
   var speed=+$('pSpeed').value; elapsed*=speed;
   var prog=Math.min(1,elapsed/Math.max(1,sc.dur));
@@ -947,7 +1012,7 @@ function drawFrame(now){
     ctx.fillStyle=i%2?st.shape:st.accent;ctx.fill();
   }
   ctx.restore();
-  if($('pStyle').value==='night'){ctx.fillStyle='rgba(255,255,255,.75)';for(var j=0;j<40;j++){var sx=(j*97)%W,sy=(j*57)%(H*.5);ctx.fillRect(sx,sy,2,2)}}
+  if(styleKey==='night'){ctx.fillStyle='rgba(255,255,255,.75)';for(var j=0;j<40;j++){var sx=(j*97)%W,sy=(j*57)%(H*.5);ctx.fillRect(sx,sy,2,2)}}
   /* header */
   ctx.textAlign='center';ctx.direction='rtl';
   ctx.fillStyle=st.accent;ctx.font='700 '+Math.round(H*.045)+'px Cairo';
@@ -1104,6 +1169,21 @@ function saveProject(){
   state.projects.unshift(p);renderProjects();renderDash();touch();
   toast('تم حفظ المشروع في «مشاريعي» — محفوظ تلقائياً على هذا الجهاز');
 }
+function askNewProject(){
+  $('modalRoot').innerHTML='<div class="modal"><div class="box"><h3>بدء عمل جديد</h3>'+
+  '<p>عملك الحالي («'+esc(gv('pTitle')||'بدون عنوان')+'») لن يضيع: اختر «حفظ وبدء جديد» فيُحفظ في «مشاريعي» — وتجده هناك متى شئت لفتحه من جديد — ثم يبدأ المنشئ فارغاً لعمل آخر. وهكذا مع كل عمل جديد.</p>'+
+  '<div class="row"><button class="btn" onclick="newProject(true)">حفظ العمل الحالي وبدء جديد</button><button class="btn ghost" onclick="newProject(false)">بدء جديد دون حفظ</button><button class="btn ghost" onclick="closeModal()">إلغاء</button></div></div></div>';
+}
+function newProject(save){
+  closeModal();
+  if(save){var p=projectData();p.id=Date.now();state.projects.unshift(p)}
+  setV('pTitle','فيديو تعليمي جديد');
+  state.scenes=[{title:'مشهد افتتاحي',text:'اكتب نص الشرح هنا…',dur:5}];
+  state.sceneIdx=0;
+  renderProjects();renderDash();renderScenes();renderTimeline();onSkillChange();applyRatio();touch();
+  go('studio');
+  toast(save?'حُفظ عملك في «مشاريعي» وبدأ عمل جديد فارغ':'بدأ عمل جديد فارغ');
+}
 function renderProjects(){
   $('statProjects').textContent=state.projects.length;
   $('projectsGrid').innerHTML=state.projects.length?state.projects.map(function(p,i){
@@ -1131,6 +1211,187 @@ function importProjectJSON(input){
   r.readAsText(f);input.value='';
 }
 
+/* ================= AI assistant (Gemini) =================
+   The key lives in its own localStorage entry (AI_LS), separate from the
+   autosave snapshot and the local backups, and is never included in any
+   exported JSON file. It is sent only to Google Gemini. */
+var AI_LS='animStudio.ai.v1';
+function aiLoad(){try{var o=JSON.parse(localStorage.getItem(AI_LS)||'{}');return o&&typeof o==='object'?o:{}}catch(e){return{}}}
+function aiStore(o){try{localStorage.setItem(AI_LS,JSON.stringify(o))}catch(e){}}
+function aiKey(){return (aiLoad().key||'').trim()}
+function aiSetMsg(html,ok){var m=$('aiKeyMsg');if(m)m.innerHTML=html?('<div class="'+(ok?'okmsg':'err')+'">'+html+'</div>'):''}
+function refreshAiUI(){
+  var o=aiLoad(),has=!!(o.key&&String(o.key).trim());
+  var st=$('aiStatus');
+  if(st){st.className='ai-badge'+(has?' on':'');var sp=st.querySelector('span');if(sp)sp.textContent=has?'المفتاح مربوط — المساعد جاهز':'لا مفتاح بعد — أضفه من الإعدادات'}
+  var uses=$('aiUses'); if(uses)uses.textContent='استعمالات المساعد على هذا الجهاز: '+(o.uses||0);
+  var kf=$('aiKey'); if(kf&&document.activeElement!==kf)kf.value=has?o.key:'';
+  var ur=$('aiUndoRow'); if(ur)ur.classList.toggle('hidden',!o.undo);
+}
+function saveAiKey(){
+  var v=($('aiKey').value||'').trim();
+  if(v.length<20){aiSetMsg('يبدو أن المفتاح ناقص — انسخه كاملاً من Google AI Studio ثم الصقه هنا.',false);return}
+  var o=aiLoad();o.key=v;aiStore(o);refreshAiUI();
+  aiSetMsg('تم حفظ المفتاح على هذا الجهاز فقط. جرّب الآن «اختبار الاتصال».',true);
+}
+function deleteAiKey(){
+  var o=aiLoad();delete o.key;aiStore(o);
+  if($('aiKey'))$('aiKey').value='';
+  refreshAiUI();aiSetMsg('تم حذف المفتاح من هذا الجهاز — لن يعمل المساعد حتى تُدخل مفتاحاً جديداً، وبقية الاستوديو يعمل كما هو.',true);
+}
+function geminiAsk(prompt){
+  var key=aiKey();
+  if(!key)return Promise.reject(new Error('nokey'));
+  var models=['gemini-2.0-flash','gemini-1.5-flash'];
+  function attempt(i){
+    return fetch('https://generativelanguage.googleapis.com/v1beta/models/'+models[i]+':generateContent?key='+encodeURIComponent(key),{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{temperature:0.7,responseMimeType:'application/json'}})
+    }).then(function(r){
+      return r.json().then(function(j){
+        if(!r.ok){
+          var msg=(j&&j.error&&j.error.message)||('خطأ HTTP '+r.status);
+          if((r.status===404||/not found/i.test(msg))&&i<models.length-1)return attempt(i+1);
+          throw new Error(msg);
+        }
+        var parts=(j&&j.candidates&&j.candidates[0]&&j.candidates[0].content&&j.candidates[0].content.parts)||[];
+        var txt=parts.map(function(p){return p.text||''}).join('');
+        if(!txt)throw new Error('وصل ردّ فارغ من Gemini — أعد المحاولة.');
+        return txt;
+      });
+    });
+  }
+  return attempt(0).then(function(txt){
+    var o=aiLoad();o.uses=(o.uses||0)+1;aiStore(o);refreshAiUI();
+    return txt;
+  });
+}
+function parseAiJSON(txt){
+  var t=String(txt).trim().replace(/^```(?:json)?/i,'').replace(/```\s*$/,'').trim();
+  var a=t.indexOf('{'),b=t.lastIndexOf('}');
+  if(a>=0&&b>a)t=t.slice(a,b+1);
+  return JSON.parse(t);
+}
+function aiErr(boxId,e){
+  var box=$(boxId);if(!box)return;
+  var msg=(e&&e.message==='nokey')?'أضف مفتاح Gemini المجاني أولاً من «الإعدادات».':('تعذّر الاتصال بـ Gemini: '+((e&&e.message)||e)+' — تحقق من صحة المفتاح ومن اتصال الإنترنت ثم أعد المحاولة.');
+  box.innerHTML='<div class="err">'+esc(msg)+'</div>';
+}
+function aiNeedKey(){toast('أضف مفتاح Gemini المجاني أولاً من «الإعدادات»');go('settings')}
+function testAiKey(){
+  var v=($('aiKey').value||'').trim();
+  if(!v){aiSetMsg('الصق المفتاح في الحقل أولاً ثم اختبره.',false);return}
+  var o=aiLoad();o.key=v;aiStore(o);refreshAiUI();
+  var btn=$('aiTestBtn');btn.disabled=true;btn.textContent='جارٍ الاختبار…';
+  geminiAsk('أعد JSON فقط بهذا الشكل: {"ok":true}').then(function(txt){
+    parseAiJSON(txt);
+    aiSetMsg('نجح الاتصال — مفتاحك يعمل، والمساعد الذكي جاهز في «منشئ الفيديو».',true);
+  }).catch(function(e){
+    aiSetMsg('فشل الاتصال: '+esc((e&&e.message)||e)+' — تأكد أن المفتاح صحيح وكامل وأنه من Google AI Studio.',false);
+  }).then(function(){btn.disabled=false;btn.textContent='اختبار الاتصال'});
+}
+/* ---- undo of the last applied AI change ---- */
+function studioState(){return {title:gv('pTitle'),cat:gv('pCat'),field:gv('pField'),style:gv('pStyle'),scenes:JSON.parse(JSON.stringify(state.scenes))}}
+function saveAiUndo(){var o=aiLoad();o.undo=studioState();aiStore(o);refreshAiUI()}
+function aiUndo(){
+  var o=aiLoad();
+  if(!o.undo)return toast('لا يوجد تغيير ذكي سابق للتراجع عنه');
+  var u=o.undo;delete o.undo;aiStore(o);
+  setV('pTitle',u.title);setV('pCat',u.cat);setV('pField',u.field);setV('pStyle',u.style);
+  state.scenes=u.scenes;state.sceneIdx=0;
+  renderScenes();syncSceneUI();refreshAiUI();
+  toast('تمت استعادة المحتوى السابق لآخر تغيير ذكي');
+}
+/* ---- (أ) scene generation from an idea ---- */
+var aiPendingScenes=null,aiPendingPrompt='';
+function cleanAiScenes(list){
+  return (list||[]).map(function(s){return {
+    title:String(s.title||'مشهد').slice(0,80),
+    text:String(s.text||'').slice(0,300),
+    dur:Math.min(15,Math.max(3,parseInt(s.dur,10)||5)),
+    style:(s.style&&STYLES[s.style])?s.style:undefined
+  }}).filter(function(s){return s.text||s.title});
+}
+function aiGenerateScenes(){
+  if(!aiKey())return aiNeedKey();
+  var idea=($('aiIdea').value||'').trim();
+  if(idea.length<4)return toast('اكتب فكرة الدرس أولاً');
+  var btn=$('aiGenBtn');btn.disabled=true;btn.textContent='جارٍ توليد المشاهد…';
+  var prompt='أنت مساعد أستاذ تعليم ابتدائي جزائري. حوّل فكرة الدرس التالية إلى مشاهد فيديو أنيميشن تعليمي بالعربية الفصحى البسيطة المناسبة لأطفال الطور الابتدائي.\n'+
+  'الفكرة: '+idea+'\nالفئة: '+gv('pCat')+' | المجال: '+gv('pField')+'\n'+
+  'أعد JSON فقط بهذا الشكل دون أي نص إضافي: {"scenes":[{"title":"عنوان قصير جذاب","text":"نص شرح من جملة أو جملتين","dur":5,"style":"board"}],"prompt":"برومبت احترافي واحد جاهز للنسخ يصف الفيديو كاملاً"}\n'+
+  'عدد المشاهد بين 3 و6، أولها ترحيبي وآخرها ختامي مشجّع. قيمة style واحدة من: board (سبورة بيضاء)، night (ليلي سينمائي)، paper (قصاصات ورق)، water (ألوان مائية)، chalk (طباشير). قيمة dur بين 4 و10.';
+  geminiAsk(prompt).then(function(txt){
+    var data=parseAiJSON(txt);
+    var scenes=cleanAiScenes(data.scenes);
+    if(!scenes.length)throw new Error('لم تصل مشاهد صالحة من المساعد — أعد المحاولة');
+    aiPendingScenes=scenes;aiPendingPrompt=String(data.prompt||'');
+    renderAiGenPreview();
+    toast('وصلت المشاهد — راجعها ثم وافق على إدخالها');
+  }).catch(function(e){aiErr('aiGenOut',e)})
+  .then(function(){btn.disabled=false;btn.textContent='توليد المشاهد بالذكاء الاصطناعي'});
+}
+function renderAiGenPreview(){
+  var box=$('aiGenOut');if(!box||!aiPendingScenes)return;
+  box.innerHTML='<div class="okmsg">اقتراح المساعد — لن يدخل المنشئ إلا بموافقتك:</div>'+
+  aiPendingScenes.map(function(s,i){return '<div class="ai-scene"><b>'+(i+1)+'. '+esc(s.title)+'</b><span class="small">'+esc(s.text)+'</span><div class="small muted">المدة: '+s.dur+' ثا • النمط البصري: '+styleName(s.style)+'</div></div>'}).join('')+
+  (aiPendingPrompt?'<div class="field"><label for="aiPromptOut">البرومبت الاحترافي المرافق</label><textarea id="aiPromptOut" rows="3" readonly>'+esc(aiPendingPrompt)+'</textarea></div><div class="row"><button class="btn ghost" onclick="copyText(document.getElementById(\'aiPromptOut\').value,\'تم نسخ البرومبت\')">نسخ البرومبت</button></div>':'')+
+  '<div class="row" style="margin-top:.6rem"><button class="btn grow" onclick="applyAiScenes(true)">استبدال مشاهدي بهذه</button><button class="btn ghost" onclick="applyAiScenes(false)">إضافتها بعد الحالية</button><button class="btn ghost" onclick="discardAiScenes()">تجاهل</button></div>';
+}
+function applyAiScenes(replace){
+  if(!aiPendingScenes)return;
+  saveAiUndo();
+  state.scenes=replace?aiPendingScenes:state.scenes.concat(aiPendingScenes);
+  state.sceneIdx=0;aiPendingScenes=null;aiPendingPrompt='';
+  $('aiGenOut').innerHTML='';
+  renderScenes();syncSceneUI();refreshAiUI();
+  toast('تم إدخال المشاهد في المنشئ وحفظها تلقائياً');
+}
+function discardAiScenes(){aiPendingScenes=null;aiPendingPrompt='';$('aiGenOut').innerHTML='';toast('تم تجاهل اقتراح المساعد')}
+/* ---- (ب) change on request ---- */
+var aiPendingChange=null;
+function aiRequestChange(){
+  if(!aiKey())return aiNeedKey();
+  var req=($('aiReq').value||'').trim();
+  if(req.length<3)return toast('اكتب طلب التغيير أولاً');
+  var btn=$('aiChgBtn');btn.disabled=true;btn.textContent='جارٍ تنفيذ الطلب…';
+  var prompt='أنت مساعد ذكي داخل استوديو أنيميشن تعليمي. هذا هو المحتوى الحالي بصيغة JSON:\n'+JSON.stringify(studioState())+'\n'+
+  'طلب الأستاذ: '+req+'\n'+
+  'طبّق الطلب على المحتوى، وأعد JSON فقط يحتوي الحقول المعدَّلة فقط من بين: "title" (عنوان الفيديو)، "style" (النمط البصري العام — واحد من board/night/paper/water/chalk)، "scenes" (القائمة الكاملة بالمشاهد بعد التعديل، كل مشهد: title وtext وdur وstyle اختياري)، إضافة إلى حقل "note" يشرح باختصار بالعربية ما تغيّر. لا تُعد الحقول التي لم تتغيّر، ولا تكتب أي نص خارج JSON.';
+  geminiAsk(prompt).then(function(txt){
+    var data=parseAiJSON(txt);
+    aiPendingChange=data;
+    renderAiChangePreview(data);
+    toast('وصل اقتراح التغيير — راجعه ثم طبّقه');
+  }).catch(function(e){aiErr('aiChgOut',e)})
+  .then(function(){btn.disabled=false;btn.textContent='طلب التغيير'});
+}
+function renderAiChangePreview(d){
+  var box=$('aiChgOut');if(!box)return;
+  var parts=[];
+  if(d.note)parts.push('<div class="okmsg">'+esc(d.note)+'</div>');
+  if(d.title)parts.push('<p><b>العنوان الجديد:</b> '+esc(d.title)+'</p>');
+  if(d.style&&STYLES[d.style])parts.push('<p><b>النمط البصري العام الجديد:</b> '+styleName(d.style)+'</p>');
+  if(d.scenes&&d.scenes.length){
+    var cs=cleanAiScenes(d.scenes);
+    parts.push('<p><b>المشاهد بعد التعديل ('+cs.length+'):</b></p>'+cs.map(function(s,i){return '<div class="ai-scene"><b>'+(i+1)+'. '+esc(s.title)+'</b><span class="small">'+esc(s.text)+'</span><div class="small muted">المدة: '+s.dur+' ثا • النمط: '+styleName(s.style)+'</div></div>'}).join(''));
+  }
+  if(!d.title&&!d.style&&!(d.scenes&&d.scenes.length))parts.push('<p class="muted">لم يقترح المساعد تغييراً ملموساً — جرّب صياغة أوضح لطلبك.</p>');
+  parts.push('<div class="row" style="margin-top:.5rem"><button class="btn grow" onclick="applyAiChange()">تطبيق التغيير</button><button class="btn ghost" onclick="discardAiChange()">تجاهل</button></div>');
+  box.innerHTML=parts.join('');
+}
+function applyAiChange(){
+  var d=aiPendingChange;if(!d)return;
+  saveAiUndo();
+  if(d.title)setV('pTitle',String(d.title).slice(0,120));
+  if(d.style&&STYLES[d.style])setV('pStyle',d.style);
+  if(d.scenes&&d.scenes.length){state.scenes=cleanAiScenes(d.scenes);state.sceneIdx=0;renderScenes()}
+  aiPendingChange=null;$('aiChgOut').innerHTML='';
+  syncSceneUI();refreshAiUI();
+  toast('تم تطبيق التغيير وحفظه تلقائياً — وزر التراجع يعيد المحتوى السابق');
+}
+function discardAiChange(){aiPendingChange=null;$('aiChgOut').innerHTML='';toast('تم تجاهل اقتراح التغيير')}
+
 /* ================= Dashboard & members ================= */
 function renderDash(){
   $('statProjects').textContent=state.projects.length;
@@ -1155,7 +1416,7 @@ function renderAccInfo(){
   var u=state.user;if(!u)return;
   $('accInfo').innerHTML='<p><b>'+esc(u.name)+'</b><br><span class="muted small">'+esc(u.role)+(u.admin?' — المشرف':'')+'<br>'+esc(u.school||'')+'</span></p>';
 }
-function renderAll(){renderSkills();renderGH();renderAddons();renderProjects();renderDash();renderAccInfo();
+function renderAll(){renderSkills();renderGH();renderAddons();renderProjects();renderDash();renderAccInfo();refreshAiUI();
   var sel=$('pSkill');sel.innerHTML=SKILLS.map(function(s){return '<option value="'+s.id+'">'+esc(s.name)+' — '+esc(s.ar)+'</option>'}).join('');
   sel.value=state.pendingSkill||'handdraw';onSkillChange();renderScenes();renderTimeline();
 }
