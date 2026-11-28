@@ -16,6 +16,15 @@
   --gold:#e8b84b; --gold2:#c9932b; --teal:#2ec4b6; --rose:#ef6f8f; --violet:#8b7fd4;
   --ok:#3ecf8e; --bad:#ff6b6b; --radius:14px;
   --shadow:0 10px 30px rgba(0,0,0,.35);
+  /* ---- Design system tokens (UI UX Pro Max style) ---- */
+  --sp-1:.5rem; --sp-2:.75rem; --sp-3:1rem; --sp-4:1.5rem; --sp-5:2rem; --sp-6:3rem;
+  --r-sm:8px; --r-md:12px; --r-lg:18px; --r-xl:26px;
+  --shadow-sm:0 2px 8px rgba(0,0,0,.18);
+  --ease-spring:cubic-bezier(.34,1.45,.44,1);
+  --ease-out:cubic-bezier(.22,.9,.28,1);
+  --ring:0 0 0 3px rgba(46,196,182,.45);
+  --font-ui:'Cairo',system-ui,sans-serif;
+  --font-quote:'Amiri',serif;
 }
 @media (prefers-color-scheme: light){
   :root{ --bg:#f4f1ea; --bg2:#ece7db; --card:#ffffff; --card2:#faf7f0; --ink:#1d2436; --muted:#5b6478; --line:#ddd5c2; --shadow:0 8px 24px rgba(60,50,20,.12); }
@@ -25,8 +34,10 @@ body.dark{ --bg:#0d1220; --bg2:#131a2e; --card:#182238; --card2:#1e2a47; --ink:#
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh}
-button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]),textarea{font-family:inherit;min-height:2.25rem}
+button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]),textarea{font-family:inherit;min-height:2.75rem}
 button{cursor:pointer}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.btn:focus-visible,.navbtn:focus-visible,.iconbtn:focus-visible{box-shadow:var(--ring)}
 a{color:var(--teal)}
 h1,h2,h3{margin:0 0 .5rem;line-height:1.35}
 p{margin:0 0 .6rem}
@@ -61,7 +72,7 @@ p{margin:0 0 .6rem}
 .okmsg{background:rgba(62,207,142,.12);border:1px solid var(--ok);color:var(--ok);border-radius:10px;padding:.55rem .8rem;font-size:.9rem;margin-bottom:.8rem}
 .pwd-wrap{position:relative}
 .pwd-wrap input{padding-left:2.6rem}
-.pwd-eye{position:absolute;left:.3rem;top:50%;transform:translateY(-50%);background:transparent;border:0;color:var(--muted);min-height:2rem;padding:.2rem .5rem}
+.pwd-eye{position:absolute;left:.3rem;top:50%;transform:translateY(-50%);background:transparent;border:0;color:var(--muted);min-height:2.75rem;padding:.2rem .5rem}
 .strength{height:7px;border-radius:99px;background:var(--bg2);overflow:hidden;margin-top:.35rem}
 .strength i{display:block;height:100%;width:0;background:var(--bad);transition:width .25s,background .25s}
 .divider{display:flex;align-items:center;gap:.7rem;color:var(--muted);font-size:.85rem;margin:1rem 0}
@@ -88,8 +99,8 @@ p{margin:0 0 .6rem}
 .topbar .clock span{color:var(--muted);font-weight:600;font-size:.88rem}
 .iconbtn{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:.45rem .7rem;font-weight:700;display:inline-flex;align-items:center;gap:.4rem}
 .page{display:none}
-.page.on{display:block;animation:fade .25s ease}
-@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.page.on{display:block;animation:pageIn .45s var(--ease-spring)}
+@keyframes pageIn{from{opacity:0;transform:translateY(10px) scale(.995)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion: reduce){.page.on{animation:none}}
 
 /* ---------- Cards & grids ---------- */
@@ -145,6 +156,58 @@ input[type="range"]{accent-color:var(--gold)}
 .kbd-steps li{margin-bottom:.5rem}
 footer.sig{text-align:center;color:var(--muted);font-size:.85rem;padding:1.4rem 1rem 0}
 footer.sig b{color:var(--gold)}
+
+/* ---------- Hero (original, 21st.dev style) ---------- */
+.auth-card{animation:pageIn .55s var(--ease-spring)}
+.hero{position:relative;overflow:hidden;border-radius:var(--r-xl);border:1px solid var(--line);
+  background:var(--card);padding:clamp(1.4rem,4vw,2.6rem);margin-bottom:1.2rem;isolation:isolate;
+  box-shadow:var(--shadow);animation:pageIn .6s var(--ease-out)}
+.hero::before{content:"";position:absolute;inset:-40%;z-index:-2;
+  background:
+   radial-gradient(420px 300px at 82% 18%, rgba(232,184,75,.28), transparent 62%),
+   radial-gradient(460px 340px at 12% 88%, rgba(46,196,182,.22), transparent 62%),
+   radial-gradient(380px 300px at 55% 112%, rgba(139,127,212,.20), transparent 62%);
+  animation:heroDrift 16s ease-in-out infinite alternate}
+@keyframes heroDrift{from{transform:translate3d(-2%,-1%,0) scale(1)}to{transform:translate3d(2%,2%,0) scale(1.06)}}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background-image:radial-gradient(rgba(127,140,170,.30) 1.2px, transparent 1.3px);
+  background-size:22px 22px;
+  -webkit-mask-image:linear-gradient(to bottom, black, transparent 78%);mask-image:linear-gradient(to bottom, black, transparent 78%);opacity:.5}
+.hero-badge{display:inline-flex;align-items:center;gap:.45rem;background:var(--bg2);border:1px solid var(--line);color:var(--muted);
+  border-radius:99px;padding:.3rem .85rem;font-size:.8rem;font-weight:800;min-height:2rem}
+.hero-badge i{width:8px;height:8px;border-radius:50%;background:var(--ok);flex:0 0 8px;animation:pulseDot 2s ease-in-out infinite}
+@keyframes pulseDot{0%,100%{opacity:1}50%{opacity:.35}}
+.hero-title{font-size:clamp(1.7rem,5.2vw,2.7rem);font-weight:900;line-height:1.55;margin:.9rem 0 .6rem;max-width:24ch}
+.hero-title .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.14em;margin-bottom:-.14em}
+.hero-title .w>span{display:inline-block;transform:translateY(115%);animation:wordUp .8s var(--ease-spring) forwards;animation-delay:var(--d,0ms)}
+@keyframes wordUp{to{transform:none}}
+.hero-title .hl{color:var(--gold)}
+.hero-sub{color:var(--muted);font-size:clamp(1rem,2.4vw,1.12rem);max-width:58ch;line-height:1.9}
+.hero-cta{display:flex;gap:.7rem;flex-wrap:wrap;margin:1.2rem 0 1.4rem}
+.hero-btn{padding:.8rem 1.6rem;font-size:1.05rem;border-radius:var(--r-md)}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:.7rem;border-top:1px solid var(--line);padding-top:1.1rem}
+.hstat{text-align:center}
+.hstat b{display:block;font-size:clamp(1.5rem,4vw,2.1rem);font-weight:900;color:var(--gold);font-variant-numeric:tabular-nums;line-height:1.2}
+.hstat span{color:var(--muted);font-weight:700;font-size:.85rem}
+@media (max-width:720px){.hero-stats{grid-template-columns:repeat(2,1fr)}}
+
+/* ---------- Scroll motion (Framer-Motion style) ---------- */
+.js [data-reveal]{opacity:0;transform:translateY(26px);transition:opacity .7s var(--ease-out),transform .7s var(--ease-spring);transition-delay:var(--d,0ms)}
+.js [data-reveal="left"]{transform:translateX(-34px)}
+.js [data-reveal="right"]{transform:translateX(34px)}
+.js [data-reveal="zoom"]{transform:scale(.94)}
+.js [data-reveal].in{opacity:1;transform:none}
+.skill-card{transition:transform .35s var(--ease-spring),border-color .3s ease}
+.skill-card:hover{transform:translateY(-3px);border-color:var(--gold)}
+@media (prefers-reduced-motion: reduce){
+  .js [data-reveal]{opacity:1;transform:none;transition:none}
+  .hero,.auth-card{animation:none}
+  .hero::before,.hero-badge i{animation:none}
+  .hero-title .w>span{animation:none;transform:none}
+  .skill-card{transition:none}
+  .skill-card:hover{transform:none}
+  html{scroll-behavior:auto}
+}
 
 /* ---------- Responsive ---------- */
 .hamb{display:none}
@@ -257,16 +320,31 @@ footer.sig b{color:var(--gold)}
 
     <!-- ===== Dashboard ===== -->
     <div class="page on" id="page-dash">
+      <section class="hero" id="hero" aria-label="مقدمة الاستوديو">
+        <span class="hero-badge"><i aria-hidden="true"></i>استوديو يعمل بالكود — نصوص عربية دقيقة 100%</span>
+        <h2 class="hero-title" id="heroTitle">حوّل دروسك وقصصك إلى فيديوهات أنيميشن سينمائية</h2>
+        <p class="hero-sub">تسع مهارات أنيميشن مجانية ومفتوحة المصدر، وإضافات مدمجة للتعليق الصوتي والترجمة المصاحبة والإطار السينمائي — صمّم فيديوك حسب الفئة والمجال ونسبة العرض، عاينه حياً على المسرح، ثم صدّره من متصفحك مباشرة.</p>
+        <div class="hero-cta">
+          <button class="btn hero-btn member-only" onclick="go('studio')">ابدأ الإنشاء</button>
+          <button class="btn ghost hero-btn" onclick="go('skills')">تصفّح المهارات</button>
+        </div>
+        <div class="hero-stats">
+          <div class="hstat"><b data-count="9">0</b><span>مهارات أنيميشن</span></div>
+          <div class="hstat"><b data-count="5">0</b><span>أنماط بصرية</span></div>
+          <div class="hstat"><b data-count="4">0</b><span>نسب عرض</span></div>
+          <div class="hstat"><b data-count="6">0</b><span>إضافات مطوّرة</span></div>
+        </div>
+      </section>
       <h2 style="font-size:1.5rem">لوحة القيادة</h2>
       <p class="muted">استوديو واحد يضم مهارات الأنيميشن التسع مفتوحة المصدر، لتحويل دروس الطور الابتدائي وقصصه إلى فيديوهات تعليمية سينمائية حديثة — بالكود، وبنصوص عربية دقيقة.</p>
       <div class="grid g4" style="margin:1rem 0">
-        <div class="card stat"><div class="num">9</div><div class="lbl">مهارات أنيميشن مجانية</div></div>
-        <div class="card stat"><div class="num" id="statProjects">0</div><div class="lbl">مشروع فيديو محفوظ تلقائياً</div></div>
-        <div class="card stat"><div class="num" id="statScenes">0</div><div class="lbl">مشهد في المشروع الحالي</div></div>
-        <div class="card stat"><div class="num">6</div><div class="lbl">إضافات مطوّرة مدمجة</div></div>
+        <div class="card stat" data-reveal style="--d:0ms"><div class="num">9</div><div class="lbl">مهارات أنيميشن مجانية</div></div>
+        <div class="card stat" data-reveal style="--d:70ms"><div class="num" id="statProjects">0</div><div class="lbl">مشروع فيديو محفوظ تلقائياً</div></div>
+        <div class="card stat" data-reveal style="--d:140ms"><div class="num" id="statScenes">0</div><div class="lbl">مشهد في المشروع الحالي</div></div>
+        <div class="card stat" data-reveal style="--d:210ms"><div class="num">6</div><div class="lbl">إضافات مطوّرة مدمجة</div></div>
       </div>
       <div class="grid g2">
-        <div class="card">
+        <div class="card" data-reveal="left">
           <h3>ابدأ فيديوك في 4 خطوات</h3>
           <ol class="kbd-steps">
             <li>اختر <b>الفئة</b> (السنة الدراسية أو الجمهور) و<b>المجال</b> (المادة).</li>
@@ -276,12 +354,12 @@ footer.sig b{color:var(--gold)}
           </ol>
           <div class="row"><button class="btn member-only" onclick="go('studio')">افتح منشئ الفيديو</button><button class="btn ghost" onclick="go('skills')">تصفح المهارات</button></div>
         </div>
-        <div class="card">
+        <div class="card" data-reveal="right">
           <h3>مشاريعك حسب المهارة</h3>
           <div id="dashChart"><p class="muted small">لا مشاريع بعد — أنشئ أول فيديو من «منشئ الفيديو» وسيظهر توزيعه هنا.</p></div>
         </div>
       </div>
-      <div class="card" style="margin-top:1rem">
+      <div class="card" style="margin-top:1rem" data-reveal>
         <h3>توصية المشرف حسب مجالك</h3>
         <div class="row" id="recoRow"></div>
       </div>
@@ -309,7 +387,7 @@ footer.sig b{color:var(--gold)}
       <p class="muted">حرّك بالكود داخل المتصفح: معاينة حية على مسرح Canvas، تعليق صوتي عربي، وتصدير فيديو حقيقي (WebM) — ولتنفيذ أدقّ انسخ البرومبت الجاهز للمهارة المختارة.</p>
       <div class="studio-wrap">
         <div>
-          <div class="card">
+          <div class="card" data-reveal="left">
             <h3>إعدادات الفيديو</h3>
             <div class="field"><label for="pTitle">عنوان الفيديو</label><input id="pTitle" value="درس الكسور — النصف والربع" oninput="touch()"></div>
             <div class="grid g2" style="gap:.7rem">
@@ -348,14 +426,14 @@ footer.sig b{color:var(--gold)}
             <div class="switchrow"><label><input type="checkbox" id="optSubs" checked onchange="touch()"> ترجمة مصاحبة (نص المشهد أسفل الشاشة)</label></div>
           </div>
 
-          <div class="card" style="margin-top:1rem">
+          <div class="card" style="margin-top:1rem" data-reveal="left" >
             <h3>المشاهد</h3>
             <div id="sceneList"></div>
             <button class="btn ghost block" onclick="addScene()">+ إضافة مشهد</button>
             <p class="small muted" style="margin-top:.5rem">كل مشهد: عنوان يظهر كبيراً، ونص شرح، ومدة بالثواني. النص يُرسم حرفاً حرفاً كأنه يُكتب باليد.</p>
           </div>
 
-          <div class="card" style="margin-top:1rem">
+          <div class="card" style="margin-top:1rem" data-reveal="left">
             <h3>البرومبت الاحترافي وأمر التثبيت</h3>
             <p class="small muted">لتنفيذ الفيديو بدقة كاملة عبر وكيل برمجة (Claude Code / Cursor / Antigravity…): ثبّت المهارة ثم الصق البرومبت.</p>
             <code class="cmd" id="installCmd"></code>
@@ -366,7 +444,7 @@ footer.sig b{color:var(--gold)}
           </div>
         </div>
 
-        <div class="stage-box">
+        <div class="stage-box" data-reveal="zoom">
           <div class="stage"><canvas id="stage" width="960" height="540"></canvas></div>
           <div class="transport">
             <button class="btn" id="playBtn" onclick="togglePlay()">تشغيل المعاينة</button>
@@ -397,7 +475,7 @@ footer.sig b{color:var(--gold)}
       <h2 style="font-size:1.5rem">الإضافات المطوّرة</h2>
       <p class="muted">إضافات مبنية داخل الاستوديو نفسه لتطوير فيديوهاتك — فعّلها من هنا أو من منشئ الفيديو، وأثرها يظهر فوراً في المعاينة والتصدير.</p>
       <div class="grid g2" id="addonsGrid"></div>
-      <div class="card" style="margin-top:1rem">
+      <div class="card" style="margin-top:1rem" data-reveal>
         <h3>أفكار إضافات قيد التطوير</h3>
         <ul>
           <li><b>مكتبة شخصيات عربية</b> — شخصية «الأستاذ الصغير» بتعابير جاهزة لمشاهد القصص (بأسلوب Claude Animation Base).</li>
@@ -414,7 +492,7 @@ footer.sig b{color:var(--gold)}
       <h2 style="font-size:1.5rem">النشر والعمل على GitHub</h2>
       <p class="muted">حسابك على GitHub: <a href="https://github.com/terreyoucef-hue" target="_blank" rel="noopener" dir="ltr">github.com/terreyoucef-hue</a> — والمهارات التسع كلها مستودعات عامة يمكنك نسخها (Fork) إلى حسابك والعمل عليها.</p>
       <div class="grid g3" id="ghGrid"></div>
-      <div class="card" style="margin-top:1rem">
+      <div class="card" style="margin-top:1rem" data-reveal>
         <h3>خطة نشر هذا الاستوديو على حسابك</h3>
         <div class="okmsg">الاستوديو منشور فعلاً على حسابك — لا حاجة لإنشاء مستودع جديد أو إعادة خطوات النشر.</div>
         <ol class="kbd-steps">
@@ -430,7 +508,7 @@ footer.sig b{color:var(--gold)}
     <div class="page" id="page-members">
       <h2 style="font-size:1.5rem">المشاركون</h2>
       <p class="muted">الحسابات المسجّلة على هذا الجهاز — محفوظة تلقائياً وتُستعاد عند إعادة الفتح دون إعادة تسجيل. الإدارة سرية للمشرف وحده.</p>
-      <div class="card" style="overflow-x:auto">
+      <div class="card" style="overflow-x:auto" data-reveal>
         <table><thead><tr><th>الاسم</th><th>معرّف الدخول</th><th>الصفة</th><th>المؤسسة</th><th>الدور</th><th></th></tr></thead>
         <tbody id="membersBody"></tbody></table>
       </div>
@@ -440,7 +518,7 @@ footer.sig b{color:var(--gold)}
     <div class="page" id="page-settings">
       <h2 style="font-size:1.5rem">الإعدادات</h2>
       <div class="grid g2">
-        <div class="card">
+        <div class="card" data-reveal="left">
           <h3>المظهر والتوقيع</h3>
           <div class="switchrow"><label><input type="checkbox" id="setDark" onchange="setTheme(this.checked)"> الوضع الليلي</label></div>
           <div class="field" style="margin-top:.7rem"><label for="setColor">لون التوهج الذهبي</label>
@@ -448,7 +526,7 @@ footer.sig b{color:var(--gold)}
           <div class="field"><label for="setSig">توقيع يظهر في إطار الفيديو</label><input id="setSig" value="إعداد الأستاذ غلوج يوسف" oninput="touch()"></div>
           <div class="field"><label for="setSchool">المؤسسة</label><input id="setSchool" value="مدرسة 08 ماي 45 أولاد رشاش — ولاية خنشلة" oninput="touch()"></div>
         </div>
-        <div class="card">
+        <div class="card" data-reveal="right">
           <h3>حسابي</h3>
           <div id="accInfo"></div>
           <div class="field"><label for="newPwd">تغيير كلمة المرور</label><input id="newPwd" type="password"></div>
@@ -689,7 +767,7 @@ function enterApp(u){
   $('userAv').textContent=u.name.trim().charAt(0)||'ض';
   document.querySelectorAll('.member-only').forEach(function(el){el.classList.toggle('hidden',!!u.guest)});
   document.querySelectorAll('.admin-only').forEach(function(el){el.classList.toggle('hidden',!u.admin)});
-  renderAll(); go('dash'); saveNow(false);
+  renderAll(); go('dash'); runHeroCounts(); saveNow(false);
 }
 function logout(){
   stopPlay(); if(window.speechSynthesis)speechSynthesis.cancel();
@@ -717,6 +795,7 @@ function go(p){
   if(p==='members')renderMembers();
   if(p==='settings'){renderBackups();renderAccInfo()}
   window.scrollTo({top:0});
+  bindReveals();
 }
 function historyBack(){var p=state.history.pop(); if(p)go(p); else go('dash')}
 
@@ -744,8 +823,8 @@ function renderSkills(){
     if(q&&(s.name+' '+s.ar+' '+s.use+' '+s.best).toLowerCase().indexOf(q.toLowerCase())<0)return false;
     return true;
   });
-  $('skillsGrid').innerHTML=list.length?list.map(function(s){
-    return '<div class="card skill-card">'+skillIcon(s.color)+
+  $('skillsGrid').innerHTML=list.length?list.map(function(s,idx){
+    return '<div class="card skill-card" data-reveal style="--d:'+(idx*80)+'ms">'+skillIcon(s.color)+
     '<h3>'+esc(s.name)+' <span class="muted" style="font-size:.85rem">— '+esc(s.ar)+'</span></h3>'+
     '<p class="small">'+esc(s.use)+'</p>'+
     '<div><span class="tag gold">'+esc(s.cat)+'</span> <span class="tag">'+esc(s.fields.join(' • '))+'</span></div>'+
@@ -755,6 +834,7 @@ function renderSkills(){
     '<button class="btn ghost" onclick="copyText(\''+esc(s.install).replace(/'/g,"\\'")+'\',\'تم نسخ أمر التثبيت\')">نسخ التثبيت</button>'+
     '<a class="btn ghost" style="text-decoration:none" target="_blank" rel="noopener" href="'+s.repo+'">GitHub</a></div></div>';
   }).join(''):'<p class="muted">لا مهارة مطابقة — جرّب كلمة أخرى أو أعد ضبط المرشحات.</p>';
+  bindReveals();
 }
 function useSkill(id){
   if(state.user&&state.user.guest){toast('الأعضاء فقط يصلون إلى منشئ الفيديو');return}
@@ -769,22 +849,24 @@ function useSkill(id){
 
 /* ================= GitHub grid ================= */
 function renderGH(){
-  $('ghGrid').innerHTML=SKILLS.map(function(s){
-    return '<div class="card skill-card">'+skillIcon(s.color)+'<h3>'+esc(s.name)+'</h3><p class="small muted">'+esc(s.ar)+'</p>'+
+  $('ghGrid').innerHTML=SKILLS.map(function(s,idx){
+    return '<div class="card skill-card" data-reveal style="--d:'+((idx%3)*80)+'ms">'+skillIcon(s.color)+'<h3>'+esc(s.name)+'</h3><p class="small muted">'+esc(s.ar)+'</p>'+
     '<div class="row" style="margin-top:auto"><a class="btn ghost grow" style="text-decoration:none" target="_blank" rel="noopener" href="'+s.repo+'">فتح المستودع</a>'+
     '<a class="btn ghost" style="text-decoration:none" target="_blank" rel="noopener" href="'+s.repo+'/fork">Fork إلى حسابي</a></div></div>';
   }).join('');
+  bindReveals();
 }
 
 /* ================= Addons ================= */
 function renderAddons(){
-  $('addonsGrid').innerHTML=ADDONS.map(function(a){
+  $('addonsGrid').innerHTML=ADDONS.map(function(a,idx){
     var on=a.key.indexOf('fx')===0?state.fx[a.key]:($(a.key)&&$(a.key).checked);
-    return '<div class="card"><div class="row"><svg width="30" height="30" viewBox="0 0 24 24" fill="none"><path d="'+a.icon+'" stroke="var(--gold)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><h3 style="margin:0">'+a.name+'</h3></div>'+
+    return '<div class="card" data-reveal style="--d:'+((idx%2)*110)+'ms"><div class="row"><svg width="30" height="30" viewBox="0 0 24 24" fill="none"><path d="'+a.icon+'" stroke="var(--gold)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><h3 style="margin:0">'+a.name+'</h3></div>'+
     '<p class="small muted">'+a.desc+'</p>'+
     '<div class="switchrow"><label><input type="checkbox" '+(on?'checked':'')+' onchange="toggleAddon(\''+a.key+'\',this.checked)"> مفعّلة</label>'+
     '<span class="tag '+(on?'gold':'')+'">'+(on?'تعمل الآن':'متوقفة')+'</span></div></div>';
   }).join('');
+  bindReveals();
 }
 function toggleAddon(key,on){
   if(key.indexOf('fx')===0)state.fx[key]=on; else {var el=$(key); if(el)el.checked=on}
@@ -1027,11 +1109,12 @@ function renderProjects(){
   $('projectsGrid').innerHTML=state.projects.length?state.projects.map(function(p,i){
     var s=SKILLS.find(function(x){return x.id===p.skill})||SKILLS[0];
     var dur=p.scenes.reduce(function(a,x){return a+x.dur},0);
-    return '<div class="card skill-card">'+skillIcon(s.color)+'<h3>'+esc(p.title)+'</h3>'+
+    return '<div class="card skill-card" data-reveal style="--d:'+((i%3)*80)+'ms">'+skillIcon(s.color)+'<h3>'+esc(p.title)+'</h3>'+
     '<p class="small muted">'+esc(p.field)+' — '+esc(p.cat)+'<br>المهارة: '+esc(s.name)+' • '+p.scenes.length+' مشاهد • '+dur+' ثانية • '+esc(p.ratio)+'</p>'+
     '<div class="row" style="margin-top:auto"><button class="btn grow" onclick="openProject('+i+')">فتح في المنشئ</button>'+
     '<button class="btn ghost" onclick="delProject('+i+')">حذف</button></div></div>';
   }).join(''):'<p class="muted">لا مشاريع محفوظة بعد.</p>';
+  bindReveals();
 }
 function openProject(i){loadProject(state.projects[i]);go('studio');toast('تم فتح المشروع')}
 function delProject(i){state.projects.splice(i,1);renderProjects();renderDash();saveNow(true)}
@@ -1084,10 +1167,52 @@ function copyText(t,msg){
   function fallback(){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){toast('تعذّر النسخ — انسخ يدوياً')}ta.remove()}
 }
 
+/* ================= Motion system (Framer-Motion style) ================= */
+document.documentElement.classList.add('js');
+var REDUCED_MOTION=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+var revealObs=null;
+function bindReveals(){
+  var els=document.querySelectorAll('[data-reveal]:not(.rv-bound)');
+  if(!els.length)return;
+  if(REDUCED_MOTION||!('IntersectionObserver' in window)){
+    els.forEach(function(el){el.classList.add('rv-bound','in')});return;
+  }
+  if(!revealObs){
+    revealObs=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');revealObs.unobserve(en.target)}});
+    },{threshold:.1,rootMargin:'0px 0px -5% 0px'});
+  }
+  els.forEach(function(el){el.classList.add('rv-bound');revealObs.observe(el)});
+}
+function splitHeroTitle(){
+  var h=$('heroTitle'); if(!h||h.getAttribute('data-done'))return;
+  h.setAttribute('data-done','1');
+  var words=h.textContent.trim().split(/\s+/);
+  h.innerHTML=words.map(function(w,i){
+    var hl=(w==='أنيميشن'||w==='سينمائية')?' class="hl"':'';
+    return '<span class="w"><span style="--d:'+(i*90)+'ms"'+hl+'>'+esc(w)+'</span></span>';
+  }).join(' ');
+}
+var heroCounted=false;
+function runHeroCounts(){
+  if(heroCounted)return; heroCounted=true;
+  document.querySelectorAll('[data-count]').forEach(function(el){
+    var target=+el.getAttribute('data-count');
+    if(REDUCED_MOTION){el.textContent=target;return}
+    var t0=performance.now(),dur=1100;
+    (function step(t){
+      var p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3);
+      el.textContent=Math.round(target*e);
+      if(p<1)requestAnimationFrame(step);
+    })(t0);
+  });
+}
+
 /* ================= Init ================= */
 document.addEventListener('DOMContentLoaded',function(){
   cv=$('stage');ctx=cv.getContext('2d');
   tickClock();
+  splitHeroTitle(); bindReveals();
   var snap=null; try{snap=JSON.parse(localStorage.getItem(LS_KEY)||'null')}catch(e){}
   if(snap&&snap.v===1){
     applySnapshot(snap);
