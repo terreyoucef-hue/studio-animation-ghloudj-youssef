@@ -1242,7 +1242,7 @@ function deleteAiKey(){
 function geminiAsk(prompt){
   var key=aiKey();
   if(!key)return Promise.reject(new Error('nokey'));
-  var models=['gemini-2.0-flash','gemini-1.5-flash'];
+  var models=['gemini-3.8-flash','gemini-3.6-flash','gemini-3.5-flash-lite'];
   function attempt(i){
     return fetch('https://generativelanguage.googleapis.com/v1beta/models/'+models[i]+':generateContent?key='+encodeURIComponent(key),{
       method:'POST',headers:{'Content-Type':'application/json'},
