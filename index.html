@@ -428,6 +428,7 @@ footer.sig b{color:var(--gold)}
                 <input type="range" id="pSpeed" min="0.5" max="2" step="0.25" value="1" style="width:100%" oninput="document.getElementById('speedVal').textContent=this.value+'×';touch()"></div>
             </div>
             <div class="switchrow"><label><input type="checkbox" id="optVoice" onchange="touch()"> تعليق صوتي عربي (نطق المشاهد)</label></div>
+            <div class="field" style="margin-top:.4rem"><label for="pVoice">صوت الراوي — اختر من الأصوات العربية المتاحة على جهازك</label><select id="pVoice" onchange="state.voiceName=this.value;scheduleSave()"><option value="">الافتراضي — أول صوت عربي متاح</option></select></div>
             <div class="switchrow"><label><input type="checkbox" id="optMusic" onchange="touch()"> موسيقى خلفية هادئة مولّدة</label></div>
             <div class="switchrow"><label><input type="checkbox" id="optCine" checked onchange="touch()"> إطار سينمائي (شريطان أسودان + توقيع)</label></div>
             <div class="switchrow"><label><input type="checkbox" id="optSubs" checked onchange="touch()"> ترجمة مصاحبة (نص المشهد أسفل الشاشة)</label></div>
@@ -454,7 +455,8 @@ footer.sig b{color:var(--gold)}
             <button class="btn block" id="aiChgBtn" onclick="aiRequestChange()">طلب التغيير</button>
             <div id="aiChgOut" style="margin-top:.7rem"></div>
             <div id="aiUndoRow" class="hidden" style="margin-top:.6rem"><button class="btn ghost block" onclick="aiUndo()">تراجع — استعادة المحتوى السابق لآخر تغيير ذكي</button></div>
-            <p class="small muted" style="margin-top:.6rem">كل اقتراح من المساعد يُعرض عليك أولاً ولا يُطبَّق إلا بموافقتك، وما يُطبَّق يُحفظ تلقائياً. المساعد يغيّر محتوى الاستوديو فقط: المشاهد والنصوص والألوان والعناوين — أما تغيير بنية التطبيق نفسه فيتم عبر النشر من GitHub. وبلا مفتاح يبقى كل شيء يعمل كما هو بالمشاهد اليدوية والبرومبت القواعدي.</p>
+            <div id="aiHistList" style="margin-top:.4rem"></div>
+            <p class="small muted" style="margin-top:.6rem">كل اقتراح من المساعد يُعرض عليك أولاً بقائمة دقيقة: كل حقل سيتغيّر (من… إلى…) قبل أن توافق، ولا يُطبَّق إلا بموافقتك. المساعد يستطيع تغيير كل إعدادات الفيديو: العنوان والفئة والمجال والمهارة ونسبة العرض والدقة والسرعة والنمط البصري ولون التوهج والتوقيع واسم المدرسة وخيارات الصوت والموسيقى والإطار والترجمة، إضافة إلى المشاهد ونصوصها. وما توافق عليه يُحفظ فوراً ويدخل مباشرة في المعاينة والبرومبت والتصدير، ويُحدَّث به مشروعك المفتوح في «مشاريعي» أيضاً، وتبقى النسخ السابقة محفوظة في سجل النسخ بالأسفل لاستعادتها متى شئت — وهكذا تتراكم تغييراتك دون أن يضيع أي عمل سابق. أما تغيير بنية التطبيق نفسه فيتم عبر النشر من GitHub. وبلا مفتاح يبقى كل شيء يعمل كما هو بالمشاهد اليدوية والبرومبت القواعدي.</p>
           </div>
 
           <div class="card" style="margin-top:1rem" data-reveal="left">
@@ -475,7 +477,8 @@ footer.sig b{color:var(--gold)}
             <button class="btn teal" onclick="speakScene()">نطق المشهد الحالي</button>
             <button class="btn rose" id="recBtn" onclick="exportVideo()">تصدير الفيديو</button>
           </div>
-          <div class="small muted" id="recHint" style="margin-top:.4rem">التصدير يسجّل المسرح أثناء التشغيل الكامل للمشاهد ويُنزّل ملف WebM (يُفتح في أغلب المشغلات والمتصفحات).</div>
+          <div class="small muted" id="recHint" style="margin-top:.4rem">التصدير يسجّل المسرح أثناء التشغيل الكامل للمشاهد الحالية كما هي الآن، ويُنزّل ملف MP4 إن دعمه متصفحك وإلا WebM.</div>
+          <div class="small" id="vidSummary" style="margin-top:.3rem;font-weight:700"></div>
           <div class="timeline" id="timeline"></div>
           <div class="card" style="margin-top:1rem">
             <h3>حفظ المشروع</h3>
@@ -667,6 +670,7 @@ var state={
   playing:false, sceneIdx:0, sceneStart:0,
   fx:{fxDraw:true,fxConfetti:true},
   accent:'#e8b84b',
+  voiceName:'', projectId:null,
   scenes:[
     {title:'أهلاً بكم يا أبطال الرياضيات',text:'اليوم نتعلّم الكسور: النصف والربع، بأمثلة من حياتنا اليومية.',dur:5},
     {title:'ما هو النصف؟',text:'النصف يعني تقسيم الشيء الواحد إلى جزأين متساويين، ونأخذ جزءاً واحداً منهما.',dur:6},
@@ -692,8 +696,8 @@ function collectSnapshot(){
     v:1, savedAt:new Date().toISOString(),
     users:state.users, adminClaimed:state.adminClaimed,
     session:state.user?{id:state.user.id,guest:!!state.user.guest}:null,
-    projects:state.projects, fx:state.fx, scenes:state.scenes, sceneIdx:state.sceneIdx,
-    studio:{title:gv('pTitle'),cat:gv('pCat'),field:gv('pField'),skill:gv('pSkill'),ratio:gv('pRatio'),res:gv('pRes'),style:gv('pStyle'),speed:gv('pSpeed'),
+    projects:state.projects, fx:state.fx, scenes:state.scenes, sceneIdx:state.sceneIdx, projectId:state.projectId||null,
+    studio:{title:gv('pTitle'),cat:gv('pCat'),field:gv('pField'),skill:gv('pSkill'),ratio:gv('pRatio'),res:gv('pRes'),style:gv('pStyle'),speed:gv('pSpeed'),vname:state.voiceName||'',
       voice:gc('optVoice'),music:gc('optMusic'),cine:gc('optCine'),subs:gc('optSubs')},
     settings:{dark:document.body.classList.contains('dark'),accent:state.accent||'#e8b84b',sig:gv('setSig'),school:gv('setSchool')}
   };
@@ -703,6 +707,7 @@ function saveNow(forceBackup){
   try{
     var snap=collectSnapshot();
     localStorage.setItem(LS_KEY,JSON.stringify(snap));
+    updateLoadedProject();
     var tag=$('saveTag'); if(tag)tag.textContent='آخر حفظ: '+new Date(snap.savedAt).toLocaleTimeString('ar-DZ');
     var now=Date.now();
     if(forceBackup||now-lastBackupAt>=20000){lastBackupAt=now;pushBackup(snap)}
@@ -731,6 +736,7 @@ function applyStudioFields(snap){
   var st=snap.studio||{};
   setV('pTitle',st.title);setV('pCat',st.cat);setV('pField',st.field);setV('pRatio',st.ratio);setV('pRes',st.res);setV('pStyle',st.style);
   if(st.skill){state.pendingSkill=st.skill;setV('pSkill',st.skill)}
+  if(st.vname!=null){state.voiceName=st.vname;populateVoices()}
   if(st.speed){setV('pSpeed',st.speed);var sv=$('speedVal');if(sv)sv.textContent=st.speed+'×'}
   setC('optVoice',!!st.voice);setC('optMusic',!!st.music);setC('optCine',st.cine!==false);setC('optSubs',st.subs!==false);
   var se=snap.settings||{};
@@ -746,6 +752,7 @@ function applySnapshot(snap){
   state.projects=snap.projects||[];
   if(snap.fx)state.fx=snap.fx;
   if(snap.scenes&&snap.scenes.length)state.scenes=snap.scenes;
+  state.projectId=snap.projectId||null;
   state.sceneIdx=Math.min(snap.sceneIdx||0,Math.max(0,state.scenes.length-1));
   applyStudioFields(snap);
   if(snap.settings&&typeof snap.settings.dark==='boolean')setTheme(snap.settings.dark);
@@ -972,6 +979,9 @@ function buildPrompt(){
   'شروط: نصوص عربية دقيقة 100% بخط Cairo واضح، إيقاع هادئ مناسب لأطفال الطور الابتدائي، ألوان دافئة، '+
   ($('optVoice').checked?'تعليق صوتي عربي فصيح، ':'')+($('optSubs').checked?'ترجمة مصاحبة أسفل الشاشة، ':'')+
   'وخاتمة تحمل توقيع: '+$('setSig').value+' — '+$('setSchool').value+'. صدّر الناتج MP4.';
+  var vs=$('vidSummary');
+  if(vs){var tot=state.scenes.reduce(function(a,x){return a+x.dur},0);
+    vs.textContent='الفيديو الذي سيُولَّد عند التصدير الآن: «'+$('pTitle').value+'» • '+state.scenes.length+' مشاهد • '+tot+' ثانية • '+$('pRatio').value+' — '+$('pRes').value+'p • مهارة '+s.name+' • النمط: '+$('pStyle').selectedOptions[0].text}
 }
 
 /* ================= Canvas stage ================= */
@@ -1070,7 +1080,7 @@ function loop(now){
   drawFrame(now);
   if((now-state.sceneStart)/1000*(+$('pSpeed').value)>=sc.dur){
     if(state.sceneIdx<state.scenes.length-1){state.sceneIdx++;state.sceneStart=now;renderTimeline();if($('optVoice').checked)speakScene()}
-    else{stopPlay();if(recorder&&recorder.state==='recording'){pendingStop=true}return}
+    else{stopPlay();if(recorder&&recorder.state==='recording'){pendingStop=true;setTimeout(function(){if(pendingStop&&recorder&&recorder.state==='recording')recorder.stop()},400)}return}
   }
   raf=requestAnimationFrame(loop);
 }
@@ -1088,13 +1098,22 @@ function stopPlay(){
   if(window.speechSynthesis)speechSynthesis.cancel();
   stopMusic();drawFrame(performance.now());
 }
+function populateVoices(){
+  var sel=$('pVoice');if(!sel||!('speechSynthesis' in window))return;
+  var vs=speechSynthesis.getVoices().filter(function(v){return v.lang&&v.lang.indexOf('ar')===0});
+  var cur=state.voiceName||'';
+  sel.innerHTML='<option value="">الافتراضي — أول صوت عربي متاح</option>'+vs.map(function(v){return '<option value="'+esc(v.name)+'"'+(v.name===cur?' selected':'')+'>'+esc(v.name)+'</option>'}).join('');
+  if(cur)sel.value=cur;
+}
 function speakScene(){
   if(!('speechSynthesis' in window))return toast('النطق غير مدعوم في هذا المتصفح');
   speechSynthesis.cancel();
   var sc=state.scenes[state.sceneIdx];
   var u=new SpeechSynthesisUtterance(sc.title+'. '+sc.text);
   u.lang='ar-SA';u.rate=0.95;
-  var vs=speechSynthesis.getVoices();var ar=vs.find(function(v){return v.lang&&v.lang.indexOf('ar')===0});
+  var vs=speechSynthesis.getVoices();
+  var ar=state.voiceName?vs.find(function(v){return v.name===state.voiceName}):null;
+  if(!ar)ar=vs.find(function(v){return v.lang&&v.lang.indexOf('ar')===0});
   if(ar)u.voice=ar;
   speechSynthesis.speak(u);
 }
@@ -1130,30 +1149,42 @@ var recorder=null,chunks=[],pendingStop=false;
 function exportVideo(){
   if(!cv.captureStream||!window.MediaRecorder)return toast('تصدير الفيديو غير مدعوم في هذا المتصفح — جرّب Chrome أو Edge');
   if(recorder&&recorder.state==='recording')return;
-  chunks=[];
+  chunks=[];pendingStop=false;
   var stream=cv.captureStream(30);
-  var mime=MediaRecorder.isTypeSupported('video/webm;codecs=vp9')?'video/webm;codecs=vp9':'video/webm';
+  /* Prefer MP4 where the browser can record it (plays everywhere);
+     otherwise fall back to WebM. The file extension follows the real
+     recorded format. The recording always uses the CURRENT studio state —
+     scenes and settings exactly as they are at this moment. */
+  var cands=['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4','video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'];
+  var mime='';
+  for(var i=0;i<cands.length;i++){if(MediaRecorder.isTypeSupported(cands[i])){mime=cands[i];break}}
+  if(!mime)return toast('تصدير الفيديو غير مدعوم في هذا المتصفح — جرّب Chrome أو Edge');
+  var ext=mime.indexOf('mp4')>=0?'mp4':'webm';
   recorder=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:6e6});
   recorder.ondataavailable=function(e){if(e.data.size)chunks.push(e.data)};
   recorder.onstop=function(){
-    var blob=new Blob(chunks,{type:'video/webm'});
+    pendingStop=false;
+    var blob=new Blob(chunks,{type:mime.split(';')[0]});
     var a=document.createElement('a');a.href=URL.createObjectURL(blob);
-    a.download=($('pTitle').value||'video').replace(/[\\/:*?"<>|]/g,'-')+'.webm';a.click();
+    a.download=($('pTitle').value||'video').replace(/[\\/:*?"<>|]/g,'-')+'.'+ext;a.click();
     setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
-    $('recBtn').textContent='تصدير الفيديو';toast('تم تصدير الفيديو بنجاح');
+    $('recBtn').textContent='تصدير الفيديو';toast('تم تصدير الفيديو بنجاح ('+ext.toUpperCase()+') بالمشاهد والإعدادات الحالية');
   };
   state.sceneIdx=0;state.sceneStart=performance.now();renderTimeline();
   recorder.start(250);
   $('recBtn').textContent='جارٍ التسجيل…';
+  toast('يبدأ التصدير الآن بالمشاهد الحالية: '+state.scenes.length+' مشاهد — أبقِ الصفحة مفتوحة حتى ينتهي');
   startPlay();
-  var total=state.scenes.reduce(function(a,s){return a+s.dur},0)/(+$('pSpeed').value)*1000+600;
+  /* Safety stop in case playback ends without the loop firing (the loop
+     itself stops the recorder promptly when the last scene finishes). */
+  var total=state.scenes.reduce(function(a,s){return a+s.dur},0)/(+$('pSpeed').value)*1000+1500;
   setTimeout(function(){if(recorder&&recorder.state==='recording')recorder.stop()},total);
 }
 
 /* ================= Projects ================= */
 function projectData(){
   return {title:$('pTitle').value,cat:$('pCat').value,field:$('pField').value,skill:$('pSkill').value,
-    ratio:$('pRatio').value,res:$('pRes').value,style:$('pStyle').value,speed:$('pSpeed').value,
+    ratio:$('pRatio').value,res:$('pRes').value,style:$('pStyle').value,speed:$('pSpeed').value,vname:state.voiceName||'',
     voice:$('optVoice').checked,music:$('optMusic').checked,cine:$('optCine').checked,subs:$('optSubs').checked,
     scenes:JSON.parse(JSON.stringify(state.scenes)),savedAt:new Date().toISOString()};
 }
@@ -1162,10 +1193,22 @@ function loadProject(p){
   $('pRatio').value=p.ratio;$('pRes').value=p.res;$('pStyle').value=p.style;$('pSpeed').value=p.speed||1;
   $('optVoice').checked=!!p.voice;$('optMusic').checked=!!p.music;$('optCine').checked=p.cine!==false;$('optSubs').checked=p.subs!==false;
   state.scenes=JSON.parse(JSON.stringify(p.scenes));state.sceneIdx=0;
+  state.projectId=p.id||null;
+  if(p.vname!=null){state.voiceName=p.vname;populateVoices()}
   onSkillChange();applyRatio();renderScenes();renderTimeline();scheduleSave();
 }
+/* When the studio holds a project opened from «مشاريعي» (or just saved),
+   later edits — manual or AI-applied — are written back into that same
+   project, so reopening it never brings back the pre-change version. */
+function updateLoadedProject(){
+  if(!state.projectId)return;
+  var i=state.projects.findIndex(function(p){return p.id===state.projectId});
+  if(i<0)return;
+  var p=projectData();p.id=state.projectId;state.projects[i]=p;
+  renderProjects();renderDash();
+}
 function saveProject(){
-  var p=projectData();p.id=Date.now();
+  var p=projectData();p.id=Date.now();state.projectId=p.id;
   state.projects.unshift(p);renderProjects();renderDash();touch();
   toast('تم حفظ المشروع في «مشاريعي» — محفوظ تلقائياً على هذا الجهاز');
 }
@@ -1177,6 +1220,7 @@ function askNewProject(){
 function newProject(save){
   closeModal();
   if(save){var p=projectData();p.id=Date.now();state.projects.unshift(p)}
+  state.projectId=null;
   setV('pTitle','فيديو تعليمي جديد');
   state.scenes=[{title:'مشهد افتتاحي',text:'اكتب نص الشرح هنا…',dur:5}];
   state.sceneIdx=0;
@@ -1226,7 +1270,8 @@ function refreshAiUI(){
   if(st){st.className='ai-badge'+(has?' on':'');var sp=st.querySelector('span');if(sp)sp.textContent=has?'المفتاح مربوط — المساعد جاهز':'لا مفتاح بعد — أضفه من الإعدادات'}
   var uses=$('aiUses'); if(uses)uses.textContent='استعمالات المساعد على هذا الجهاز: '+(o.uses||0);
   var kf=$('aiKey'); if(kf&&document.activeElement!==kf)kf.value=has?o.key:'';
-  var ur=$('aiUndoRow'); if(ur)ur.classList.toggle('hidden',!o.undo);
+  var ur=$('aiUndoRow'); if(ur)ur.classList.toggle('hidden',!aiHistory().length);
+  renderAiHistory();
 }
 function saveAiKey(){
   var v=($('aiKey').value||'').trim();
@@ -1392,16 +1437,57 @@ function testAiKey(){
   }
 }
 /* ---- undo of the last applied AI change ---- */
-function studioState(){return {title:gv('pTitle'),cat:gv('pCat'),field:gv('pField'),style:gv('pStyle'),scenes:JSON.parse(JSON.stringify(state.scenes))}}
-function saveAiUndo(){var o=aiLoad();o.undo=studioState();aiStore(o);refreshAiUI()}
-function aiUndo(){
-  var o=aiLoad();
-  if(!o.undo)return toast('لا يوجد تغيير ذكي سابق للتراجع عنه');
-  var u=o.undo;delete o.undo;aiStore(o);
+function studioState(){return {title:gv('pTitle'),cat:gv('pCat'),field:gv('pField'),skill:gv('pSkill'),ratio:gv('pRatio'),res:gv('pRes'),style:gv('pStyle'),speed:gv('pSpeed'),voice:gc('optVoice'),music:gc('optMusic'),cine:gc('optCine'),subs:gc('optSubs'),vname:state.voiceName||'',sig:gv('setSig'),school:gv('setSchool'),accent:state.accent||'#e8b84b',scenes:JSON.parse(JSON.stringify(state.scenes))}}
+function applyStudioState(u){
+  if(!u)return;
   setV('pTitle',u.title);setV('pCat',u.cat);setV('pField',u.field);setV('pStyle',u.style);
-  state.scenes=u.scenes;state.sceneIdx=0;
-  renderScenes();syncSceneUI();refreshAiUI();
-  toast('تمت استعادة المحتوى السابق لآخر تغيير ذكي');
+  if(u.skill)setV('pSkill',u.skill);
+  if(u.ratio)setV('pRatio',u.ratio);
+  if(u.res)setV('pRes',u.res);
+  if(u.speed){setV('pSpeed',u.speed);var sv=$('speedVal');if(sv)sv.textContent=u.speed+'×'}
+  setC('optVoice',!!u.voice);setC('optMusic',!!u.music);setC('optCine',u.cine!==false);setC('optSubs',u.subs!==false);
+  if(u.vname!=null){state.voiceName=u.vname;populateVoices()}
+  if(u.sig!=null)setV('setSig',u.sig);
+  if(u.school!=null)setV('setSchool',u.school);
+  if(u.accent){state.accent=u.accent;document.documentElement.style.setProperty('--gold',u.accent);setV('setColor',u.accent)}
+  if(u.scenes&&u.scenes.length){state.scenes=JSON.parse(JSON.stringify(u.scenes));state.sceneIdx=0}
+  onSkillChange();applyRatio();renderScenes();syncSceneUI();
+  updateLoadedProject();saveNow(true);
+}
+/* ---- version history: every applied AI change first pushes the full
+   previous studio state here (last 10), so earlier work is never lost
+   and any earlier version can be restored — restoring is itself
+   reversible, because the current state is pushed before restoring. ---- */
+function aiHistory(){
+  var o=aiLoad();var h=Array.isArray(o.history)?o.history:[];
+  if(!h.length&&o.undo)h=[{ts:Date.now(),label:'آخر تغيير ذكي',state:o.undo}];
+  return h;
+}
+function saveAiUndo(label){
+  var o=aiLoad();var h=aiHistory();
+  h.unshift({ts:Date.now(),label:label||'تغيير ذكي',state:studioState()});
+  o.history=h.slice(0,10);delete o.undo;aiStore(o);refreshAiUI();
+}
+function aiUndo(){restoreAiHistory(0)}
+function restoreAiHistory(i){
+  var h=aiHistory();if(!h[i])return toast('لا توجد نسخة سابقة محفوظة في السجل');
+  var entry=h[i];
+  var o=aiLoad();
+  h.splice(i,1);
+  h.unshift({ts:Date.now(),label:'قبل الاستعادة',state:studioState()});
+  o.history=h.slice(0,10);delete o.undo;aiStore(o);
+  applyStudioState(entry.state);refreshAiUI();
+  toast('تمت استعادة النسخة السابقة — وحالتك الحالية قبل الاستعادة محفوظة أيضاً في السجل');
+}
+function renderAiHistory(){
+  var box=$('aiHistList');if(!box)return;
+  var h=aiHistory();
+  if(!h.length){box.innerHTML='';return}
+  box.innerHTML='<div class="divider">سجل النسخ السابقة — يُحفظ تلقائياً قبل كل تغيير ذكي</div>'+h.map(function(e,i){
+    var sc=(e.state&&e.state.scenes)?e.state.scenes.length:0;
+    return '<div class="switchrow"><div><b>'+esc(e.label||'تغيير ذكي')+'</b><div class="small muted">'+esc(fmtTime(new Date(e.ts).toISOString()))+' • '+sc+' مشاهد'+(e.state&&e.state.title?' • '+esc(e.state.title):'')+'</div></div>'+
+    '<button class="btn ghost" onclick="restoreAiHistory('+i+')">استعادة</button></div>';
+  }).join('');
 }
 /* ---- (أ) scene generation from an idea ---- */
 var aiPendingScenes=null,aiPendingPrompt='';
@@ -1441,57 +1527,129 @@ function renderAiGenPreview(){
 }
 function applyAiScenes(replace){
   if(!aiPendingScenes)return;
-  saveAiUndo();
+  saveAiUndo('قبل توليد مشاهد من فكرة الدرس');
   state.scenes=replace?aiPendingScenes:state.scenes.concat(aiPendingScenes);
   state.sceneIdx=0;aiPendingScenes=null;aiPendingPrompt='';
   $('aiGenOut').innerHTML='';
-  renderScenes();syncSceneUI();refreshAiUI();
-  toast('تم إدخال المشاهد في المنشئ وحفظها تلقائياً');
+  renderScenes();syncSceneUI();updateLoadedProject();saveNow(true);refreshAiUI();
+  toast('تم إدخال المشاهد في المنشئ وحفظها فوراً — وهي الآن في المعاينة والبرومبت والتصدير');
 }
 function discardAiScenes(){aiPendingScenes=null;aiPendingPrompt='';$('aiGenOut').innerHTML='';toast('تم تجاهل اقتراح المساعد')}
 /* ---- (ب) change on request ---- */
-var aiPendingChange=null;
+var aiPendingChange=null,aiPendingChangeReq='';
 function aiRequestChange(){
   if(!aiKey())return aiNeedKey();
   var req=($('aiReq').value||'').trim();
   if(req.length<3)return toast('اكتب طلب التغيير أولاً');
   var btn=$('aiChgBtn');btn.disabled=true;btn.textContent='جارٍ تنفيذ الطلب…';
-  var prompt='أنت مساعد ذكي داخل استوديو أنيميشن تعليمي. هذا هو المحتوى الحالي بصيغة JSON:\n'+JSON.stringify(studioState())+'\n'+
+  var cats=Array.prototype.map.call($('pCat').options,function(o){return o.value});
+  var flds=Array.prototype.map.call($('pField').options,function(o){return o.value});
+  var skillIds=SKILLS.map(function(s){return s.id+' ('+s.name+')'});
+  var prompt='أنت مساعد ذكي داخل استوديو أنيميشن تعليمي. هذا هو المحتوى والإعدادات الحالية بصيغة JSON:\n'+JSON.stringify(studioState())+'\n'+
   'طلب الأستاذ: '+req+'\n'+
-  'طبّق الطلب على المحتوى، وأعد JSON فقط يحتوي الحقول المعدَّلة فقط من بين: "title" (عنوان الفيديو)، "style" (النمط البصري العام — واحد من board/night/paper/water/chalk)، "scenes" (القائمة الكاملة بالمشاهد بعد التعديل، كل مشهد: title وtext وdur وstyle اختياري)، إضافة إلى حقل "note" يشرح باختصار بالعربية ما تغيّر. لا تُعد الحقول التي لم تتغيّر، ولا تكتب أي نص خارج JSON.';
+  'طبّق الطلب، وأعد JSON فقط يحتوي الحقول المعدَّلة فقط من بين الحقول التالية (لا تُعد أي حقل لم يتغيّر فعلاً):\n'+
+  '"title" عنوان الفيديو، "cat" الفئة (واحدة حرفياً من: '+cats.join(' / ')+')، "field" المجال (واحدة حرفياً من: '+flds.join(' / ')+')، "skill" مهارة الأنيميشن (المعرّف فقط، واحد من: '+skillIds.join(', ')+')، "ratio" نسبة العرض ("16:9" أو "9:16" أو "1:1" أو "4:3")، "res" الدقة (480 أو 720 أو 1080)، "style" النمط البصري العام (board/night/paper/water/chalk)، "speed" سرعة الحركة (رقم بين 0.5 و2)، "voice" و"music" و"cine" و"subs" (true أو false: التعليق الصوتي، الموسيقى الخلفية، الإطار السينمائي، الترجمة المصاحبة)، "sig" نص التوقيع، "school" اسم المدرسة، "accent" لون التوهج بصيغة #RRGGBB، "scenes" القائمة الكاملة بالمشاهد بعد التعديل (كل مشهد: title وtext وdur بين 3 و15 وstyle اختياري من أنماط style نفسها)، إضافة إلى "note" يشرح باختصار بالعربية ما تغيّر فعلاً. لا تكتب أي نص خارج JSON.';
   geminiAsk(prompt).then(function(txt){
     var data=parseAiJSON(txt);
-    aiPendingChange=data;
+    aiPendingChange=data;aiPendingChangeReq=req;
     renderAiChangePreview(data);
     toast('وصل اقتراح التغيير — راجعه ثم طبّقه'+aiModelNote());
   }).catch(function(e){aiErr('aiChgOut',e)})
   .then(function(){btn.disabled=false;btn.textContent='طلب التغيير'});
 }
+/* Compute exactly what an AI change proposal would really change in the
+   studio — validated field by field against the real controls — so the
+   preview shows the truth (old → new) and apply never drops a field
+   silently: a field that is not in this list is not applied, and the user
+   sees that before approving. */
+function aiChangeDiffs(d){
+  var cur=studioState();var out=[];
+  function opts(id){return Array.prototype.map.call($(id).options,function(o){return o.value})}
+  if(d.title&&String(d.title).slice(0,120)!==cur.title)out.push({k:'title',label:'عنوان الفيديو',from:cur.title,to:String(d.title).slice(0,120)});
+  if(d.cat&&opts('pCat').indexOf(d.cat)>=0&&d.cat!==cur.cat)out.push({k:'cat',label:'الفئة',from:cur.cat,to:d.cat});
+  if(d.field&&opts('pField').indexOf(d.field)>=0&&d.field!==cur.field)out.push({k:'field',label:'المجال / المادة',from:cur.field,to:d.field});
+  if(d.skill&&SKILLS.some(function(s){return s.id===d.skill})&&d.skill!==cur.skill){
+    var sk=SKILLS.find(function(s){return s.id===d.skill}),curSk=SKILLS.find(function(s){return s.id===cur.skill});
+    out.push({k:'skill',label:'مهارة الأنيميشن',from:curSk?(curSk.name+' — '+curSk.ar):cur.skill,to:sk.name+' — '+sk.ar});
+  }
+  if(d.ratio!=null&&opts('pRatio').indexOf(String(d.ratio))>=0&&String(d.ratio)!==cur.ratio)out.push({k:'ratio',label:'نسبة العرض',from:cur.ratio,to:String(d.ratio)});
+  if(d.res!=null&&opts('pRes').indexOf(String(d.res))>=0&&String(d.res)!==cur.res)out.push({k:'res',label:'الدقة',from:cur.res+'p',to:String(d.res)+'p'});
+  if(d.style&&STYLES[d.style]&&d.style!==cur.style)out.push({k:'style',label:'النمط البصري العام',from:styleName(cur.style),to:styleName(d.style)});
+  if(d.speed!=null&&isFinite(+d.speed)){
+    var sp=Math.min(2,Math.max(0.5,Math.round((+d.speed)/0.25)*0.25));
+    if(sp!==+cur.speed)out.push({k:'speed',label:'سرعة الحركة',from:cur.speed+'×',to:sp+'×'});
+  }
+  [['voice','التعليق الصوتي'],['music','الموسيقى الخلفية'],['cine','الإطار السينمائي'],['subs','الترجمة المصاحبة']].forEach(function(pair){
+    if(typeof d[pair[0]]==='boolean'&&d[pair[0]]!==cur[pair[0]])out.push({k:pair[0],label:pair[1],from:cur[pair[0]]?'مفعّل':'موقوف',to:d[pair[0]]?'مفعّل':'موقوف'});
+  });
+  if(d.sig!=null&&String(d.sig).slice(0,120)!==cur.sig)out.push({k:'sig',label:'التوقيع',from:cur.sig,to:String(d.sig).slice(0,120)});
+  if(d.school!=null&&String(d.school).slice(0,120)!==cur.school)out.push({k:'school',label:'اسم المدرسة',from:cur.school,to:String(d.school).slice(0,120)});
+  if(d.accent&&/^#[0-9a-fA-F]{6}$/.test(d.accent)&&String(d.accent).toLowerCase()!==String(cur.accent).toLowerCase())out.push({k:'accent',label:'لون التوهج',from:cur.accent,to:String(d.accent)});
+  return out;
+}
 function renderAiChangePreview(d){
   var box=$('aiChgOut');if(!box)return;
+  var diffs=aiChangeDiffs(d);
+  var cs=(d.scenes&&d.scenes.length)?cleanAiScenes(d.scenes):null;
+  if(cs&&!cs.length)cs=null;
   var parts=[];
   if(d.note)parts.push('<div class="okmsg">'+esc(d.note)+'</div>');
-  if(d.title)parts.push('<p><b>العنوان الجديد:</b> '+esc(d.title)+'</p>');
-  if(d.style&&STYLES[d.style])parts.push('<p><b>النمط البصري العام الجديد:</b> '+styleName(d.style)+'</p>');
-  if(d.scenes&&d.scenes.length){
-    var cs=cleanAiScenes(d.scenes);
-    parts.push('<p><b>المشاهد بعد التعديل ('+cs.length+'):</b></p>'+cs.map(function(s,i){return '<div class="ai-scene"><b>'+(i+1)+'. '+esc(s.title)+'</b><span class="small">'+esc(s.text)+'</span><div class="small muted">المدة: '+s.dur+' ثا • النمط: '+styleName(s.style)+'</div></div>'}).join(''));
+  if(diffs.length){
+    parts.push('<p><b>التغييرات التي ستُطبَّق فعلاً عند موافقتك:</b></p>'+diffs.map(function(df){
+      return '<div class="ai-scene"><b>'+esc(df.label)+'</b><span class="small">من: '+esc(df.from||'—')+'</span><span class="small">إلى: '+esc(df.to)+'</span></div>';
+    }).join(''));
   }
-  if(!d.title&&!d.style&&!(d.scenes&&d.scenes.length))parts.push('<p class="muted">لم يقترح المساعد تغييراً ملموساً — جرّب صياغة أوضح لطلبك.</p>');
-  parts.push('<div class="row" style="margin-top:.5rem"><button class="btn grow" onclick="applyAiChange()">تطبيق التغيير</button><button class="btn ghost" onclick="discardAiChange()">تجاهل</button></div>');
+  if(cs){
+    parts.push('<p><b>المشاهد بعد التعديل ('+cs.length+') — ستحلّ محل مشاهدك الحالية:</b></p>'+cs.map(function(s,i){return '<div class="ai-scene"><b>'+(i+1)+'. '+esc(s.title)+'</b><span class="small">'+esc(s.text)+'</span><div class="small muted">المدة: '+s.dur+' ثا • النمط: '+styleName(s.style)+'</div></div>'}).join(''));
+  }
+  if(!diffs.length&&!cs){
+    parts.push('<p class="muted">لم يقترح المساعد تغييراً قابلاً للتطبيق في الاستوديو — جرّب صياغة أوضح لطلبك، مثل: «غيّر الفئة إلى السنة الخامسة»، «اجعل الفيديو عمودياً 9:16»، «اختصر نص المشهد الثاني»، «فعّل الموسيقى الخلفية».</p>');
+    parts.push('<div class="row" style="margin-top:.5rem"><button class="btn ghost" onclick="discardAiChange()">حسناً</button></div>');
+  }else{
+    parts.push('<div class="row" style="margin-top:.5rem"><button class="btn grow" onclick="applyAiChange()">تطبيق التغيير</button><button class="btn ghost" onclick="discardAiChange()">تجاهل</button></div>');
+  }
   box.innerHTML=parts.join('');
 }
 function applyAiChange(){
   var d=aiPendingChange;if(!d)return;
-  saveAiUndo();
-  if(d.title)setV('pTitle',String(d.title).slice(0,120));
-  if(d.style&&STYLES[d.style])setV('pStyle',d.style);
-  if(d.scenes&&d.scenes.length){state.scenes=cleanAiScenes(d.scenes);state.sceneIdx=0;renderScenes()}
-  aiPendingChange=null;$('aiChgOut').innerHTML='';
-  syncSceneUI();refreshAiUI();
-  toast('تم تطبيق التغيير وحفظه تلقائياً — وزر التراجع يعيد المحتوى السابق');
+  var diffs=aiChangeDiffs(d);
+  var scenes=(d.scenes&&d.scenes.length)?cleanAiScenes(d.scenes):null;
+  if(scenes&&!scenes.length)scenes=null;
+  if(!diffs.length&&!scenes){toast('لا يوجد في الاقتراح تغيير قابل للتطبيق — جرّب صياغة أوضح لطلبك');return}
+  saveAiUndo('قبل: '+(aiPendingChangeReq||'تغيير ذكي').slice(0,60));
+  diffs.forEach(function(df){
+    switch(df.k){
+      case 'title':setV('pTitle',df.to);break;
+      case 'cat':setV('pCat',df.to);break;
+      case 'field':setV('pField',df.to);break;
+      case 'skill':setV('pSkill',d.skill);break;
+      case 'ratio':setV('pRatio',df.to);break;
+      case 'res':setV('pRes',df.to);break;
+      case 'style':setV('pStyle',d.style);break;
+      case 'speed':setV('pSpeed',Math.min(2,Math.max(0.5,Math.round((+d.speed)/0.25)*0.25)));var sv=$('speedVal');if(sv)sv.textContent=$('pSpeed').value+'×';break;
+      case 'voice':setC('optVoice',d.voice);break;
+      case 'music':setC('optMusic',d.music);break;
+      case 'cine':setC('optCine',d.cine);break;
+      case 'subs':setC('optSubs',d.subs);break;
+      case 'sig':setV('setSig',df.to);break;
+      case 'school':setV('setSchool',df.to);break;
+      case 'accent':state.accent=d.accent;document.documentElement.style.setProperty('--gold',d.accent);setV('setColor',d.accent);break;
+    }
+  });
+  if(scenes){state.scenes=scenes;state.sceneIdx=0;renderScenes()}
+  aiPendingChange=null;aiPendingChangeReq='';
+  /* Rebuild everything the video is generated from — skill/prompt, canvas
+     size, timeline, preview — then save immediately (not just debounced)
+     and write the change back into the opened project. */
+  onSkillChange();applyRatio();syncSceneUI();
+  updateLoadedProject();saveNow(true);refreshAiUI();
+  var names=diffs.map(function(x){return x.label}).join('، ');
+  $('aiChgOut').innerHTML='<div class="okmsg">تم تطبيق التغيير وحفظه فوراً — وهو الآن جزء من المعاينة والبرومبت والفيديو الذي سيُصدَّر.'+
+    (names?'<br>ما تغيّر فعلاً: '+esc(names):'')+(scenes?'<br>المشاهد: قائمة جديدة من '+scenes.length+' مشاهد':'')+
+    '<br>النسخة السابقة محفوظة في «سجل النسخ السابقة» بالأسفل لاستعادتها متى شئت.</div>';
+  toast('تم تطبيق التغيير وحفظه — شغّل المعاينة أو صدّر الفيديو لتراه');
 }
-function discardAiChange(){aiPendingChange=null;$('aiChgOut').innerHTML='';toast('تم تجاهل اقتراح التغيير')}
+function discardAiChange(){aiPendingChange=null;aiPendingChangeReq='';$('aiChgOut').innerHTML='';toast('تم تجاهل اقتراح التغيير')}
 
 /* ================= Dashboard & members ================= */
 function renderDash(){
@@ -1585,7 +1743,7 @@ document.addEventListener('DOMContentLoaded',function(){
     if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)setTheme(false);else setTheme(true);
   }
   renderSkills(); renderBackups();
-  if('speechSynthesis' in window){speechSynthesis.getVoices()}
+  if('speechSynthesis' in window){speechSynthesis.getVoices();populateVoices();if('onvoiceschanged' in speechSynthesis)speechSynthesis.onvoiceschanged=populateVoices}
 });
 </script>
 </body>
