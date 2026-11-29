@@ -1249,11 +1249,17 @@ function geminiHttpMsg(status,gmsg){
   if(status===404)return 'خطأ HTTP 404: النموذج غير متاح'+detail;
   return 'خطأ HTTP '+status+detail;
 }
+var aiLastModel='';
+function aiModelNote(){return (aiLastModel&&aiLastModel!=='gemini-3.8-flash')?(' — تمّ ذلك عبر النموذج الاحتياطي '+aiLastModel+' بعد تعثّر النموذج الأول'):''}
 function geminiAsk(prompt){
   var key=aiKey();
   if(!key)return Promise.reject(new Error('nokey'));
   if(key.length<20||/\s/.test(key))return Promise.reject(new Error('shortkey'));
   var models=['gemini-3.8-flash','gemini-3.6-flash','gemini-3.5-flash-lite'];
+  /* Transient or model-specific failures fall through to the next model in
+     order; the caller only sees an error after all three models have failed,
+     and that error names the last model tried. */
+  var RETRY_STATUSES=[404,429,500,502,503];
   function attempt(i){
     var ctrl=('AbortController' in window)?new AbortController():null;
     var timer=ctrl?setTimeout(function(){ctrl.abort()},AI_TIMEOUT_MS):null;
@@ -1267,12 +1273,13 @@ function geminiAsk(prompt){
       return r.json().then(function(j){
         if(!r.ok){
           var gmsg=(j&&j.error&&j.error.message)||'';
-          if((r.status===404||/not found/i.test(gmsg))&&i<models.length-1)return attempt(i+1);
-          throw new Error(geminiHttpMsg(r.status,gmsg));
+          if((RETRY_STATUSES.indexOf(r.status)>=0||/not found/i.test(gmsg))&&i<models.length-1)return attempt(i+1);
+          throw new Error('فشلت النماذج الثلاثة — آخر خطأ من النموذج '+models[i]+': '+geminiHttpMsg(r.status,gmsg));
         }
         var parts=(j&&j.candidates&&j.candidates[0]&&j.candidates[0].content&&j.candidates[0].content.parts)||[];
         var txt=parts.map(function(p){return p.text||''}).join('');
         if(!txt)throw new Error('وصل ردّ فارغ من Gemini — أعد المحاولة.');
+        aiLastModel=models[i];
         return txt;
       });
     });
@@ -1321,7 +1328,7 @@ function testAiKey(){
     btn.disabled=true;btn.textContent='جارٍ الاختبار…';
     geminiAsk('أعد JSON فقط بهذا الشكل: {"ok":true}').then(function(txt){
       parseAiJSON(txt);
-      aiSetMsg('نجح الاتصال — مفتاحك يعمل، والمساعد الذكي جاهز في «منشئ الفيديو».',true);
+      aiSetMsg('نجح الاتصال — مفتاحك يعمل، والمساعد الذكي جاهز في «منشئ الفيديو».'+aiModelNote(),true);
     }).catch(function(e){
       var m=e&&e.message;
       if(m==='timeout')aiSetMsg(AI_TIMEOUT_MSG,false);
@@ -1371,7 +1378,7 @@ function aiGenerateScenes(){
     if(!scenes.length)throw new Error('لم تصل مشاهد صالحة من المساعد — أعد المحاولة');
     aiPendingScenes=scenes;aiPendingPrompt=String(data.prompt||'');
     renderAiGenPreview();
-    toast('وصلت المشاهد — راجعها ثم وافق على إدخالها');
+    toast('وصلت المشاهد — راجعها ثم وافق على إدخالها'+aiModelNote());
   }).catch(function(e){aiErr('aiGenOut',e)})
   .then(function(){btn.disabled=false;btn.textContent='توليد المشاهد بالذكاء الاصطناعي'});
 }
@@ -1406,7 +1413,7 @@ function aiRequestChange(){
     var data=parseAiJSON(txt);
     aiPendingChange=data;
     renderAiChangePreview(data);
-    toast('وصل اقتراح التغيير — راجعه ثم طبّقه');
+    toast('وصل اقتراح التغيير — راجعه ثم طبّقه'+aiModelNote());
   }).catch(function(e){aiErr('aiChgOut',e)})
   .then(function(){btn.disabled=false;btn.textContent='طلب التغيير'});
 }
