@@ -580,7 +580,7 @@ footer.sig b{color:var(--gold)}
         <h3>المساعد الذكي (Gemini)</h3>
         <p class="small muted">اربط مفتاح Gemini مجانياً من Google AI Studio ليصبح في الاستوديو مساعد ذكي حقيقي: يولّد المشاهد من فكرة درسك، ويطبّق التغييرات حسب طلبك (عنوان أقصر، لوحة ألوان دافئة، إعادة صياغة…) — وكل تغيير يُعرض عليك للموافقة قبل تطبيقه. المفتاح يُحفظ على هذا الجهاز فقط، ولا يُرسَل إلا إلى Google Gemini عند استعمال المساعد، ولا يُضمَّن في النسخ الاحتياطية المحلية ولا في أي ملف نسخ احتياطي تصدّره.</p>
         <div class="field"><label for="aiKey">مفتاح Gemini API</label>
-          <div class="pwd-wrap"><input id="aiKey" type="password" autocomplete="off" placeholder="الصق مفتاحك هنا (يبدأ عادة بـ AIza)">
+          <div class="pwd-wrap"><input id="aiKey" type="password" autocomplete="off" placeholder="الصق مفتاحك هنا">
           <button type="button" class="pwd-eye" onclick="togglePwd('aiKey',this)" aria-label="إظهار المفتاح">إظهار</button></div>
         </div>
         <div class="row">
@@ -1239,26 +1239,52 @@ function deleteAiKey(){
   if($('aiKey'))$('aiKey').value='';
   refreshAiUI();aiSetMsg('تم حذف المفتاح من هذا الجهاز — لن يعمل المساعد حتى تُدخل مفتاحاً جديداً، وبقية الاستوديو يعمل كما هو.',true);
 }
+var AI_TIMEOUT_MS=20000;
+var AI_TIMEOUT_MSG='انتهت مهلة الاتصال (20 ثانية) — تحقق من الإنترنت والمفتاح ثم أعد المحاولة';
+var AI_SHORTKEY_MSG='المفتاح قصير جداً — تأكد أنك نسخت المفتاح كاملاً من Google AI Studio';
+function geminiHttpMsg(status,gmsg){
+  var detail=gmsg?(' — '+gmsg):'';
+  if(status===400)return 'خطأ HTTP 400: المفتاح غير صالح أو الطلب مرفوض'+detail;
+  if(status===401||status===403)return 'خطأ HTTP '+status+': رفضت Google المفتاح — تأكد أنه مفتاح Gemini من Google AI Studio وأنه مفعّل'+detail;
+  if(status===404)return 'خطأ HTTP 404: النموذج غير متاح'+detail;
+  return 'خطأ HTTP '+status+detail;
+}
 function geminiAsk(prompt){
   var key=aiKey();
   if(!key)return Promise.reject(new Error('nokey'));
+  if(key.length<20||/\s/.test(key))return Promise.reject(new Error('shortkey'));
   var models=['gemini-3.8-flash','gemini-3.6-flash','gemini-3.5-flash-lite'];
   function attempt(i){
-    return fetch('https://generativelanguage.googleapis.com/v1beta/models/'+models[i]+':generateContent?key='+encodeURIComponent(key),{
-      method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{temperature:0.7,responseMimeType:'application/json'}})
-    }).then(function(r){
+    var ctrl=('AbortController' in window)?new AbortController():null;
+    var timer=ctrl?setTimeout(function(){ctrl.abort()},AI_TIMEOUT_MS):null;
+    /* The key goes ONLY in the x-goog-api-key header: current Google AI Studio
+       keys (including the new AQ. auth keys) are rejected when the key is sent
+       as a ?key= URL parameter or as an Authorization: Bearer token. */
+    var opts={method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},
+      body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{temperature:0.7,responseMimeType:'application/json'}})};
+    if(ctrl)opts.signal=ctrl.signal;
+    var req=fetch('https://generativelanguage.googleapis.com/v1beta/models/'+models[i]+':generateContent',opts).then(function(r){
       return r.json().then(function(j){
         if(!r.ok){
-          var msg=(j&&j.error&&j.error.message)||('خطأ HTTP '+r.status);
-          if((r.status===404||/not found/i.test(msg))&&i<models.length-1)return attempt(i+1);
-          throw new Error(msg);
+          var gmsg=(j&&j.error&&j.error.message)||'';
+          if((r.status===404||/not found/i.test(gmsg))&&i<models.length-1)return attempt(i+1);
+          throw new Error(geminiHttpMsg(r.status,gmsg));
         }
         var parts=(j&&j.candidates&&j.candidates[0]&&j.candidates[0].content&&j.candidates[0].content.parts)||[];
         var txt=parts.map(function(p){return p.text||''}).join('');
         if(!txt)throw new Error('وصل ردّ فارغ من Gemini — أعد المحاولة.');
         return txt;
       });
+    });
+    if(!ctrl){
+      /* No AbortController (very old webview): race the request against the
+         same 20s deadline so the test can never hang on «جارٍ الاختبار…». */
+      req=Promise.race([req,new Promise(function(_,rej){setTimeout(function(){rej(new Error('timeout'))},AI_TIMEOUT_MS)})]);
+    }
+    return req.then(function(v){if(timer)clearTimeout(timer);return v;},function(e){
+      if(timer)clearTimeout(timer);
+      if(e&&(e.name==='AbortError'))throw new Error('timeout');
+      throw e;
     });
   }
   return attempt(0).then(function(txt){
@@ -1274,21 +1300,39 @@ function parseAiJSON(txt){
 }
 function aiErr(boxId,e){
   var box=$(boxId);if(!box)return;
-  var msg=(e&&e.message==='nokey')?'أضف مفتاح Gemini المجاني أولاً من «الإعدادات».':('تعذّر الاتصال بـ Gemini: '+((e&&e.message)||e)+' — تحقق من صحة المفتاح ومن اتصال الإنترنت ثم أعد المحاولة.');
+  var m=e&&e.message;
+  var msg;
+  if(m==='nokey')msg='أضف مفتاح Gemini المجاني أولاً من «الإعدادات».';
+  else if(m==='shortkey')msg=AI_SHORTKEY_MSG;
+  else if(m==='timeout')msg=AI_TIMEOUT_MSG;
+  else msg='تعذّر الاتصال بـ Gemini: '+(m||e)+' — تحقق من صحة المفتاح ومن اتصال الإنترنت ثم أعد المحاولة.';
   box.innerHTML='<div class="err">'+esc(msg)+'</div>';
 }
 function aiNeedKey(){toast('أضف مفتاح Gemini المجاني أولاً من «الإعدادات»');go('settings')}
 function testAiKey(){
-  var v=($('aiKey').value||'').trim();
-  if(!v){aiSetMsg('الصق المفتاح في الحقل أولاً ثم اختبره.',false);return}
-  var o=aiLoad();o.key=v;aiStore(o);refreshAiUI();
-  var btn=$('aiTestBtn');btn.disabled=true;btn.textContent='جارٍ الاختبار…';
-  geminiAsk('أعد JSON فقط بهذا الشكل: {"ok":true}').then(function(txt){
-    parseAiJSON(txt);
-    aiSetMsg('نجح الاتصال — مفتاحك يعمل، والمساعد الذكي جاهز في «منشئ الفيديو».',true);
-  }).catch(function(e){
-    aiSetMsg('فشل الاتصال: '+esc((e&&e.message)||e)+' — تأكد أن المفتاح صحيح وكامل وأنه من Google AI Studio.',false);
-  }).then(function(){btn.disabled=false;btn.textContent='اختبار الاتصال'});
+  var btn=$('aiTestBtn');
+  function restoreBtn(){if(btn){btn.disabled=false;btn.textContent='اختبار الاتصال'}}
+  try{
+    var field=($('aiKey').value||'').trim();
+    var key=field||aiKey();
+    if(!key){aiSetMsg('أدخل المفتاح أولاً ثم اضغط «حفظ المفتاح»',false);return}
+    if(key.length<20||/\s/.test(key)){aiSetMsg(AI_SHORTKEY_MSG,false);return}
+    if(field){var o=aiLoad();o.key=field;aiStore(o);refreshAiUI();}
+    btn.disabled=true;btn.textContent='جارٍ الاختبار…';
+    geminiAsk('أعد JSON فقط بهذا الشكل: {"ok":true}').then(function(txt){
+      parseAiJSON(txt);
+      aiSetMsg('نجح الاتصال — مفتاحك يعمل، والمساعد الذكي جاهز في «منشئ الفيديو».',true);
+    }).catch(function(e){
+      var m=e&&e.message;
+      if(m==='timeout')aiSetMsg(AI_TIMEOUT_MSG,false);
+      else if(m==='shortkey')aiSetMsg(AI_SHORTKEY_MSG,false);
+      else if(m==='nokey')aiSetMsg('أدخل المفتاح أولاً ثم اضغط «حفظ المفتاح»',false);
+      else aiSetMsg('فشل الاتصال: '+esc(m||e)+' — تأكد أن المفتاح صحيح وكامل وأنه من Google AI Studio.',false);
+    }).then(restoreBtn);
+  }catch(e){
+    restoreBtn();
+    aiSetMsg('فشل الاتصال: '+esc((e&&e.message)||e),false);
+  }
 }
 /* ---- undo of the last applied AI change ---- */
 function studioState(){return {title:gv('pTitle'),cat:gv('pCat'),field:gv('pField'),style:gv('pStyle'),scenes:JSON.parse(JSON.stringify(state.scenes))}}
