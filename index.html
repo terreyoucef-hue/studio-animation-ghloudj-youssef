@@ -1239,8 +1239,9 @@ function deleteAiKey(){
   if($('aiKey'))$('aiKey').value='';
   refreshAiUI();aiSetMsg('تم حذف المفتاح من هذا الجهاز — لن يعمل المساعد حتى تُدخل مفتاحاً جديداً، وبقية الاستوديو يعمل كما هو.',true);
 }
-var AI_TIMEOUT_MS=20000;
-var AI_TIMEOUT_MSG='انتهت مهلة الاتصال (20 ثانية) — تحقق من الإنترنت والمفتاح ثم أعد المحاولة';
+var AI_TIMEOUT_MS=30000;
+var AI_TIMEOUT_MSG='انتهت مهلة الاتصال (30 ثانية) رغم تجربة النماذج الثلاثة — تحقق من الإنترنت والمفتاح ثم أعد المحاولة';
+var AI_NETWORK_MSG='تعذّر الوصول إلى خوادم Google رغم تجربة النماذج الثلاثة — تحقق من اتصال الإنترنت ثم أعد المحاولة';
 var AI_SHORTKEY_MSG='المفتاح قصير جداً — تأكد أنك نسخت المفتاح كاملاً من Google AI Studio';
 function geminiHttpMsg(status,gmsg){
   var detail=gmsg?(' — '+gmsg):'';
@@ -1285,18 +1286,53 @@ function geminiAsk(prompt){
     });
     if(!ctrl){
       /* No AbortController (very old webview): race the request against the
-         same 20s deadline so the test can never hang on «جارٍ الاختبار…». */
+         same 30s deadline so the test can never hang on «جارٍ الاختبار…». */
       req=Promise.race([req,new Promise(function(_,rej){setTimeout(function(){rej(new Error('timeout'))},AI_TIMEOUT_MS)})]);
     }
     return req.then(function(v){if(timer)clearTimeout(timer);return v;},function(e){
       if(timer)clearTimeout(timer);
-      if(e&&(e.name==='AbortError'))throw new Error('timeout');
+      /* A timeout or a network failure on one model must NOT end the whole
+         request: fall through to the next model, exactly like a retryable
+         HTTP status. Only when every model has timed out / failed to connect
+         does the caller see 'timeout' / 'network'. */
+      var isTimeout=!!(e&&(e.name==='AbortError'||e.message==='timeout'));
+      var isNetwork=!!(e&&e.name==='TypeError');
+      if((isTimeout||isNetwork)&&i<models.length-1)return attempt(i+1);
+      if(isTimeout)throw new Error('timeout');
+      if(isNetwork)throw new Error('network');
       throw e;
     });
   }
   return attempt(0).then(function(txt){
     var o=aiLoad();o.uses=(o.uses||0)+1;aiStore(o);refreshAiUI();
     return txt;
+  });
+}
+/* Lightweight key check for «اختبار الاتصال»: listing the available models
+   is a fast read-only request that validates the key and the connection
+   without waiting on a (possibly overloaded) generation model. HTTP errors
+   are thrown as their Arabic message; timeouts as 'timeout'; raw network
+   failures pass through as TypeError so the caller can fall back to a real
+   generation request through the model chain. */
+function geminiPing(key){
+  var ctrl=('AbortController' in window)?new AbortController():null;
+  var timer=ctrl?setTimeout(function(){ctrl.abort()},AI_TIMEOUT_MS):null;
+  var opts={method:'GET',headers:{'x-goog-api-key':key}};
+  if(ctrl)opts.signal=ctrl.signal;
+  var req=fetch('https://generativelanguage.googleapis.com/v1beta/models',opts).then(function(r){
+    return r.json().catch(function(){return {}}).then(function(j){
+      if(r.ok)return true;
+      var gmsg=(j&&j.error&&j.error.message)||'';
+      throw new Error(geminiHttpMsg(r.status,gmsg));
+    });
+  });
+  if(!ctrl){
+    req=Promise.race([req,new Promise(function(_,rej){setTimeout(function(){rej(new Error('timeout'))},AI_TIMEOUT_MS)})]);
+  }
+  return req.then(function(v){if(timer)clearTimeout(timer);return v;},function(e){
+    if(timer)clearTimeout(timer);
+    if(e&&(e.name==='AbortError'))throw new Error('timeout');
+    throw e;
   });
 }
 function parseAiJSON(txt){
@@ -1312,6 +1348,7 @@ function aiErr(boxId,e){
   if(m==='nokey')msg='أضف مفتاح Gemini المجاني أولاً من «الإعدادات».';
   else if(m==='shortkey')msg=AI_SHORTKEY_MSG;
   else if(m==='timeout')msg=AI_TIMEOUT_MSG;
+  else if(m==='network')msg=AI_NETWORK_MSG;
   else msg='تعذّر الاتصال بـ Gemini: '+(m||e)+' — تحقق من صحة المفتاح ومن اتصال الإنترنت ثم أعد المحاولة.';
   box.innerHTML='<div class="err">'+esc(msg)+'</div>';
 }
@@ -1326,15 +1363,28 @@ function testAiKey(){
     if(key.length<20||/\s/.test(key)){aiSetMsg(AI_SHORTKEY_MSG,false);return}
     if(field){var o=aiLoad();o.key=field;aiStore(o);refreshAiUI();}
     btn.disabled=true;btn.textContent='جارٍ الاختبار…';
-    geminiAsk('أعد JSON فقط بهذا الشكل: {"ok":true}').then(function(txt){
-      parseAiJSON(txt);
-      aiSetMsg('نجح الاتصال — مفتاحك يعمل، والمساعد الذكي جاهز في «منشئ الفيديو».'+aiModelNote(),true);
-    }).catch(function(e){
-      var m=e&&e.message;
-      if(m==='timeout')aiSetMsg(AI_TIMEOUT_MSG,false);
-      else if(m==='shortkey')aiSetMsg(AI_SHORTKEY_MSG,false);
-      else if(m==='nokey')aiSetMsg('أدخل المفتاح أولاً ثم اضغط «حفظ المفتاح»',false);
-      else aiSetMsg('فشل الاتصال: '+esc(m||e)+' — تأكد أن المفتاح صحيح وكامل وأنه من Google AI Studio.',false);
+    geminiPing(key).then(function(){
+      aiSetMsg('نجح الاتصال — مفتاحك يعمل، والمساعد الذكي جاهز في «منشئ الفيديو».',true);
+    }).catch(function(e1){
+      var m1=e1&&e1.message;
+      /* An HTTP answer from Google settles it: the key itself is the problem,
+         so show that message directly instead of retrying generation. */
+      if(m1&&m1.indexOf('خطأ HTTP')===0){aiSetMsg('فشل الاتصال: '+esc(m1)+' — تأكد أن المفتاح صحيح وكامل وأنه من Google AI Studio.',false);return}
+      /* Timeout or network failure on the light check: fall back to a real
+         generation request, which now walks the whole model chain and also
+         falls through on timeouts before giving up. */
+      btn.textContent='جارٍ إعادة المحاولة عبر النماذج…';
+      return geminiAsk('أعد JSON فقط بهذا الشكل: {"ok":true}').then(function(txt){
+        parseAiJSON(txt);
+        aiSetMsg('نجح الاتصال — مفتاحك يعمل، والمساعد الذكي جاهز في «منشئ الفيديو».'+aiModelNote(),true);
+      }).catch(function(e){
+        var m=e&&e.message;
+        if(m==='timeout')aiSetMsg(AI_TIMEOUT_MSG,false);
+        else if(m==='network')aiSetMsg(AI_NETWORK_MSG,false);
+        else if(m==='shortkey')aiSetMsg(AI_SHORTKEY_MSG,false);
+        else if(m==='nokey')aiSetMsg('أدخل المفتاح أولاً ثم اضغط «حفظ المفتاح»',false);
+        else aiSetMsg('فشل الاتصال: '+esc(m||e)+' — تأكد أن المفتاح صحيح وكامل وأنه من Google AI Studio.',false);
+      });
     }).then(restoreBtn);
   }catch(e){
     restoreBtn();
