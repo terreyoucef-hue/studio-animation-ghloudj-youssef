@@ -1285,8 +1285,8 @@ function deleteAiKey(){
   refreshAiUI();aiSetMsg('تم حذف المفتاح من هذا الجهاز — لن يعمل المساعد حتى تُدخل مفتاحاً جديداً، وبقية الاستوديو يعمل كما هو.',true);
 }
 var AI_TIMEOUT_MS=30000;
-var AI_TIMEOUT_MSG='انتهت مهلة الاتصال (30 ثانية) رغم تجربة النماذج الثلاثة — تحقق من الإنترنت والمفتاح ثم أعد المحاولة';
-var AI_NETWORK_MSG='تعذّر الوصول إلى خوادم Google رغم تجربة النماذج الثلاثة — تحقق من اتصال الإنترنت ثم أعد المحاولة';
+var AI_TIMEOUT_MSG='انتهت مهلة الاتصال (30 ثانية) رغم تجربة النموذجين — تحقق من الإنترنت والمفتاح ثم أعد المحاولة';
+var AI_NETWORK_MSG='تعذّر الوصول إلى خوادم Google رغم تجربة النموذجين — تحقق من اتصال الإنترنت ثم أعد المحاولة';
 var AI_SHORTKEY_MSG='المفتاح قصير جداً — تأكد أنك نسخت المفتاح كاملاً من Google AI Studio';
 function geminiHttpMsg(status,gmsg){
   var detail=gmsg?(' — '+gmsg):'';
@@ -1301,9 +1301,9 @@ function geminiAsk(prompt){
   var key=aiKey();
   if(!key)return Promise.reject(new Error('nokey'));
   if(key.length<20||/\s/.test(key))return Promise.reject(new Error('shortkey'));
-  var models=['gemini-3.8-flash','gemini-3.6-flash','gemini-3.5-flash-lite'];
+  var models=['gemini-3.8-flash','gemini-3.5-flash-lite'];
   /* Transient or model-specific failures fall through to the next model in
-     order; the caller only sees an error after all three models have failed,
+     order; the caller only sees an error after both models have failed,
      and that error names the last model tried. */
   var RETRY_STATUSES=[404,429,500,502,503];
   function attempt(i){
@@ -1320,7 +1320,7 @@ function geminiAsk(prompt){
         if(!r.ok){
           var gmsg=(j&&j.error&&j.error.message)||'';
           if((RETRY_STATUSES.indexOf(r.status)>=0||/not found/i.test(gmsg))&&i<models.length-1)return attempt(i+1);
-          throw new Error('فشلت النماذج الثلاثة — آخر خطأ من النموذج '+models[i]+': '+geminiHttpMsg(r.status,gmsg));
+          throw new Error('فشل النموذجان — آخر خطأ من النموذج '+models[i]+': '+geminiHttpMsg(r.status,gmsg));
         }
         var parts=(j&&j.candidates&&j.candidates[0]&&j.candidates[0].content&&j.candidates[0].content.parts)||[];
         var txt=parts.map(function(p){return p.text||''}).join('');
