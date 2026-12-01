@@ -229,6 +229,13 @@ footer.sig b{color:var(--gold)}
 .pack-out{width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:10px;color:var(--ink);padding:.55rem .7rem;font-size:.95rem;resize:vertical;font-family:inherit}
 input[type="color"]{padding:.25rem;height:2.75rem}
 
+/* ---------- Follow-up dashboard, quality log, reminders (Phases 2+3) ---------- */
+.num-in{width:92px;background:var(--bg2);border:1px solid var(--line);border-radius:8px;color:var(--ink);padding:.35rem .5rem;font-size:.92rem}
+svg.chart{width:100%;height:auto;display:block}
+.imgprompt{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:.6rem .8rem;margin-bottom:.5rem}
+.rem-banner{background:rgba(232,184,75,.14);border:1px solid var(--gold);border-radius:12px;padding:.7rem .9rem;margin-bottom:1rem;font-weight:700}
+.page .field input[type="date"],.page .field input[type="time"]{width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:10px;color:var(--ink);padding:.55rem .7rem;font-size:1rem}
+
 /* ---------- Responsive ---------- */
 .hamb{display:none}
 @media (max-width:1020px){ .g4{grid-template-columns:repeat(2,1fr)} .g3{grid-template-columns:repeat(2,1fr)} .studio-wrap{grid-template-columns:1fr} .stage-box{position:static} }
@@ -313,6 +320,7 @@ input[type="color"]{padding:.25rem;height:2.75rem}
       <button class="navbtn" data-page="skills" onclick="go('skills')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 3l2.5 5.5L20 9.5l-4 4 1 5.8L12 16.5 7 19.3 8 13.5 4 9.5l5.5-1L12 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>مكتبة المهارات التسع</button>
       <button class="navbtn member-only" data-page="studio" onclick="go('studio')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="3" stroke="currentColor" stroke-width="1.8"/><path d="M10 9.2v5.6l4.8-2.8L10 9.2Z" fill="currentColor"/></svg>منشئ الفيديو</button>
       <button class="navbtn member-only" data-page="projects" onclick="go('projects')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 7a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7Z" stroke="currentColor" stroke-width="1.8"/></svg>مشاريعي</button>
+      <button class="navbtn member-only" data-page="follow" onclick="go('follow')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 19V5m0 14h16M8 16v-5m4 5V8m4 8v-3" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>لوحة المتابعة والتذكيرات</button>
       <button class="navbtn member-only" data-page="addons" onclick="go('addons')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 4v16M4 12h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>الإضافات المطوّرة</button>
       <button class="navbtn" data-page="github" onclick="go('github')"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.1.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.56 9.56 0 0 1 5 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.68-4.57 1.4.36.31.68.92.68 1.85V21c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>النشر على GitHub</button>
       <button class="navbtn admin-only hidden" data-page="members" onclick="go('members')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="9" cy="8" r="3.2" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 19c.6-3 2.8-4.5 5.5-4.5S13.9 16 14.5 19M16 5.5a3.2 3.2 0 0 1 0 6M17.5 14.7c1.7.6 2.7 1.9 3 4.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>المشاركون</button>
@@ -352,7 +360,7 @@ input[type="color"]{padding:.25rem;height:2.75rem}
           <div class="hstat"><b data-count="9">0</b><span>مهارات أنيميشن</span></div>
           <div class="hstat"><b data-count="5">0</b><span>أنماط بصرية</span></div>
           <div class="hstat"><b data-count="4">0</b><span>نسب عرض</span></div>
-          <div class="hstat"><b data-count="6">0</b><span>إضافات مطوّرة</span></div>
+          <div class="hstat"><b data-count="7">0</b><span>إضافات مطوّرة</span></div>
         </div>
       </section>
       <h2 style="font-size:1.5rem">لوحة القيادة</h2>
@@ -361,7 +369,7 @@ input[type="color"]{padding:.25rem;height:2.75rem}
         <div class="card stat" data-reveal style="--d:0ms"><div class="num">9</div><div class="lbl">مهارات أنيميشن مجانية</div></div>
         <div class="card stat" data-reveal style="--d:70ms"><div class="num" id="statProjects">0</div><div class="lbl">مشروع فيديو محفوظ تلقائياً</div></div>
         <div class="card stat" data-reveal style="--d:140ms"><div class="num" id="statScenes">0</div><div class="lbl">مشهد في المشروع الحالي</div></div>
-        <div class="card stat" data-reveal style="--d:210ms"><div class="num">6</div><div class="lbl">إضافات مطوّرة مدمجة</div></div>
+        <div class="card stat" data-reveal style="--d:210ms"><div class="num">7</div><div class="lbl">إضافات مطوّرة مدمجة</div></div>
       </div>
       <div class="grid g2">
         <div class="card" data-reveal="left">
@@ -449,6 +457,9 @@ input[type="color"]{padding:.25rem;height:2.75rem}
             </div>
             <div class="switchrow"><label><input type="checkbox" id="optVoice" onchange="touch()"> تعليق صوتي عربي (نطق المشاهد)</label></div>
             <div class="field" style="margin-top:.4rem"><label for="pVoice">صوت الراوي — اختر من الأصوات العربية المتاحة على جهازك</label><select id="pVoice" onchange="state.voiceName=this.value;scheduleSave()"><option value="">الافتراضي — أول صوت عربي متاح</option></select></div>
+            <div class="field" style="margin-top:.4rem"><label for="pVoiceRate">سرعة النطق: <span id="vrateVal">0.95×</span></label>
+            <input type="range" id="pVoiceRate" min="0.6" max="1.4" step="0.05" value="0.95" style="width:100%" oninput="document.getElementById('vrateVal').textContent=(+this.value).toFixed(2)+'×';scheduleSave()"></div>
+            <p class="small muted">النطق فعلي بصوت جهازك العربي: يعمل أثناء المعاينة (زر «نطق المشهد الحالي» أو تلقائياً مع التشغيل عند تفعيل التعليق الصوتي) ويستمر مشهداً بعد مشهد أثناء التصدير، بزر تشغيل/إيقاف واختيار الصوت والسرعة من هنا.</p>
             <div class="switchrow"><label><input type="checkbox" id="optMusic" onchange="touch()"> موسيقى خلفية هادئة مولّدة</label></div>
             <div class="switchrow"><label><input type="checkbox" id="optCine" checked onchange="touch()"> إطار سينمائي (شريطان أسودان + توقيع)</label></div>
             <div class="switchrow"><label><input type="checkbox" id="optSubs" checked onchange="touch()"> ترجمة مصاحبة (نص المشهد أسفل الشاشة)</label></div>
@@ -459,6 +470,7 @@ input[type="color"]{padding:.25rem;height:2.75rem}
             <h3>قوالب السيناريو الجاهزة</h3>
             <p class="small muted">بنية مشاهد جاهزة حسب المادة والسنة — اختر قالباً فيملأ السيناريو والمشاهد بهيكل كامل قابل للتعديل، مع عبارتي الافتتاح والختام من «حزمة هوية الأستاذ» (في الإعدادات).</p>
             <div class="field"><label for="tplSel">القالب</label><select id="tplSel" onchange="renderTemplateHint()"></select></div>
+            <div class="field"><label for="tplCount">عدد مشاهد القالب عند التطبيق</label><input type="number" id="tplCount" min="3" max="12" step="1" value="6"></div>
             <p class="small muted" id="tplHint"></p>
             <button class="btn block" onclick="askApplyTemplate()">تطبيق القالب على السيناريو والمشاهد</button>
           </div>
@@ -477,11 +489,23 @@ input[type="color"]{padding:.25rem;height:2.75rem}
           </div>
 
           <div class="card" style="margin-top:1rem" data-reveal="left">
-            <h3>المساعد الذكي (Gemini)</h3>
+            <h3>صور المشاهد بالذكاء الاصطناعي</h3>
+            <p class="small muted">لكل مشهد وصف صورة دقيق جاهز للنسخ والاستعمال في أي مولّد صور، مبني من عنوان المشهد ونصّه ونمطه البصري. وإن ربطت مزوّداً متوافقاً مع OpenAI وضبطت «نموذج توليد الصور» في الإعدادات، يمكنك توليد الصورة فعلياً من هنا. حسّن الأوصاف بالمساعد الذكي إن أردت صياغة أغنى.</p>
+            <div class="row">
+              <button class="btn ghost" onclick="renderSceneImages(true)">تحديث أوصاف الصور من المشاهد الحالية</button>
+              <button class="btn teal" onclick="enhanceImagePrompts()">تحسين الأوصاف بالمساعد الذكي</button>
+            </div>
+            <div id="sceneImgs" style="margin-top:.7rem"></div>
+          </div>
+
+          <div class="card" style="margin-top:1rem" data-reveal="left">
+            <h3>المساعد الذكي — Gemini أو مزوّد بديل</h3>
             <p class="small muted">يولّد المشاهد من فكرتك ويطبّق التغييرات حسب طلبك — يحتاج مفتاح Gemini مجانياً يُدخل مرة واحدة من <button class="btn ghost" style="min-height:2rem;padding:.15rem .6rem" onclick="go('settings')">الإعدادات</button><br>
             <span id="aiStatus" class="ai-badge"><i></i><span>جارٍ التحقق من المفتاح…</span></span></p>
             <div class="field"><label for="aiIdea">توليد مشاهد من فكرة الدرس</label>
             <textarea id="aiIdea" rows="2" placeholder="مثال: درس الكسور للسنة الثالثة — النصف والربع بأمثلة من الحياة اليومية"></textarea></div>
+            <div class="field"><label for="aiCount">عدد المشاهد المطلوب — سيُولَّد هذا العدد تماماً (وإن كتبت عدداً في الفكرة نفسها مثل «6 مشاهد» اعتُمد هو)</label>
+            <input type="number" id="aiCount" min="1" max="20" step="1" value="5"></div>
             <button class="btn teal block" id="aiGenBtn" onclick="aiGenerateScenes()">توليد المشاهد بالذكاء الاصطناعي</button>
             <div id="aiGenOut" style="margin-top:.7rem"></div>
             <div class="divider">تغيير حسب الطلب</div>
@@ -509,10 +533,10 @@ input[type="color"]{padding:.25rem;height:2.75rem}
           <div class="stage"><canvas id="stage" width="960" height="540"></canvas></div>
           <div class="transport">
             <button class="btn" id="playBtn" onclick="togglePlay()">تشغيل المعاينة</button>
-            <button class="btn teal" onclick="speakScene()">نطق المشهد الحالي</button>
+            <button class="btn teal" id="speakBtn" onclick="speakToggle()">نطق المشهد الحالي</button>
             <button class="btn rose" id="recBtn" onclick="exportVideo()">تصدير الفيديو</button>
           </div>
-          <div class="small muted" id="recHint" style="margin-top:.4rem">التصدير يسجّل المسرح أثناء التشغيل الكامل للمشاهد الحالية كما هي الآن، ويُنزّل ملف MP4 إن دعمه متصفحك وإلا WebM.</div>
+          <div class="small muted" id="recHint" style="margin-top:.4rem">التصدير يسجّل المسرح أثناء التشغيل الكامل للمشاهد الحالية كما هي الآن، ويُنزّل ملف MP4 إن دعمه متصفحك وإلا WebM. الموسيقى الخلفية والمؤثرات الصوتية المفعّلة تدخل في صوت الملف نفسه، والتعليق الصوتي يُسمَع حياً من مكبّر الجهاز أثناء التصدير مشهداً بعد مشهد (المتصفحات لا تتيح تسجيل صوت نطق الجهاز داخل الملف).</div>
           <div class="small" id="vidSummary" style="margin-top:.3rem;font-weight:700"></div>
           <div class="timeline" id="timeline"></div>
           <div class="card" style="margin-top:1rem">
@@ -563,6 +587,79 @@ input[type="color"]{padding:.25rem;height:2.75rem}
           <li><b>أصوات متعددة</b> — اختيار صوت راوٍ أو راوية أو طفل من أصوات الجهاز المتاحة.</li>
         </ul>
         <p class="small muted">هذه الأفكار موثقة هنا كخارطة طريق للاستوديو، وتُبنى تدريجياً في التحديثات القادمة.</p>
+      </div>
+    </div>
+
+    <!-- ===== Follow-up: video log, AI quality, topic finder, publish reminders (Phases 2+3) ===== -->
+    <div class="page" id="page-follow">
+      <h2 style="font-size:1.5rem">لوحة المتابعة والتذكيرات</h2>
+      <p class="muted">سجلّ فيديوهاتك المنشورة ونتائجها، تابع جودة المساعد الذكي، اكتشف مواضيع دروس جديدة من المنهاج، واضبط تذكيرات نشرك الأسبوعية — كل شيء محفوظ تلقائياً على هذا الجهاز.</p>
+      <div id="remBanner"></div>
+
+      <div class="card" data-reveal>
+        <h3>سجل فيديوهاتي</h3>
+        <p class="small muted">بعد نشر أي فيديو أضفه هنا، ثم حدّث أرقام المشاهدات والإعجابات والتعليقات يدوياً متى شئت — الرسوم البيانية بالأسفل تُبنى من أرقامك هذه.</p>
+        <div class="grid g3" style="gap:.7rem">
+          <div class="field"><label for="vTitle">عنوان الفيديو</label><input id="vTitle" placeholder="عنوان الفيديو المنشور"></div>
+          <div class="field"><label for="vField">المادة</label>
+            <select id="vField"><option>اللغة العربية</option><option>الرياضيات</option><option>النشاط العلمي</option><option>القصص والقيم</option><option>اللغة الفرنسية</option><option>التربية الإسلامية</option><option>التربية المدنية</option><option>النشاط الفني</option></select></div>
+          <div class="field"><label for="vCat">السنة / الفئة</label>
+            <select id="vCat"><option>السنة الأولى ابتدائي</option><option>السنة الثانية ابتدائي</option><option selected>السنة الثالثة ابتدائي</option><option>السنة الرابعة ابتدائي</option><option>السنة الخامسة ابتدائي</option><option>أولياء التلاميذ</option><option>الأساتذة والزملاء</option><option>جمهور عام</option></select></div>
+          <div class="field"><label for="vDate">تاريخ النشر</label><input type="date" id="vDate"></div>
+          <div class="field"><label for="vPlatform">المنصة</label>
+            <select id="vPlatform"><option>يوتيوب</option><option>فيسبوك</option><option>تيك توك</option><option>انستغرام</option><option>أخرى</option></select></div>
+          <div class="field"><label>&nbsp;</label><button class="btn block" onclick="addVideoManual()">إضافة إلى السجل</button></div>
+        </div>
+        <div class="row"><button class="btn teal" onclick="addVideoFromStudio()">أضف فيديو المنشئ الحالي — العنوان والمادة والسنة جاهزة</button></div>
+        <div id="vidList" style="margin-top:.8rem"></div>
+      </div>
+
+      <div class="grid g2" style="margin-top:1rem">
+        <div class="card" data-reveal="left"><h3>أكثر المواد مشاهدة</h3><div id="chartField"></div></div>
+        <div class="card" data-reveal="right"><h3>أفضل الشهور — المشاهدات حسب شهر النشر</h3><div id="chartMonth"></div></div>
+      </div>
+      <div class="card" style="margin-top:1rem" data-reveal>
+        <h3>نموّ الجمهور — المشاهدات التراكمية عبر الشهور</h3>
+        <div id="chartGrowth"></div>
+      </div>
+
+      <div class="card" style="margin-top:1rem" data-reveal>
+        <h3>سجل جودة المساعد</h3>
+        <p class="small muted">يُسجَّل كل توليد ذكي تلقائياً لحظة حدوثه: نوعه، المزوّد والنموذج المستعمل، نجح أم فشل، وقرارك فيه (يُضبط تلقائياً عند موافقتك أو تجاهلك، ويمكنك تعديله من القائمة إن عدّلت الاقتراح بنفسك بعد قبوله).</p>
+        <div id="aiLogStats" style="margin-bottom:.6rem"></div>
+        <div id="aiLogList"></div>
+      </div>
+
+      <div class="card" style="margin-top:1rem" data-reveal>
+        <h3>مكتشف المواضيع</h3>
+        <p class="small muted">اقتراحات مواضيع دروس من منهاج التعليم الابتدائي الجزائري حسب السنة والفصل، مع سبب «لماذا الآن» لكل موضوع — وزر واحد ينقل الموضوع إلى حقل توليد المشاهد في المنشئ.</p>
+        <div class="grid g3" style="gap:.7rem">
+          <div class="field"><label for="tYear">السنة الدراسية</label>
+            <select id="tYear"><option>السنة الأولى ابتدائي</option><option>السنة الثانية ابتدائي</option><option selected>السنة الثالثة ابتدائي</option><option>السنة الرابعة ابتدائي</option><option>السنة الخامسة ابتدائي</option></select></div>
+          <div class="field"><label for="tTerm">الفصل</label>
+            <select id="tTerm"><option value="1">الفصل الأول</option><option value="2">الفصل الثاني</option><option value="3">الفصل الثالث</option></select></div>
+          <div class="field"><label>&nbsp;</label><button class="btn block" onclick="findTopics()">اقترح مواضيع</button></div>
+        </div>
+        <div class="switchrow"><label><input type="checkbox" id="tUseAi" checked> استعمال المساعد الذكي إن كان مربوطاً (وإلا تُستعمل اقتراحات بنك المواضيع المحلي)</label></div>
+        <div id="topicOut" style="margin-top:.6rem"></div>
+      </div>
+
+      <div class="card" style="margin-top:1rem" data-reveal>
+        <h3>تذكيرات النشر الأسبوعية</h3>
+        <p class="small muted">جدول نشر أسبوعي محلي: عند حلول يوم ووقت أي تذكير يُنبّهك الاستوديو داخل الصفحة (وإشعار نظام إن فعّلته) — والنشر نفسه يبقى يدوياً بنسخ «حزمة النشر» من منشئ الفيديو.</p>
+        <div class="grid g3" style="gap:.7rem">
+          <div class="field"><label for="rTitle">عنوان الفيديو</label><input id="rTitle" placeholder="مثال: درس الكسور — النصف والربع"></div>
+          <div class="field"><label for="rPlatform">المنصة</label>
+            <select id="rPlatform"><option>يوتيوب</option><option>فيسبوك</option><option>تيك توك</option><option>انستغرام</option></select></div>
+          <div class="field"><label for="rDay">يوم النشر الأسبوعي</label>
+            <select id="rDay"><option>السبت</option><option>الأحد</option><option>الاثنين</option><option>الثلاثاء</option><option>الأربعاء</option><option>الخميس</option><option>الجمعة</option></select></div>
+          <div class="field"><label for="rTime">وقت النشر</label><input type="time" id="rTime" value="18:00"></div>
+          <div class="field"><label>&nbsp;</label><button class="btn block" onclick="addReminder()">حفظ التذكير</button></div>
+          <div class="field"><label>&nbsp;</label><button class="btn ghost block" onclick="askNotifyPerm()">تفعيل إشعارات النظام أيضاً</button></div>
+        </div>
+        <div id="schedToday"></div>
+        <div id="schedList"></div>
+        <p class="small muted">التنبيه يعمل ما دامت صفحة الاستوديو مفتوحة في المتصفح (الاستوديو صفحة ثابتة بلا خادم يعمل في الخلفية).</p>
       </div>
     </div>
 
@@ -649,11 +746,26 @@ input[type="color"]{padding:.25rem;height:2.75rem}
         <p class="small muted" style="margin-top:.5rem">ملف الحزمة يحتوي بيانات الهوية فقط (الاسم والصفة والمدرسة والألوان والعبارات والأسلوب والمواضيع) — لا كلمات مرور ولا مفاتيح API فيه أبداً.</p>
       </div>
       <div class="card" style="margin-top:1rem" data-reveal>
-        <h3>المساعد الذكي (Gemini)</h3>
+        <h3>المساعد الذكي — Gemini أو مزوّد بديل</h3>
         <p class="small muted">اربط مفتاح Gemini مجانياً من Google AI Studio ليصبح في الاستوديو مساعد ذكي حقيقي: يولّد المشاهد من فكرة درسك، ويطبّق التغييرات حسب طلبك (عنوان أقصر، لوحة ألوان دافئة، إعادة صياغة…) — وكل تغيير يُعرض عليك للموافقة قبل تطبيقه. المفتاح يُحفظ على هذا الجهاز فقط، ولا يُرسَل إلا إلى Google Gemini عند استعمال المساعد، ولا يُضمَّن في النسخ الاحتياطية المحلية ولا في أي ملف نسخ احتياطي تصدّره.</p>
         <div class="field"><label for="aiKey">مفتاح Gemini API</label>
           <div class="pwd-wrap"><input id="aiKey" type="password" autocomplete="off" placeholder="الصق مفتاحك هنا">
           <button type="button" class="pwd-eye" onclick="togglePwd('aiKey',this)" aria-label="إظهار المفتاح">إظهار</button></div>
+        </div>
+        <div class="field"><label for="aiProvider">مزوّد المساعد الذكي</label>
+          <select id="aiProvider" onchange="aiProviderChanged()">
+            <option value="gemini">Google Gemini — افتراضي (المفتاح أعلاه)</option>
+            <option value="openai">متوافق مع OpenAI — Grok من xAI أو غيره</option>
+          </select></div>
+        <div id="oaiBox" class="hidden">
+          <div class="field"><label for="oaiBase">عنوان الواجهة (Base URL)</label><input id="oaiBase" dir="ltr" value="https://api.x.ai/v1"></div>
+          <div class="field"><label for="oaiModel">اسم نموذج المحادثة</label><input id="oaiModel" dir="ltr" placeholder="مثال: grok-4 أو gpt-4o-mini"></div>
+          <div class="field"><label for="oaiKey">مفتاح المزوّد البديل</label>
+            <div class="pwd-wrap"><input id="oaiKey" type="password" autocomplete="off" placeholder="يُحفظ على هذا الجهاز فقط">
+            <button type="button" class="pwd-eye" onclick="togglePwd('oaiKey',this)" aria-label="إظهار المفتاح">إظهار</button></div></div>
+          <div class="field"><label for="oaiImgModel">نموذج توليد الصور (اختياري — لتوليد صور المشاهد فعلياً من بطاقة «صور المشاهد»)</label><input id="oaiImgModel" dir="ltr" placeholder="مثال: grok-2-image أو gpt-image-1"></div>
+          <div class="row"><button class="btn" onclick="saveOai()">حفظ إعدادات المزوّد البديل</button></div>
+          <p class="small muted">تُستعمل هذه الإعدادات فقط عند اختيار المزوّد المتوافق مع OpenAI أعلاه. مفتاحه يُحفظ على هذا الجهاز فقط، ولا يدخل في أي نسخة احتياطية أو ملف تصدير — تماماً كمفتاح Gemini.</p>
         </div>
         <div class="row">
           <button class="btn" onclick="saveAiKey()">حفظ المفتاح</button>
@@ -726,7 +838,8 @@ var ADDONS=[
  {key:'optCine',name:'الإطار السينمائي',desc:'شريطان أسودان وتوهج خفيف وتوقيعك أسفل الفيديو — طابع الأفلام الحديثة.',icon:'M3 6h18M3 18h18M5 3v18M19 3v18'},
  {key:'optSubs',name:'الترجمة المصاحبة',desc:'نص المشهد يظهر أسفل الشاشة بخط واضح — يدعم الفهم والمتابعة الصامتة.',icon:'M4 6h16v12H4z M7 12h4m-4 3h7'},
  {key:'fxDraw',name:'الرسم اليدوي الحي',desc:'عناوين تُرسم حرفاً حرفاً ونقاط تظهر تدريجياً كأن يداً ترسم على السبورة.',icon:'M4 20c4-1 14-11 15-15l-3-3C12 3 3 16 4 20Z'},
- {key:'fxConfetti',name:'احتفال الإنجاز',desc:'قصاصات ملوّنة تتطاير في المشهد الختامي لتشجيع التلاميذ.',icon:'M5 5l2 2M12 3v3M19 5l-2 2M4 12h3M17 12h3M6 19l2-2M18 19l-2-2'}
+ {key:'fxConfetti',name:'احتفال الإنجاز',desc:'قصاصات ملوّنة تتطاير في المشهد الختامي لتشجيع التلاميذ.',icon:'M5 5l2 2M12 3v3M19 5l-2 2M4 12h3M17 12h3M6 19l2-2M18 19l-2-2'},
+ {key:'fxSfx',name:'المؤثرات الصوتية',desc:'أصوات انتقال قصيرة مولّدة بـ WebAudio عند تبدّل كل مشهد وجرس ختامي في نهاية الفيديو — تعمل في المعاينة وتدخل في صوت الفيديو المُصدَّر.',icon:'M4 10v4h3l5 4V6l-5 4H4Z M15.5 9.5l5 5M20.5 9.5l-5 5'}
 ];
 
 /* ================= State (session memory only) ================= */
@@ -737,8 +850,9 @@ var state={
   projects:[],
   page:'dash', history:[],
   playing:false, sceneIdx:0, sceneStart:0,
-  fx:{fxDraw:true,fxConfetti:true},
+  fx:{fxDraw:true,fxConfetti:true,fxSfx:true},
   pipeline:{cur:0,done:[false,false,false,false,false,false]},
+  vidlog:[], aiLog:[], schedule:[],
   accent:'#e8b84b',
   voiceName:'', projectId:null,
   scenes:[
@@ -768,7 +882,8 @@ function collectSnapshot(){
     session:state.user?{id:state.user.id,guest:!!state.user.guest}:null,
     projects:state.projects, fx:state.fx, scenes:state.scenes, sceneIdx:state.sceneIdx, projectId:state.projectId||null,
     pipeline:state.pipeline, identity:collectIdentity(),
-    studio:{title:gv('pTitle'),cat:gv('pCat'),field:gv('pField'),skill:gv('pSkill'),ratio:gv('pRatio'),res:gv('pRes'),style:gv('pStyle'),speed:gv('pSpeed'),vname:state.voiceName||'',
+    vidlog:state.vidlog, aiLog:state.aiLog, schedule:state.schedule,
+    studio:{title:gv('pTitle'),cat:gv('pCat'),field:gv('pField'),skill:gv('pSkill'),ratio:gv('pRatio'),res:gv('pRes'),style:gv('pStyle'),speed:gv('pSpeed'),vrate:gv('pVoiceRate'),vname:state.voiceName||'',
       voice:gc('optVoice'),music:gc('optMusic'),cine:gc('optCine'),subs:gc('optSubs'),lower:gv('pLower'),script:gv('pScript')},
     settings:{dark:document.body.classList.contains('dark'),accent:state.accent||'#e8b84b',sig:gv('setSig'),school:gv('setSchool')}
   };
@@ -809,6 +924,7 @@ function applyStudioFields(snap){
   if(st.skill){state.pendingSkill=st.skill;setV('pSkill',st.skill)}
   if(st.vname!=null){state.voiceName=st.vname;populateVoices()}
   if(st.speed){setV('pSpeed',st.speed);var sv=$('speedVal');if(sv)sv.textContent=st.speed+'×'}
+  if(st.vrate){setV('pVoiceRate',st.vrate);var vv=$('vrateVal');if(vv)vv.textContent=(+st.vrate).toFixed(2)+'×'}
   setC('optVoice',!!st.voice);setC('optMusic',!!st.music);setC('optCine',st.cine!==false);setC('optSubs',st.subs!==false);
   setV('pLower',st.lower);setV('pScript',st.script);
   var se=snap.settings||{};
@@ -824,6 +940,9 @@ function applySnapshot(snap){
   state.projects=snap.projects||[];
   if(snap.fx)state.fx=snap.fx;
   if(snap.pipeline&&Array.isArray(snap.pipeline.done))state.pipeline=snap.pipeline;
+  if(Array.isArray(snap.vidlog))state.vidlog=snap.vidlog;
+  if(Array.isArray(snap.aiLog))state.aiLog=snap.aiLog;
+  if(Array.isArray(snap.schedule))state.schedule=snap.schedule;
   if(snap.identity)applyIdentityFields(snap.identity);
   if(snap.scenes&&snap.scenes.length)state.scenes=snap.scenes;
   state.projectId=snap.projectId||null;
@@ -922,7 +1041,7 @@ function changePwd(){
 
 /* ================= Navigation ================= */
 function go(p){
-  if(state.user&&state.user.guest&&(p==='studio'||p==='projects'||p==='addons')){toast('هذه الصفحة للأعضاء — أنشئ حساباً مجانياً للوصول إليها');p='skills'}
+  if(state.user&&state.user.guest&&(p==='studio'||p==='projects'||p==='addons'||p==='follow')){toast('هذه الصفحة للأعضاء — أنشئ حساباً مجانياً للوصول إليها');p='skills'}
   if(p==='members'&&!(state.user&&state.user.admin)){toast('قسم المشاركين خاص بالمشرف');return}
   if(state.page&&state.page!==p)state.history.push(state.page);
   state.page=p;
@@ -930,7 +1049,8 @@ function go(p){
   var pg=$('page-'+p); if(pg)pg.classList.add('on');
   document.querySelectorAll('.navbtn').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-page')===p)});
   $('sidebar').classList.remove('open');
-  if(p==='studio'){buildPrompt();renderScenes();renderTimeline();drawFrame(performance.now());refreshAiUI();renderPipeline();renderPublishPack(false)}
+  if(p==='studio'){buildPrompt();renderScenes();renderTimeline();drawFrame(performance.now());refreshAiUI();renderPipeline();renderPublishPack(false);renderSceneImages()}
+  if(p==='follow'){renderVidlog();renderAiLog();renderSchedule();checkReminders()}
   if(p==='members')renderMembers();
   if(p==='settings'){renderBackups();renderAccInfo();refreshAiUI()}
   window.scrollTo({top:0});
@@ -1020,7 +1140,8 @@ function renderScenes(){
     '<div class="field"><label>العنوان</label><input value="'+esc(sc.title)+'" oninput="state.scenes['+i+'].title=this.value;syncSceneUI()"></div>'+
     '<div class="field"><label>نص الشرح / التعليق</label><textarea rows="2" oninput="state.scenes['+i+'].text=this.value;syncSceneUI()">'+esc(sc.text)+'</textarea></div>'+
     '<div class="field" style="margin:0"><label>المدة (ثوانٍ): <span>'+sc.dur+'</span></label><input type="range" min="3" max="15" step="1" value="'+sc.dur+'" style="width:100%" oninput="state.scenes['+i+'].dur=+this.value;this.previousElementSibling.querySelector(\'span\').textContent=this.value;syncSceneUI()"></div>'+
-    '<div class="field" style="margin:.5rem 0 0"><label>النمط البصري لهذا المشهد</label><select onchange="state.scenes['+i+'].style=this.value||undefined;syncSceneUI()">'+styleOptions(sc.style)+'</select></div></div>';
+    '<div class="field" style="margin:.5rem 0 0"><label>النمط البصري لهذا المشهد</label><select onchange="state.scenes['+i+'].style=this.value||undefined;syncSceneUI()">'+styleOptions(sc.style)+'</select></div>'+
+    '<div class="field" style="margin:.5rem 0 0"><label>العنصر البصري / المخطط المرسوم داخل المشهد</label><select onchange="state.scenes['+i+'].viz=this.value;syncSceneUI()">'+vizOptions(sc.viz)+'</select></div></div>';
   }).join('');
 }
 function styleOptions(sel){
@@ -1028,6 +1149,10 @@ function styleOptions(sel){
   return opts.map(function(o){return '<option value="'+o[0]+'"'+(o[0]===(sel||'')?' selected':'')+'>'+o[1]+'</option>'}).join('');
 }
 function styleName(k){return {board:'سبورة بيضاء',night:'ليلي سينمائي',paper:'قصاصات ورق',water:'ألوان مائية',chalk:'طباشير على سبورة خضراء'}[k]||'نمط الفيديو العام'}
+function vizOptions(sel){
+  var opts=[['auto','تلقائي — يُستنتج من نص المشهد'],['fraction','مخطط كسر — دائرة مقسّمة إلى أجزاء متساوية'],['bars','مخطط أعمدة بيانية'],['shapes','أشكال هندسية مرسومة'],['numberline','خط أعداد متحرك'],['none','بدون عنصر بصري']];
+  return opts.map(function(o){return '<option value="'+o[0]+'"'+(o[0]===(sel||'auto')?' selected':'')+'>'+o[1]+'</option>'}).join('');
+}
 function syncSceneUI(){renderTimeline();$('statScenes').textContent=state.scenes.length;touch()}
 function addScene(){state.scenes.push({title:'مشهد جديد',text:'اكتب نص الشرح هنا…',dur:5});renderScenes();syncSceneUI()}
 function delScene(i){if(state.scenes.length<=1)return toast('يجب أن يبقى مشهد واحد على الأقل');state.scenes.splice(i,1);if(state.sceneIdx>=state.scenes.length)state.sceneIdx=0;renderScenes();syncSceneUI()}
@@ -1037,7 +1162,7 @@ function renderTimeline(){
     return '<button class="scene-chip '+(i===state.sceneIdx?'on':'')+'" onclick="jumpScene('+i+')">مشهد '+(i+1)+'<small>'+esc(sc.title)+' — '+sc.dur+' ثا</small></button>';
   }).join('');
 }
-function jumpScene(i){state.sceneIdx=i;state.sceneStart=performance.now();renderTimeline();drawFrame(performance.now());if(state.playing&&$('optVoice').checked)speakScene()}
+function jumpScene(i){state.sceneIdx=i;state.sceneStart=performance.now();renderTimeline();drawFrame(performance.now());sfx('pop');if(state.playing&&$('optVoice').checked)speakScene()}
 
 /* ================= Prompt builder ================= */
 function curSkill(){return SKILLS.find(function(s){return s.id===$('pSkill').value})||SKILLS[0]}
@@ -1089,6 +1214,11 @@ function drawFrame(now){
   var speed=+$('pSpeed').value; elapsed*=speed;
   var prog=Math.min(1,elapsed/Math.max(1,sc.dur));
   ctx.fillStyle=st.bg;ctx.fillRect(0,0,W,H);
+  /* Entrance transition for every scene (fade-in + gentle rise, eased):
+     it lives inside drawFrame itself, so it runs identically in the live
+     preview and in the exported recording — scenes no longer hard-cut. */
+  var enterT=Math.min(1,elapsed/0.55),enterE=1-Math.pow(1-enterT,3);
+  ctx.save();ctx.globalAlpha=0.3+0.7*enterE;ctx.translate(0,(1-enterE)*H*0.035);
   /* decorative shapes */
   ctx.save();ctx.globalAlpha=.5;
   for(var i=0;i<5;i++){
@@ -1112,7 +1242,7 @@ function drawFrame(now){
   var uw=W*.3*Math.min(1,elapsed/1.4);ctx.moveTo(W/2-uw,H*.38);ctx.lineTo(W/2+uw,H*.38);ctx.stroke();
   /* body text wrapped */
   ctx.fillStyle=st.sub;ctx.font='600 '+Math.round(H*.042)+'px Cairo';
-  wrapText(sc.text,W/2,H*.5,W*.8,H*.062,Math.min(1,elapsed/2.4));
+  wrapText(sc.text,W/2,H*.5,W*.8,H*.062,state.playing?Math.min(1,elapsed/2.4):1);
   /* skill badge */
   var s=curSkill();
   ctx.fillStyle=st.accent;roundRect(W*.06,H*.06,W*.30,H*.075,12);ctx.fill();
@@ -1134,6 +1264,8 @@ function drawFrame(now){
       var cx=(k*53+((now/6)%(W)))%W, cy=((k*89)+((now/3)%(H*.6)))%(H*.6)+20;
       ctx.fillRect(cx,cy,8,12);}
   }
+  /* per-scene drawn visual / diagram (الرسوم والمخططات داخل المشهد) */
+  drawViz(sc,st,W,H,prog);
   /* lower-third banner (station 5 touch) */
   var lt=gv('pLower');
   if(lt){
@@ -1142,12 +1274,86 @@ function drawFrame(now){
     ctx.fillStyle=st.accent;roundRect(W/2-lw/2,H*.70,lw,H*.062,10);ctx.fill();
     ctx.fillStyle='#231a02';ctx.textAlign='center';ctx.fillText(lt,W/2,H*.70+H*.043);
   }
+  ctx.restore();
   /* cinematic frame + signature */
   if($('optCine').checked){
     ctx.fillStyle='#000';ctx.fillRect(0,0,W,H*.055);ctx.fillRect(0,H*.945,W,H*.055);
     ctx.fillStyle='#e8b84b';ctx.font='700 '+Math.round(H*.032)+'px Cairo';ctx.textAlign='center';
     ctx.fillText($('setSig').value+' • '+$('setSchool').value,W/2,H*.985);
   }
+}
+/* ---- Per-scene visuals & diagrams (الرسوم والمخططات) ----
+   Every scene draws a real animated diagram on the stage, chosen per scene
+   (scene.viz) or inferred from its words: a fraction pie for نصف/ربع/كسر…,
+   a bar chart for comparisons, a moving number line, or drawn shapes.
+   Because it is part of drawFrame, it animates with the scene progress in
+   the preview AND in the exported video. */
+function detectViz(sc){
+  if(sc.viz&&sc.viz!=='auto')return sc.viz;
+  var t=(sc.title||'')+' '+(sc.text||'');
+  if(/نصف|ربع|ثلث|خمس|سدس|كسر|كسور|أجزاء متساوية/.test(t))return 'fraction';
+  if(/مخطط|بياني|أعمدة|قارن|مقارنة|أكبر من|أصغر من|نتائج|أصوات/.test(t))return 'bars';
+  if(/خط الأعداد|الترتيب التصاعدي|الترتيب التنازلي|نعدّ|نحصي|الأعداد من/.test(t))return 'numberline';
+  if(/شكل|أشكال|مربع|مثلث|دائرة|مستطيل|مكعب|هندس/.test(t))return 'shapes';
+  return gv('pField')==='الرياضيات'?'fraction':'shapes';
+}
+function fracDenom(sc){
+  var t=(sc.title||'')+' '+(sc.text||'');
+  if(/نصف/.test(t))return 2;
+  if(/ثلث/.test(t))return 3;
+  if(/خمس/.test(t))return 5;
+  if(/سدس/.test(t))return 6;
+  if(/ثمن/.test(t))return 8;
+  if(/عشر/.test(t))return 10;
+  return 4;
+}
+function drawViz(sc,st,W,H,prog){
+  var kind=detectViz(sc);
+  if(kind==='none')return;
+  var cy=H*0.665,maxH=H*0.115;
+  ctx.save();ctx.textAlign='center';ctx.direction='rtl';
+  if(kind==='fraction'){
+    var n=fracDenom(sc),R=H*0.06,cx=W/2;
+    var filled=Math.floor(prog*n+0.0001);
+    for(var i=0;i<n;i++){
+      ctx.beginPath();ctx.moveTo(cx,cy);
+      ctx.arc(cx,cy,R,(i/n)*Math.PI*2-Math.PI/2,((i+1)/n)*Math.PI*2-Math.PI/2);
+      ctx.closePath();
+      ctx.fillStyle=i<filled?st.accent:st.shape;ctx.globalAlpha=i<filled?0.95:0.35;ctx.fill();
+      ctx.globalAlpha=1;ctx.strokeStyle=st.ink;ctx.lineWidth=2;ctx.stroke();
+    }
+    ctx.fillStyle=st.ink;ctx.font='800 '+Math.round(H*0.032)+'px Cairo';
+    ctx.fillText('جزء واحد من '+n+' أجزاء متساوية',cx,cy+R+H*0.042);
+  }else if(kind==='bars'){
+    var vals=[0.45,0.8,0.6,1],labels=['أ','ب','ج','د'],bw=W*0.055,gap=W*0.035;
+    var totalW=4*bw+3*gap,x0=W/2-totalW/2,base=cy+maxH*0.55;
+    ctx.strokeStyle=st.ink;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x0-10,base);ctx.lineTo(x0+totalW+10,base);ctx.stroke();
+    for(var b=0;b<4;b++){
+      var bh=vals[b]*maxH*Math.min(1,prog*1.5);
+      ctx.fillStyle=b%2?st.shape:st.accent;ctx.fillRect(x0+b*(bw+gap),base-bh,bw,bh);
+      ctx.fillStyle=st.ink;ctx.font='700 '+Math.round(H*0.03)+'px Cairo';
+      ctx.fillText(labels[b],x0+b*(bw+gap)+bw/2,base+H*0.04);
+    }
+  }else if(kind==='numberline'){
+    var x1=W*0.32,x2=W*0.68,y=cy+maxH*0.3;
+    ctx.strokeStyle=st.ink;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x1,y);ctx.lineTo(x2,y);ctx.stroke();
+    ctx.font='700 '+Math.round(H*0.03)+'px Cairo';ctx.fillStyle=st.ink;
+    for(var k2=0;k2<=5;k2++){var tx=x1+(x2-x1)*k2/5;ctx.beginPath();ctx.moveTo(tx,y-7);ctx.lineTo(tx,y+7);ctx.stroke();ctx.fillText(String(k2),tx,y+H*0.045)}
+    var mx=x1+(x2-x1)*Math.min(1,prog);
+    ctx.fillStyle=st.accent;ctx.beginPath();ctx.arc(mx,y-H*0.035,H*0.016,0,7);ctx.fill();
+    ctx.strokeStyle=st.accent;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(mx,y-H*0.02);ctx.lineTo(mx,y);ctx.stroke();
+  }else{ /* shapes */
+    var s=H*0.075,y2=cy-s/2,xs=[W/2-s*1.7,W/2-s/2,W/2+s*0.7];
+    var grow=0.4+0.6*Math.min(1,prog*1.3);
+    ctx.save();ctx.translate(W/2,cy);ctx.scale(grow,grow);ctx.translate(-W/2,-cy);
+    ctx.fillStyle=st.shape;ctx.globalAlpha=.85;ctx.beginPath();ctx.arc(xs[0]+s/2,cy,s/2,0,7);ctx.fill();
+    ctx.globalAlpha=1;ctx.fillStyle=st.accent;ctx.fillRect(xs[1],y2,s,s);
+    ctx.fillStyle=st.shape;ctx.beginPath();ctx.moveTo(xs[2]+s/2,y2);ctx.lineTo(xs[2]+s,y2+s);ctx.lineTo(xs[2],y2+s);ctx.closePath();ctx.fill();
+    ctx.restore();
+    ctx.fillStyle=st.ink;ctx.font='700 '+Math.round(H*0.03)+'px Cairo';
+    ctx.fillText('دائرة • مربع • مثلث',W/2,cy+s/2+H*0.045);
+  }
+  ctx.restore();
 }
 function roundRect(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
 function wrapText(text,x,y,maxW,lineH,reveal){
@@ -1163,8 +1369,8 @@ function loop(now){
   var sc=state.scenes[state.sceneIdx];
   drawFrame(now);
   if((now-state.sceneStart)/1000*(+$('pSpeed').value)>=sc.dur){
-    if(state.sceneIdx<state.scenes.length-1){state.sceneIdx++;state.sceneStart=now;renderTimeline();if($('optVoice').checked)speakScene()}
-    else{stopPlay();if(recorder&&recorder.state==='recording'){pendingStop=true;setTimeout(function(){if(pendingStop&&recorder&&recorder.state==='recording')recorder.stop()},400)}return}
+    if(state.sceneIdx<state.scenes.length-1){state.sceneIdx++;state.sceneStart=now;renderTimeline();sfx('pop');if($('optVoice').checked)speakScene()}
+    else{sfx('chime');stopPlay();if(recorder&&recorder.state==='recording'){pendingStop=true;setTimeout(function(){if(pendingStop&&recorder&&recorder.state==='recording')recorder.stop()},400)}return}
   }
   raf=requestAnimationFrame(loop);
 }
@@ -1180,6 +1386,7 @@ function stopPlay(){
   state.playing=false;$('playBtn').textContent='تشغيل المعاينة';
   if(raf)cancelAnimationFrame(raf);
   if(window.speechSynthesis)speechSynthesis.cancel();
+  setSpeakBtn(false);
   stopMusic();drawFrame(performance.now());
 }
 function populateVoices(){
@@ -1189,20 +1396,86 @@ function populateVoices(){
   sel.innerHTML='<option value="">الافتراضي — أول صوت عربي متاح</option>'+vs.map(function(v){return '<option value="'+esc(v.name)+'"'+(v.name===cur?' selected':'')+'>'+esc(v.name)+'</option>'}).join('');
   if(cur)sel.value=cur;
 }
+/* ---- Real spoken narration (استنطاق فعلي) ----
+   The scene script is spoken aloud with the device's Arabic voice: the
+   chosen narrator voice, at the chosen rate, chunked sentence by sentence
+   (one long utterance is silently cut off by Chrome/Android after ~15s —
+   chunking is the root fix), with speechSynthesis.resume() to defeat the
+   known "paused engine" stall. The transport button toggles play/stop. */
+function setSpeakBtn(on){var b=$('speakBtn');if(b)b.textContent=on?'إيقاف النطق':'نطق المشهد الحالي'}
+function speakToggle(){
+  if(!('speechSynthesis' in window))return toast('النطق غير مدعوم في هذا المتصفح');
+  if(speechSynthesis.speaking||speechSynthesis.pending){speechSynthesis.cancel();setSpeakBtn(false)}
+  else speakScene();
+}
 function speakScene(){
   if(!('speechSynthesis' in window))return toast('النطق غير مدعوم في هذا المتصفح');
   speechSynthesis.cancel();
   var sc=state.scenes[state.sceneIdx];
-  var u=new SpeechSynthesisUtterance(sc.title+'. '+sc.text);
-  u.lang='ar-SA';u.rate=0.95;
+  if(!sc)return;
+  var rate=parseFloat(gv('pVoiceRate'))||0.95;
+  var text=(sc.title+'. '+sc.text).replace(/\s+/g,' ').trim();
+  var parts=text.match(/[^.!؟?؛;…]+[.!؟?؛;…]*/g)||[text];
+  var chunks=[],cur='';
+  parts.forEach(function(p){
+    p=p.trim();if(!p)return;
+    if(cur&&(cur+' '+p).length>110){chunks.push(cur);cur=p}
+    else cur=cur?cur+' '+p:p;
+  });
+  if(cur)chunks.push(cur);
+  if(!chunks.length)return;
   var vs=speechSynthesis.getVoices();
-  var ar=state.voiceName?vs.find(function(v){return v.name===state.voiceName}):null;
-  if(!ar)ar=vs.find(function(v){return v.lang&&v.lang.indexOf('ar')===0});
-  if(ar)u.voice=ar;
-  speechSynthesis.speak(u);
+  var voice=state.voiceName?vs.find(function(v){return v.name===state.voiceName}):null;
+  if(!voice)voice=vs.find(function(v){return v.lang&&v.lang.indexOf('ar')===0});
+  chunks.forEach(function(c,idx){
+    var u=new SpeechSynthesisUtterance(c);
+    u.lang='ar-SA';u.rate=rate;
+    if(voice)u.voice=voice;
+    if(idx===0)u.onstart=function(){setSpeakBtn(true)};
+    u.onend=function(){if(idx===chunks.length-1)setSpeakBtn(false)};
+    u.onerror=function(){if(idx===chunks.length-1)setSpeakBtn(false)};
+    speechSynthesis.speak(u);
+  });
+  if(speechSynthesis.paused)speechSynthesis.resume();
 }
-/* gentle generated music */
-var AC=null;
+/* gentle generated music + sound effects (WebAudio) */
+var AC=null,recDest=null,musicBusNode=null;
+/* One shared bus for music and effects: it feeds the speakers always, and
+   — while exporting — also a MediaStreamDestination whose audio track is
+   merged into the recorded file, so the exported video really has sound. */
+function musicBus(){
+  if(!musicBusNode){
+    musicBusNode=AC.createGain();musicBusNode.gain.value=0.9;
+    musicBusNode.connect(AC.destination);
+    if(recDest)musicBusNode.connect(recDest);
+  }
+  return musicBusNode;
+}
+function sfx(kind){
+  if(!state.fx.fxSfx)return;
+  try{
+    AC=AC||new (window.AudioContext||window.webkitAudioContext)();
+    if(AC.state==='suspended')AC.resume();
+    var t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();
+    o.connect(g);g.connect(musicBus());
+    if(kind==='chime'){
+      o.type='sine';
+      o.frequency.setValueAtTime(659.25,t);o.frequency.setValueAtTime(880,t+0.13);
+      g.gain.setValueAtTime(0.0001,t);
+      g.gain.exponentialRampToValueAtTime(0.12,t+0.03);
+      g.gain.exponentialRampToValueAtTime(0.0001,t+0.55);
+      o.start(t);o.stop(t+0.6);
+    }else{
+      o.type='triangle';
+      o.frequency.setValueAtTime(520,t);
+      o.frequency.exponentialRampToValueAtTime(780,t+0.09);
+      g.gain.setValueAtTime(0.0001,t);
+      g.gain.exponentialRampToValueAtTime(0.10,t+0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001,t+0.16);
+      o.start(t);o.stop(t+0.2);
+    }
+  }catch(e){/* audio unavailable */}
+}
 function startMusic(){
   try{
     AC=AC||new (window.AudioContext||window.webkitAudioContext)();
@@ -1218,7 +1491,7 @@ function startMusic(){
       g.gain.setValueAtTime(0.0001,AC.currentTime);
       g.gain.exponentialRampToValueAtTime(0.05,AC.currentTime+0.08);
       g.gain.exponentialRampToValueAtTime(0.0001,AC.currentTime+0.9);
-      o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+1);
+      o.connect(g);g.connect(musicBus());o.start();o.stop(AC.currentTime+1);
       step++;musicNodes.timers.push(setTimeout(play,620));
     };
     play();
@@ -1235,6 +1508,22 @@ function exportVideo(){
   if(recorder&&recorder.state==='recording')return;
   chunks=[];pendingStop=false;
   var stream=cv.captureStream(30);
+  /* Give the recording a real audio track: route the shared WebAudio bus
+     (generated music + sound effects) into a MediaStreamDestination and
+     merge its audio track with the canvas video track. Previously the
+     export captured the canvas only, so exported videos were silent.
+     (The device's text-to-speech voice cannot be captured by any browser
+     API, so the narration plays aloud through the speakers during export,
+     scene by scene, while the music and effects are embedded in the file.) */
+  recDest=null;musicBusNode=null;
+  if($('optMusic').checked||state.fx.fxSfx){
+    try{
+      AC=AC||new (window.AudioContext||window.webkitAudioContext)();
+      if(AC.state==='suspended')AC.resume();
+      recDest=AC.createMediaStreamDestination();
+      stream=new MediaStream(stream.getVideoTracks().concat(recDest.stream.getAudioTracks()));
+    }catch(e){recDest=null}
+  }
   /* Prefer MP4 where the browser can record it (plays everywhere);
      otherwise fall back to WebM. The file extension follows the real
      recorded format. The recording always uses the CURRENT studio state —
@@ -1247,7 +1536,7 @@ function exportVideo(){
   recorder=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:6e6});
   recorder.ondataavailable=function(e){if(e.data.size)chunks.push(e.data)};
   recorder.onstop=function(){
-    pendingStop=false;
+    pendingStop=false;recDest=null;musicBusNode=null;
     var blob=new Blob(chunks,{type:mime.split(';')[0]});
     var a=document.createElement('a');a.href=URL.createObjectURL(blob);
     a.download=($('pTitle').value||'video').replace(/[\\/:*?"<>|]/g,'-')+'.'+ext;a.click();
@@ -1269,13 +1558,14 @@ function exportVideo(){
 /* ================= Projects ================= */
 function projectData(){
   return {title:$('pTitle').value,cat:$('pCat').value,field:$('pField').value,skill:$('pSkill').value,
-    ratio:$('pRatio').value,res:$('pRes').value,style:$('pStyle').value,speed:$('pSpeed').value,vname:state.voiceName||'',
+    ratio:$('pRatio').value,res:$('pRes').value,style:$('pStyle').value,speed:$('pSpeed').value,vrate:gv('pVoiceRate'),vname:state.voiceName||'',
     voice:$('optVoice').checked,music:$('optMusic').checked,cine:$('optCine').checked,subs:$('optSubs').checked,
     scenes:JSON.parse(JSON.stringify(state.scenes)),savedAt:new Date().toISOString()};
 }
 function loadProject(p){
   $('pTitle').value=p.title;$('pCat').value=p.cat;$('pField').value=p.field;$('pSkill').value=p.skill;
   $('pRatio').value=p.ratio;$('pRes').value=p.res;$('pStyle').value=p.style;$('pSpeed').value=p.speed||1;
+  if(p.vrate){setV('pVoiceRate',p.vrate);var vv3=$('vrateVal');if(vv3)vv3.textContent=(+p.vrate).toFixed(2)+'×'}
   $('optVoice').checked=!!p.voice;$('optMusic').checked=!!p.music;$('optCine').checked=p.cine!==false;$('optSubs').checked=p.subs!==false;
   state.scenes=JSON.parse(JSON.stringify(p.scenes));state.sceneIdx=0;
   state.projectId=p.id||null;
@@ -1349,10 +1639,95 @@ function aiLoad(){try{var o=JSON.parse(localStorage.getItem(AI_LS)||'{}');return
 function aiStore(o){try{localStorage.setItem(AI_LS,JSON.stringify(o))}catch(e){}}
 function aiKey(){return (aiLoad().key||'').trim()}
 function aiSetMsg(html,ok){var m=$('aiKeyMsg');if(m)m.innerHTML=html?('<div class="'+(ok?'okmsg':'err')+'">'+html+'</div>'):''}
+/* ---- Provider choice (Phase 3): Gemini by default, or any
+   OpenAI-compatible endpoint (Grok/xAI, OpenAI…) with its own key, base
+   URL and model — all stored in the same device-only AI entry, never in
+   snapshots, backups or exported files. aiAsk() dispatches to either. ---- */
+function aiProvider(){var o=aiLoad();return o.provider==='openai'?'openai':'gemini'}
+function aiProviderName(){return aiProvider()==='openai'?'متوافق OpenAI':'Gemini'}
+function aiAsk(prompt){return aiProvider()==='openai'?openaiAsk(prompt):geminiAsk(prompt)}
+function aiReady(){
+  if(aiProvider()==='openai'){
+    var c=aiLoad().oai||{};
+    if(!c.key){toast('المزوّد البديل مختار لكن مفتاحه غير مضبوط — اضبطه من «الإعدادات»');go('settings');return false}
+    if(!c.model){toast('اكتب اسم نموذج المزوّد البديل في «الإعدادات» أولاً');go('settings');return false}
+    return true;
+  }
+  if(!aiKey()){aiNeedKey();return false}
+  return true;
+}
+function aiReadySilent(){
+  if(aiProvider()==='openai'){var c=aiLoad().oai||{};return !!(c.key&&c.model)}
+  return !!aiKey();
+}
+function openaiAsk(prompt){
+  var o=aiLoad(),c=o.oai||{};
+  var key=(c.key||'').trim(),base=(c.base||'https://api.x.ai/v1').replace(/\/+$/,''),model=(c.model||'').trim();
+  if(!key)return Promise.reject(new Error('nokey-oai'));
+  if(!model)return Promise.reject(new Error('nomodel-oai'));
+  var idb=identityBlock();
+  if(idb)prompt=idb+'\n\n'+prompt;
+  function call(withRF){
+    var body={model:model,messages:[{role:'user',content:prompt}],temperature:0.7};
+    if(withRF)body.response_format={type:'json_object'};
+    return fetch(base+'/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+key},body:JSON.stringify(body)}).then(function(r){
+      return r.json().catch(function(){return {}}).then(function(j){
+        if(!r.ok){
+          var m=(j&&j.error&&j.error.message)||'';
+          if(withRF&&/response_format/i.test(m))return call(false);
+          throw new Error('فشل النموذج '+model+' عند المزوّد البديل — خطأ HTTP '+r.status+(m?': '+m:''));
+        }
+        var txt=j&&j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content;
+        if(!txt)throw new Error('وصل ردّ فارغ من المزوّد البديل — أعد المحاولة.');
+        aiLastModel=model;
+        var oo=aiLoad();oo.uses=(oo.uses||0)+1;aiStore(oo);refreshAiUI();
+        return txt;
+      });
+    },function(){throw new Error('تعذّر الوصول إلى المزوّد البديل — تحقق من الإنترنت ومن عنوان الواجهة')});
+  }
+  return call(true);
+}
+function aiProviderChanged(){
+  var v=$('aiProvider').value;
+  var o=aiLoad();o.provider=v;aiStore(o);
+  var ob=$('oaiBox');if(ob)ob.classList.toggle('hidden',v!=='openai');
+  refreshAiUI();
+  toast(v==='openai'?'المزوّد الآن: متوافق OpenAI — اضبط عنوانه ونموذجه ومفتاحه بالأسفل':'المزوّد الآن: Google Gemini');
+}
+function saveOai(){
+  var o=aiLoad();
+  o.oai={base:(gv('oaiBase')||'https://api.x.ai/v1').trim().replace(/\/+$/,''),model:gv('oaiModel').trim(),key:gv('oaiKey').trim(),img:gv('oaiImgModel').trim()};
+  aiStore(o);refreshAiUI();
+  toast('حُفظت إعدادات المزوّد البديل على هذا الجهاز فقط — جرّب «اختبار الاتصال»');
+}
+/* ---- Assistant quality log (Phase 2): every smart generation is recorded
+   automatically — provider, model, success/failure, and the teacher's
+   decision (approved as-is / approved with edits / rejected). ---- */
+function logAi(type,ok,outcome){
+  state.aiLog=state.aiLog||[];
+  var e={ts:Date.now(),type:type,provider:aiProviderName(),model:aiLastModel||'—',ok:!!ok,outcome:outcome||(ok?'قيد المراجعة':'فشل')};
+  state.aiLog.unshift(e);state.aiLog=state.aiLog.slice(0,100);
+  scheduleSave();
+  if(state.page==='follow')renderAiLog();
+  return e;
+}
+function markLastAiOutcome(outcome){
+  var list=state.aiLog||[];
+  for(var i=0;i<list.length;i++){if(list[i].outcome==='قيد المراجعة'){list[i].outcome=outcome;scheduleSave();if(state.page==='follow')renderAiLog();return}}
+}
 function refreshAiUI(){
-  var o=aiLoad(),has=!!(o.key&&String(o.key).trim());
+  var o=aiLoad(),prov=aiProvider();
+  var has=prov==='openai'?!!(o.oai&&o.oai.key&&o.oai.model):!!(o.key&&String(o.key).trim());
   var st=$('aiStatus');
-  if(st){st.className='ai-badge'+(has?' on':'');var sp=st.querySelector('span');if(sp)sp.textContent=has?'المفتاح مربوط — المساعد جاهز':'لا مفتاح بعد — أضفه من الإعدادات'}
+  if(st){st.className='ai-badge'+(has?' on':'');var sp=st.querySelector('span');if(sp)sp.textContent=has?('المساعد جاهز — المزوّد: '+(prov==='openai'?('متوافق OpenAI — '+(o.oai.model||'')):'Gemini')):'لا مفتاح بعد — أضفه من الإعدادات'}
+  var ps=$('aiProvider');if(ps&&document.activeElement!==ps)ps.value=prov;
+  var ob=$('oaiBox');if(ob)ob.classList.toggle('hidden',prov!=='openai');
+  if(o.oai){
+    if(document.activeElement!==$('oaiBase'))setV('oaiBase',o.oai.base||'https://api.x.ai/v1');
+    if(document.activeElement!==$('oaiModel'))setV('oaiModel',o.oai.model||'');
+    if(document.activeElement!==$('oaiImgModel'))setV('oaiImgModel',o.oai.img||'');
+    var okf=$('oaiKey');if(okf&&document.activeElement!==okf)okf.value=o.oai.key||'';
+  }
   var uses=$('aiUses'); if(uses)uses.textContent='استعمالات المساعد على هذا الجهاز: '+(o.uses||0);
   var kf=$('aiKey'); if(kf&&document.activeElement!==kf)kf.value=has?o.key:'';
   var ur=$('aiUndoRow'); if(ur)ur.classList.toggle('hidden',!aiHistory().length);
@@ -1481,15 +1856,27 @@ function aiErr(boxId,e){
   var m=e&&e.message;
   var msg;
   if(m==='nokey')msg='أضف مفتاح Gemini المجاني أولاً من «الإعدادات».';
+  else if(m==='nokey-oai')msg='المزوّد البديل مختار لكن مفتاحه غير مضبوط — اضبطه من «الإعدادات».';
+  else if(m==='nomodel-oai')msg='اكتب اسم نموذج المزوّد البديل في «الإعدادات» أولاً.';
   else if(m==='shortkey')msg=AI_SHORTKEY_MSG;
   else if(m==='timeout')msg=AI_TIMEOUT_MSG;
   else if(m==='network')msg=AI_NETWORK_MSG;
-  else msg='تعذّر الاتصال بـ Gemini: '+(m||e)+' — تحقق من صحة المفتاح ومن اتصال الإنترنت ثم أعد المحاولة.';
+  else msg='تعذّر الاتصال بالمساعد الذكي: '+(m||e)+' — تحقق من صحة المفتاح ومن اتصال الإنترنت ثم أعد المحاولة.';
   box.innerHTML='<div class="err">'+esc(msg)+'</div>';
 }
 function aiNeedKey(){toast('أضف مفتاح Gemini المجاني أولاً من «الإعدادات»');go('settings')}
 function testAiKey(){
   var btn=$('aiTestBtn');
+  if(aiProvider()==='openai'){
+    if(btn){btn.disabled=true;btn.textContent='جارٍ الاختبار…'}
+    openaiAsk('أعد JSON فقط بهذا الشكل: {"ok":true}').then(function(txt){
+      parseAiJSON(txt);
+      aiSetMsg('نجح الاتصال بالمزوّد البديل — النموذج '+(aiLastModel||'')+' يعمل، والمساعد الذكي جاهز في «منشئ الفيديو».',true);
+    }).catch(function(e){
+      aiSetMsg('فشل الاتصال بالمزوّد البديل: '+esc((e&&e.message)||e)+' — تأكد من العنوان واسم النموذج والمفتاح.',false);
+    }).then(function(){if(btn){btn.disabled=false;btn.textContent='اختبار الاتصال'}});
+    return;
+  }
   function restoreBtn(){if(btn){btn.disabled=false;btn.textContent='اختبار الاتصال'}}
   try{
     var field=($('aiKey').value||'').trim();
@@ -1527,7 +1914,7 @@ function testAiKey(){
   }
 }
 /* ---- undo of the last applied AI change ---- */
-function studioState(){return {title:gv('pTitle'),cat:gv('pCat'),field:gv('pField'),skill:gv('pSkill'),ratio:gv('pRatio'),res:gv('pRes'),style:gv('pStyle'),speed:gv('pSpeed'),voice:gc('optVoice'),music:gc('optMusic'),cine:gc('optCine'),subs:gc('optSubs'),vname:state.voiceName||'',sig:gv('setSig'),school:gv('setSchool'),accent:state.accent||'#e8b84b',lower:gv('pLower'),script:gv('pScript'),scenes:JSON.parse(JSON.stringify(state.scenes))}}
+function studioState(){return {title:gv('pTitle'),cat:gv('pCat'),field:gv('pField'),skill:gv('pSkill'),ratio:gv('pRatio'),res:gv('pRes'),style:gv('pStyle'),speed:gv('pSpeed'),vrate:gv('pVoiceRate'),voice:gc('optVoice'),music:gc('optMusic'),cine:gc('optCine'),subs:gc('optSubs'),vname:state.voiceName||'',sig:gv('setSig'),school:gv('setSchool'),accent:state.accent||'#e8b84b',lower:gv('pLower'),script:gv('pScript'),scenes:JSON.parse(JSON.stringify(state.scenes))}}
 function applyStudioState(u){
   if(!u)return;
   setV('pTitle',u.title);setV('pCat',u.cat);setV('pField',u.field);setV('pStyle',u.style);
@@ -1535,6 +1922,7 @@ function applyStudioState(u){
   if(u.ratio)setV('pRatio',u.ratio);
   if(u.res)setV('pRes',u.res);
   if(u.speed){setV('pSpeed',u.speed);var sv=$('speedVal');if(sv)sv.textContent=u.speed+'×'}
+  if(u.vrate){setV('pVoiceRate',u.vrate);var vv2=$('vrateVal');if(vv2)vv2.textContent=(+u.vrate).toFixed(2)+'×'}
   setC('optVoice',!!u.voice);setC('optMusic',!!u.music);setC('optCine',u.cine!==false);setC('optSubs',u.subs!==false);
   if(u.lower!=null)setV('pLower',u.lower);
   if(u.script!=null)setV('pScript',u.script);
@@ -1588,27 +1976,59 @@ function cleanAiScenes(list){
     title:String(s.title||'مشهد').slice(0,80),
     text:String(s.text||'').slice(0,300),
     dur:Math.min(15,Math.max(3,parseInt(s.dur,10)||5)),
-    style:(s.style&&STYLES[s.style])?s.style:undefined
+    style:(s.style&&STYLES[s.style])?s.style:undefined,
+    viz:(s.viz&&['fraction','bars','shapes','numberline','none'].indexOf(s.viz)>=0)?s.viz:undefined
   }}).filter(function(s){return s.text||s.title});
 }
+/* The requested scene count is exact, never a suggestion: it comes from
+   the «عدد المشاهد المطلوب» field, or from a number written in the idea
+   itself («6 مشاهد», «خمسة مشاهد»…). The prompt demands exactly that many,
+   extra scenes are trimmed, and if the model returns fewer, ONE corrective
+   follow-up request asks for exactly the missing continuation scenes —
+   the old behaviour (a hard-coded "3 to 6" range the model freely rounded
+   to 4) is gone. */
+function ideaSceneCount(idea){
+  var norm=idea.replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d)});
+  var m=norm.match(/(\d{1,2})\s*(مشاهد|مشهد)/);
+  if(m)return Math.min(20,Math.max(1,parseInt(m[1],10)));
+  var words={'مشهدين':2,'ثلاثة':3,'أربعة':4,'خمسة':5,'ستة':6,'سبعة':7,'ثمانية':8,'تسعة':9,'عشرة':10};
+  for(var w in words){if(norm.indexOf(w)>=0&&norm.indexOf('مش')>=0)return words[w]}
+  return null;
+}
 function aiGenerateScenes(){
-  if(!aiKey())return aiNeedKey();
+  if(!aiReady())return;
   var idea=($('aiIdea').value||'').trim();
   if(idea.length<4)return toast('اكتب فكرة الدرس أولاً');
-  var btn=$('aiGenBtn');btn.disabled=true;btn.textContent='جارٍ توليد المشاهد…';
+  var count=ideaSceneCount(idea)||Math.min(20,Math.max(1,parseInt(gv('aiCount'),10)||5));
+  var btn=$('aiGenBtn');btn.disabled=true;btn.textContent='جارٍ توليد '+count+' مشاهد…';
   var prompt='أنت مساعد أستاذ تعليم ابتدائي جزائري. حوّل فكرة الدرس التالية إلى مشاهد فيديو أنيميشن تعليمي بالعربية الفصحى البسيطة المناسبة لأطفال الطور الابتدائي.\n'+
   'الفكرة: '+idea+'\nالفئة: '+gv('pCat')+' | المجال: '+gv('pField')+'\n'+
-  'أعد JSON فقط بهذا الشكل دون أي نص إضافي: {"scenes":[{"title":"عنوان قصير جذاب","text":"نص شرح من جملة أو جملتين","dur":5,"style":"board"}],"prompt":"برومبت احترافي واحد جاهز للنسخ يصف الفيديو كاملاً"}\n'+
-  'عدد المشاهد بين 3 و6، أولها ترحيبي وآخرها ختامي مشجّع. قيمة style واحدة من: board (سبورة بيضاء)، night (ليلي سينمائي)، paper (قصاصات ورق)، water (ألوان مائية)، chalk (طباشير). قيمة dur بين 4 و10.';
-  geminiAsk(prompt).then(function(txt){
+  'أعد JSON فقط بهذا الشكل دون أي نص إضافي: {"scenes":[{"title":"عنوان قصير جذاب","text":"نص شرح من جملة أو جملتين","dur":5,"style":"board","viz":"fraction"}],"prompt":"برومبت احترافي واحد جاهز للنسخ يصف الفيديو كاملاً"}\n'+
+  'عدد المشاهد: '+count+' مشاهد بالضبط — لا أكثر ولا أقل مهما كان طول الدرس؛ وزّع محتوى الدرس عليها بالتساوي، أولها ترحيبي وآخرها ختامي مشجّع. قيمة style واحدة من: board (سبورة بيضاء)، night (ليلي سينمائي)، paper (قصاصات ورق)، water (ألوان مائية)، chalk (طباشير). قيمة viz هي العنصر البصري الأنسب لمحتوى المشهد من: fraction (مخطط كسر)، bars (أعمدة بيانية)، shapes (أشكال هندسية)، numberline (خط أعداد)، none (بدون). قيمة dur بين 4 و10.';
+  aiAsk(prompt).then(function(txt){
     var data=parseAiJSON(txt);
     var scenes=cleanAiScenes(data.scenes);
     if(!scenes.length)throw new Error('لم تصل مشاهد صالحة من المساعد — أعد المحاولة');
-    aiPendingScenes=scenes;aiPendingPrompt=String(data.prompt||'');
-    renderAiGenPreview();
-    toast('وصلت المشاهد — راجعها ثم وافق على إدخالها'+aiModelNote());
-  }).catch(function(e){aiErr('aiGenOut',e)})
+    aiPendingPrompt=String(data.prompt||'');
+    if(scenes.length>count)scenes=scenes.slice(0,count);
+    if(scenes.length<count){
+      var missing=count-scenes.length;
+      var cont='أنت مساعد أستاذ تعليم ابتدائي جزائري. لفكرة الدرس «'+idea+'» ('+gv('pCat')+' — '+gv('pField')+') كتبتَ '+scenes.length+' مشاهد تنتهي بمشهد «'+scenes[scenes.length-1].title+'». أكمل الآن بـ'+missing+' مشاهد إضافية تالية بالترتيب والأسلوب نفسيهما، دون تكرار ما سبق، وآخرها ختامي مشجّع.\n'+
+      'أعد JSON فقط بهذا الشكل: {"scenes":[{"title":"...","text":"...","dur":5,"style":"board","viz":"shapes"}]} — '+missing+' مشاهد بالضبط.';
+      return aiAsk(cont).then(function(txt2){
+        var more=cleanAiScenes(parseAiJSON(txt2).scenes);
+        finishGen(scenes.concat(more).slice(0,count),count);
+      }).catch(function(){finishGen(scenes,count)});
+    }
+    finishGen(scenes,count);
+  }).catch(function(e){logAi('توليد مشاهد من فكرة',false,'فشل');aiErr('aiGenOut',e)})
   .then(function(){btn.disabled=false;btn.textContent='توليد المشاهد بالذكاء الاصطناعي'});
+  function finishGen(scenes,requested){
+    aiPendingScenes=scenes;
+    logAi('توليد مشاهد من فكرة',true,'قيد المراجعة');
+    renderAiGenPreview();
+    toast(scenes.length===requested?('وصلت '+requested+' مشاهد كما طلبت تماماً — راجعها ثم وافق على إدخالها'+aiModelNote()):('وصلت '+scenes.length+' مشاهد من '+requested+' طلبتها — راجعها، أو أعد التوليد لاستكمال العدد'+aiModelNote()));
+  }
 }
 function renderAiGenPreview(){
   var box=$('aiGenOut');if(!box||!aiPendingScenes)return;
@@ -1619,6 +2039,7 @@ function renderAiGenPreview(){
 }
 function applyAiScenes(replace){
   if(!aiPendingScenes)return;
+  markLastAiOutcome('وافق كما هو');
   saveAiUndo('قبل توليد مشاهد من فكرة الدرس');
   state.scenes=replace?aiPendingScenes:state.scenes.concat(aiPendingScenes);
   state.sceneIdx=0;aiPendingScenes=null;aiPendingPrompt='';
@@ -1626,11 +2047,11 @@ function applyAiScenes(replace){
   renderScenes();syncSceneUI();updateLoadedProject();saveNow(true);refreshAiUI();
   toast('تم إدخال المشاهد في المنشئ وحفظها فوراً — وهي الآن في المعاينة والبرومبت والتصدير');
 }
-function discardAiScenes(){aiPendingScenes=null;aiPendingPrompt='';$('aiGenOut').innerHTML='';toast('تم تجاهل اقتراح المساعد')}
+function discardAiScenes(){markLastAiOutcome('رفض الاقتراح');aiPendingScenes=null;aiPendingPrompt='';$('aiGenOut').innerHTML='';toast('تم تجاهل اقتراح المساعد')}
 /* ---- (ب) change on request ---- */
 var aiPendingChange=null,aiPendingChangeReq='';
 function aiRequestChange(){
-  if(!aiKey())return aiNeedKey();
+  if(!aiReady())return;
   var req=($('aiReq').value||'').trim();
   if(req.length<3)return toast('اكتب طلب التغيير أولاً');
   var btn=$('aiChgBtn');btn.disabled=true;btn.textContent='جارٍ تنفيذ الطلب…';
@@ -1640,13 +2061,14 @@ function aiRequestChange(){
   var prompt='أنت مساعد ذكي داخل استوديو أنيميشن تعليمي. هذا هو المحتوى والإعدادات الحالية بصيغة JSON:\n'+JSON.stringify(studioState())+'\n'+
   'طلب الأستاذ: '+req+'\n'+
   'طبّق الطلب، وأعد JSON فقط يحتوي الحقول المعدَّلة فقط من بين الحقول التالية (لا تُعد أي حقل لم يتغيّر فعلاً):\n'+
-  '"title" عنوان الفيديو، "cat" الفئة (واحدة حرفياً من: '+cats.join(' / ')+')، "field" المجال (واحدة حرفياً من: '+flds.join(' / ')+')، "skill" مهارة الأنيميشن (المعرّف فقط، واحد من: '+skillIds.join(', ')+')، "ratio" نسبة العرض ("16:9" أو "9:16" أو "1:1" أو "4:3")، "res" الدقة (480 أو 720 أو 1080)، "style" النمط البصري العام (board/night/paper/water/chalk)، "speed" سرعة الحركة (رقم بين 0.5 و2)، "voice" و"music" و"cine" و"subs" (true أو false: التعليق الصوتي، الموسيقى الخلفية، الإطار السينمائي، الترجمة المصاحبة)، "sig" نص التوقيع، "school" اسم المدرسة، "accent" لون التوهج بصيغة #RRGGBB، "scenes" القائمة الكاملة بالمشاهد بعد التعديل (كل مشهد: title وtext وdur بين 3 و15 وstyle اختياري من أنماط style نفسها)، إضافة إلى "note" يشرح باختصار بالعربية ما تغيّر فعلاً. لا تكتب أي نص خارج JSON.';
-  geminiAsk(prompt).then(function(txt){
+  '"title" عنوان الفيديو، "cat" الفئة (واحدة حرفياً من: '+cats.join(' / ')+')، "field" المجال (واحدة حرفياً من: '+flds.join(' / ')+')، "skill" مهارة الأنيميشن (المعرّف فقط، واحد من: '+skillIds.join(', ')+')، "ratio" نسبة العرض ("16:9" أو "9:16" أو "1:1" أو "4:3")، "res" الدقة (480 أو 720 أو 1080)، "style" النمط البصري العام (board/night/paper/water/chalk)، "speed" سرعة الحركة (رقم بين 0.5 و2)، "voice" و"music" و"cine" و"subs" (true أو false: التعليق الصوتي، الموسيقى الخلفية، الإطار السينمائي، الترجمة المصاحبة)، "sig" نص التوقيع، "school" اسم المدرسة، "accent" لون التوهج بصيغة #RRGGBB، "scenes" القائمة الكاملة بالمشاهد بعد التعديل (كل مشهد: title وtext وdur بين 3 و15 وstyle اختياري من أنماط style نفسها وviz اختياري من fraction/bars/shapes/numberline/none) — وعدد المشاهد الحالي '+state.scenes.length+': حافظ عليه تماماً ما لم يطلب الأستاذ عدداً مختلفاً صراحة (كأن يقول «اجعلها 6 مشاهد» أو «أضف مشهدين»)، وعندها يجب أن يكون عدد مشاهد "scenes" هو العدد المطلوب بالضبط لا أكثر ولا أقل، إضافة إلى "note" يشرح باختصار بالعربية ما تغيّر فعلاً. لا تكتب أي نص خارج JSON.';
+  aiAsk(prompt).then(function(txt){
     var data=parseAiJSON(txt);
     aiPendingChange=data;aiPendingChangeReq=req;
+    logAi('تغيير حسب الطلب',true,'قيد المراجعة');
     renderAiChangePreview(data);
     toast('وصل اقتراح التغيير — راجعه ثم طبّقه'+aiModelNote());
-  }).catch(function(e){aiErr('aiChgOut',e)})
+  }).catch(function(e){logAi('تغيير حسب الطلب',false,'فشل');aiErr('aiChgOut',e)})
   .then(function(){btn.disabled=false;btn.textContent='طلب التغيير'});
 }
 /* Compute exactly what an AI change proposal would really change in the
@@ -1708,6 +2130,7 @@ function applyAiChange(){
   var scenes=(d.scenes&&d.scenes.length)?cleanAiScenes(d.scenes):null;
   if(scenes&&!scenes.length)scenes=null;
   if(!diffs.length&&!scenes){toast('لا يوجد في الاقتراح تغيير قابل للتطبيق — جرّب صياغة أوضح لطلبك');return}
+  markLastAiOutcome('وافق كما هو');
   saveAiUndo('قبل: '+(aiPendingChangeReq||'تغيير ذكي').slice(0,60));
   diffs.forEach(function(df){
     switch(df.k){
@@ -1741,7 +2164,7 @@ function applyAiChange(){
     '<br>النسخة السابقة محفوظة في «سجل النسخ السابقة» بالأسفل لاستعادتها متى شئت.</div>';
   toast('تم تطبيق التغيير وحفظه — شغّل المعاينة أو صدّر الفيديو لتراه');
 }
-function discardAiChange(){aiPendingChange=null;aiPendingChangeReq='';$('aiChgOut').innerHTML='';toast('تم تجاهل اقتراح التغيير')}
+function discardAiChange(){markLastAiOutcome('رفض الاقتراح');aiPendingChange=null;aiPendingChangeReq='';$('aiChgOut').innerHTML='';toast('تم تجاهل اقتراح التغيير')}
 
 /* ================= حزمة هوية الأستاذ (Phase 1) =================
    One section holding the teacher's identity and style. It is read from
@@ -1895,17 +2318,27 @@ function renderTemplateHint(){
   var match=t.field===gv('pField');
   hint.textContent=t.desc+' • '+(match?'يطابق مادة الفيديو الحالية ('+t.field+').':'مادته: '+t.field+' — عند التطبيق ستتغيّر مادة الفيديو إليها.')+' تُبنى المشاهد لفئة: '+gv('pCat')+'.';
 }
+function tplWantedCount(){return Math.min(12,Math.max(3,parseInt(gv('tplCount'),10)||6))}
+/* Fit a template's built scenes to the exact count the teacher asked for:
+   trimming removes middle scenes first (opening and closing always stay),
+   extending inserts extra practice scenes just before the closing one. */
+function adjustSceneCount(list,n){
+  list=list.slice();
+  while(list.length>n)list.splice(Math.max(1,list.length-2),1);
+  while(list.length<n)list.splice(Math.max(1,list.length-1),0,{title:'تدريب إضافي',text:'نشاط تطبيقي إضافي: (اكتب تدريباً أو مثالاً إضافياً هنا يقوّي فهم التلاميذ للدرس ويُبقي انتباههم).',dur:5});
+  return list;
+}
 function askApplyTemplate(){
   var t=TEMPLATES.find(function(x){return x.id===($('tplSel')&&$('tplSel').value)});if(!t)return;
   $('modalRoot').innerHTML='<div class="modal"><div class="box"><h3>تطبيق قالب «'+esc(t.name)+'»</h3>'+
-  '<p>سيملأ القالب بطاقة «السيناريو» ويستبدل مشاهدك الحالية ('+state.scenes.length+' مشاهد) ببنية «'+esc(t.name)+'» الجاهزة ('+t.build(tplCtx()).length+' مشاهد) لفئة '+esc(gv('pCat'))+'، مع عبارتي الافتتاح والختام من حزمة هويتك. مشاهدك الحالية تُحفظ أولاً في «سجل النسخ السابقة» فتستطيع استعادتها متى شئت. هل تريد المتابعة؟</p>'+
+  '<p>سيملأ القالب بطاقة «السيناريو» ويستبدل مشاهدك الحالية ('+state.scenes.length+' مشاهد) ببنية «'+esc(t.name)+'» الجاهزة ('+tplWantedCount()+' مشاهد — العدد الذي اخترته في حقل «عدد مشاهد القالب») لفئة '+esc(gv('pCat'))+'، مع عبارتي الافتتاح والختام من حزمة هويتك. مشاهدك الحالية تُحفظ أولاً في «سجل النسخ السابقة» فتستطيع استعادتها متى شئت. هل تريد المتابعة؟</p>'+
   '<div class="row"><button class="btn" onclick="applyTemplate()">نعم، طبّق القالب</button><button class="btn ghost" onclick="closeModal()">إلغاء</button></div></div></div>';
 }
 function applyTemplate(){
   var t=TEMPLATES.find(function(x){return x.id===($('tplSel')&&$('tplSel').value)});if(!t)return;
   closeModal();
   saveAiUndo('قبل تطبيق قالب: '+t.name);
-  var scenes=t.build(tplCtx());
+  var scenes=adjustSceneCount(t.build(tplCtx()),tplWantedCount());
   state.scenes=scenes;state.sceneIdx=0;
   setV('pScript',scenes.map(function(s,i){return 'المشهد '+(i+1)+' — '+s.title+':\n'+s.text}).join('\n\n'));
   if(t.field)setV('pField',t.field);
@@ -1941,6 +2374,278 @@ function renderPublishPack(announce){
   box.innerHTML=row('pkTitle','العنوان الجذاب',p.title,2)+row('pkDesc','وصف الفيديو',p.desc,4)+row('pkTags','الوسوم (هاشتاغات)',p.tags,2)+
   row('pkFb','نص منشور فيسبوك',p.fb,6)+row('pkYt','نص وصف يوتيوب (مع محاور بزمن كل مشهد)',p.yt,8)+row('pkThumb','اقتراح نص الصورة المصغّرة',p.thumb,4);
   if(announce)toast('تم توليد حزمة النشر من فيديوك الحالي — انسخ ما تشاء بضغطة واحدة');
+}
+
+/* ================= سجل فيديوهاتي + الرسوم البيانية (Phase 2) ================= */
+function vidById(id){return (state.vidlog||[]).find(function(v){return v.id===id})}
+function addVideoManual(){
+  var title=gv('vTitle').trim();
+  if(!title)return toast('اكتب عنوان الفيديو أولاً');
+  state.vidlog=state.vidlog||[];
+  state.vidlog.unshift({id:Date.now(),title:title,field:gv('vField'),cat:gv('vCat'),date:gv('vDate')||new Date().toISOString().slice(0,10),platform:gv('vPlatform'),views:0,likes:0,comments:0});
+  setV('vTitle','');renderVidlog();scheduleSave();
+  toast('أُضيف الفيديو إلى سجل فيديوهاتي — حدّث أرقامه متى شئت');
+}
+function addVideoFromStudio(){
+  state.vidlog=state.vidlog||[];
+  state.vidlog.unshift({id:Date.now(),title:gv('pTitle')||'فيديو بدون عنوان',field:gv('pField'),cat:gv('pCat'),date:new Date().toISOString().slice(0,10),platform:'يوتيوب',views:0,likes:0,comments:0});
+  renderVidlog();scheduleSave();
+  toast('أُضيف فيديو المنشئ الحالي إلى السجل — حدّث مشاهداته بعد النشر');
+}
+function updVid(id,key,val){var v=vidById(id);if(!v)return;v[key]=Math.max(0,parseInt(val,10)||0);renderVidCharts();scheduleSave()}
+function delVid(id){state.vidlog=(state.vidlog||[]).filter(function(v){return v.id!==id});renderVidlog();scheduleSave();toast('حُذف الفيديو من السجل')}
+function renderVidlog(){
+  var box=$('vidList');if(!box)return;
+  var list=state.vidlog||[];
+  box.innerHTML=list.length?list.map(function(v){
+    return '<div class="card" style="background:var(--card2);margin-bottom:.6rem;padding:.7rem .8rem">'+
+    '<div class="row" style="justify-content:space-between"><b>'+esc(v.title)+'</b><button class="btn ghost" onclick="delVid('+v.id+')">حذف</button></div>'+
+    '<div class="small muted">'+esc(v.field)+' • '+esc(v.cat)+' • نُشر في '+esc(v.date||'—')+' • '+esc(v.platform)+'</div>'+
+    '<div class="row" style="margin-top:.45rem;gap:.9rem">'+
+    '<label class="small" style="font-weight:700">المشاهدات<br><input type="number" min="0" class="num-in" value="'+(v.views||0)+'" onchange="updVid('+v.id+',\'views\',this.value)"></label>'+
+    '<label class="small" style="font-weight:700">الإعجابات<br><input type="number" min="0" class="num-in" value="'+(v.likes||0)+'" onchange="updVid('+v.id+',\'likes\',this.value)"></label>'+
+    '<label class="small" style="font-weight:700">التعليقات<br><input type="number" min="0" class="num-in" value="'+(v.comments||0)+'" onchange="updVid('+v.id+',\'comments\',this.value)"></label>'+
+    '</div></div>';
+  }).join(''):'<p class="muted small">لا فيديوهات في السجل بعد — أضف أول فيديو نشرته من النموذج أعلاه.</p>';
+  renderVidCharts();
+}
+function monthLabel(key){
+  try{var p=key.split('-');var d=new Date(+p[0],(+p[1])-1,1);return d.toLocaleDateString('ar-DZ',{month:'long',year:'numeric'})}catch(e){return key}
+}
+function renderVidCharts(){
+  var bf=$('chartField'),bm=$('chartMonth'),bg=$('chartGrowth');
+  if(!bf||!bm||!bg)return;
+  var list=state.vidlog||[];
+  function bars(map,emptyMsg){
+    var keys=Object.keys(map);
+    if(!keys.length)return '<p class="muted small">'+emptyMsg+'</p>';
+    var mx=Math.max.apply(null,keys.map(function(k){return map[k]}))||1;
+    return keys.sort(function(a,b){return map[b]-map[a]}).map(function(k){
+      return '<div class="bar-row"><span class="nm">'+esc(k)+'</span><span class="tr"><span class="fl" style="width:'+Math.round(map[k]/mx*100)+'%"></span></span><span class="vl">'+map[k]+'</span></div>';
+    }).join('');
+  }
+  var byField={},byMonth={};
+  list.forEach(function(v){
+    byField[v.field]=(byField[v.field]||0)+(v.views||0);
+    var mk=(v.date||'').slice(0,7);
+    if(mk)byMonth[mk]=(byMonth[mk]||0)+(v.views||0);
+  });
+  bf.innerHTML=bars(byField,'لا أرقام بعد — أضف فيديوهات وحدّث مشاهداتها.');
+  var byMonthL={};
+  Object.keys(byMonth).forEach(function(k){byMonthL[monthLabel(k)]=byMonth[k]});
+  bm.innerHTML=bars(byMonthL,'لا أرقام بعد — أضف فيديوهات بتاريخ نشر ومشاهدات.');
+  var mkeys=Object.keys(byMonth).sort();
+  if(!mkeys.length){bg.innerHTML='<p class="muted small">يظهر منحنى النمو هنا بعد إضافة فيديوهات بتاريخ نشر ومشاهدات.</p>';return}
+  var cum=0,pts=mkeys.map(function(k){cum+=byMonth[k];return {k:k,v:cum}});
+  var maxV=Math.max.apply(null,pts.map(function(p){return p.v}))||1;
+  var W=640,H=190,pl=46,pr=14,pt=16,pb=32,iw=W-pl-pr,ih=H-pt-pb;
+  var coords=pts.map(function(p,i){
+    var x=pts.length===1?pl+iw/2:pl+iw*i/(pts.length-1);
+    var y=pt+ih-(p.v/maxV)*ih;
+    return {x:x,y:y,p:p};
+  });
+  var line=coords.map(function(c){return c.x.toFixed(1)+','+c.y.toFixed(1)}).join(' ');
+  var dots=coords.map(function(c){
+    return '<circle cx="'+c.x+'" cy="'+c.y+'" r="4" fill="var(--gold)"/><text x="'+c.x+'" y="'+(c.y-9)+'" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">'+c.p.v+'</text><text x="'+c.x+'" y="'+(H-8)+'" text-anchor="middle" font-size="11" fill="var(--muted)">'+esc(monthLabel(c.p.k))+'</text>';
+  }).join('');
+  bg.innerHTML='<svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="منحنى المشاهدات التراكمية عبر الشهور"><line x1="'+pl+'" y1="'+pt+'" x2="'+pl+'" y2="'+(pt+ih)+'" stroke="var(--line)"/><line x1="'+pl+'" y1="'+(pt+ih)+'" x2="'+(W-pr)+'" y2="'+(pt+ih)+'" stroke="var(--line)"/><polyline points="'+line+'" fill="none" stroke="var(--gold)" stroke-width="2.5"/>'+dots+'</svg>'+
+  '<p class="small muted">إجمالي المشاهدات المسجّلة: '+cum+' مشاهدة عبر '+list.length+' فيديو.</p>';
+}
+
+/* ================= سجل جودة المساعد — العرض (Phase 2) ================= */
+function renderAiLog(){
+  var box=$('aiLogList');if(!box)return;
+  var list=state.aiLog||[];
+  var stats=$('aiLogStats');
+  if(stats){
+    if(!list.length)stats.innerHTML='<span class="tag">لا توليدات مسجّلة بعد</span>';
+    else{
+      var ok=list.filter(function(e){return e.ok}).length,fails=list.length-ok;
+      var byType={};
+      list.forEach(function(e){if(!e.ok)byType[e.type]=(byType[e.type]||0)+1});
+      var worst=Object.keys(byType).sort(function(a,b){return byType[b]-byType[a]})[0];
+      stats.innerHTML='<span class="tag gold">كل التوليدات: '+list.length+'</span> <span class="tag">ناجحة: '+ok+'</span> <span class="tag">فاشلة: '+fails+'</span> <span class="tag">نسبة النجاح: '+Math.round(ok/list.length*100)+'%</span>'+(worst?' <span class="tag">أكثر نوع يفشل: '+esc(worst)+' ('+byType[worst]+' مرات)</span>':'');
+    }
+  }
+  box.innerHTML=list.length?list.slice(0,30).map(function(e,i){
+    return '<div class="switchrow"><div><b>'+esc(e.type)+'</b> '+(e.ok?'<span class="tag gold">نجح</span>':'<span class="tag">فشل</span>')+
+    '<div class="small muted">'+esc(fmtTime(new Date(e.ts).toISOString()))+' • المزوّد: '+esc(e.provider||'Gemini')+' • النموذج: '+esc(e.model||'—')+'</div></div>'+
+    '<select onchange="setAiOutcome('+i+',this.value)" aria-label="قرارك في هذا التوليد">'+
+    ['قيد المراجعة','وافق كما هو','وافق مع تعديلات','رفض الاقتراح','فشل'].map(function(o){return '<option'+(o===e.outcome?' selected':'')+'>'+o+'</option>'}).join('')+'</select></div>';
+  }).join(''):'<p class="muted small">لا سجل بعد — أول توليد ذكي من «منشئ الفيديو» سيظهر هنا تلقائياً.</p>';
+}
+function setAiOutcome(i,v){if(state.aiLog&&state.aiLog[i]){state.aiLog[i].outcome=v;scheduleSave();toast('حُفظ قرارك في سجل الجودة')}}
+
+/* ================= مكتشف المواضيع (Phase 2) ================= */
+var TOPIC_BANK=[
+ {y:'السنة الأولى ابتدائي',t:1,s:'اللغة العربية',topic:'حرفا الألف والباء بكلمات وصور من البيت',why:'الفصل الأول فصل التأسيس: التلاميذ يبدؤون الحروف، وفيديو قصير بالصور والحركة يثبّت شكل الحرف وصوته في الذاكرة.'},
+ {y:'السنة الأولى ابتدائي',t:1,s:'الرياضيات',topic:'الأعداد من 1 إلى 10 — نعدّ على الأصابع والأشياء',why:'أول دروس العدد في المنهاج، والأولياء يبحثون عنه مع انطلاق السنة الدراسية.'},
+ {y:'السنة الأولى ابتدائي',t:2,s:'التربية الإسلامية',topic:'أركان الإسلام الخمسة بأنشودة مصوّرة',why:'تُدرَّس في الفصل الثاني، والأنشودة المصوّرة أسرع وسيلة للحفظ في هذا العمر.'},
+ {y:'السنة الأولى ابتدائي',t:3,s:'النشاط العلمي',topic:'الحواس الخمس — أتعرّف على جسمي',why:'من دروس الفصل الثالث، ويصلح نشاطاً حسّياً بسيطاً داخل القسم والبيت.'},
+ {y:'السنة الثانية ابتدائي',t:1,s:'الرياضيات',topic:'الجمع والطرح حتى 100 على خط الأعداد',why:'مهارة محورية في الفصل الأول، وخط الأعداد المتحرك على المسرح يجعل القفزات مرئية.'},
+ {y:'السنة الثانية ابتدائي',t:2,s:'اللغة العربية',topic:'الفاعل والمفعول به في قصة قصيرة',why:'أول قاعدة نحو تُبنى عليها السنوات القادمة، والقصة تجعلها لا تُنسى.'},
+ {y:'السنة الثانية ابتدائي',t:2,s:'النشاط العلمي',topic:'حالات الماء الثلاث — تجربة الثلج والبخار',why:'تجربة منزلية آمنة تُطلب في هذا الفصل وتثير فضول التلاميذ نحو العلم.'},
+ {y:'السنة الثانية ابتدائي',t:3,s:'القصص والقيم',topic:'قصة الصدق والأمانة',why:'نهاية السنة وقت ترسيخ القيم والسلوك، وقصة قصيرة خفيفة تناسب أجواء ما قبل العطلة.'},
+ {y:'السنة الثالثة ابتدائي',t:1,s:'الرياضيات',topic:'الكسور — النصف والربع بتقسيم فطيرة',why:'أول لقاء بالتلاميذ مع الكسور في المنهاج، والتمثيل البصري بالتقسيم إلى أجزاء متساوية هو مفتاح فهمها.'},
+ {y:'السنة الثالثة ابتدائي',t:1,s:'اللغة العربية',topic:'الجملة الاسمية والجملة الفعلية',why:'قاعدة تأسيسية في الفصل الأول، والمقارنة البصرية المتحركة بين الجملتين تثبّتها بسرعة.'},
+ {y:'السنة الثالثة ابتدائي',t:2,s:'النشاط العلمي',topic:'دورة الماء في الطبيعة',why:'درس الفصل الثاني الكلاسيكي، والرسم المتحرك يشرح التبخّر والتكاثف أفضل من أي صورة ثابتة.'},
+ {y:'السنة الثالثة ابتدائي',t:3,s:'اللغة الفرنسية',topic:'Les couleurs — الألوان بأغنية مصوّرة',why:'الفرنسية تتعمق في السنة الثالثة، والألوان أول مفردات محبّبة وتصلح فيديو غنائياً قصيراً.'},
+ {y:'السنة الرابعة ابتدائي',t:1,s:'الرياضيات',topic:'الأعداد العشرية وقراءتها على خط الأعداد',why:'نقلة نوعية في الفصل الأول للرابعة، وكثير من التلاميذ يتعثرون فيها دون تمثيل بصري متدرج.'},
+ {y:'السنة الرابعة ابتدائي',t:2,s:'اللغة العربية',topic:'المبتدأ والخبر وأنواع الخبر',why:'قلب دروس النحو في الفصل الثاني، والجدول المتحرك يختصر شرحاً طويلاً.'},
+ {y:'السنة الرابعة ابتدائي',t:2,s:'النشاط العلمي',topic:'الجهاز الهضمي — رحلة اللقمة',why:'درس مشوّق يصلح فيديو رحلة داخل الجسم بأسلوب القصص المصوّرة.'},
+ {y:'السنة الرابعة ابتدائي',t:3,s:'التربية المدنية',topic:'الحوار وقواعد الاختلاف باحترام',why:'يُدرَّس نهاية السنة ويُمارَس فعلياً في القسم — فيديو تمثيلي قصير يشرحه بالمثال.'},
+ {y:'السنة الخامسة ابتدائي',t:1,s:'الرياضيات',topic:'النسبة المئوية في التخفيضات والمشتريات',why:'درس الاستعداد للمتوسط، وربطه بالسوق والحياة اليومية يجعله مطلوباً من التلاميذ والأولياء.'},
+ {y:'السنة الخامسة ابتدائي',t:1,s:'اللغة العربية',topic:'إعراب جملة بسيطة كاملة خطوة بخطوة',why:'مهارة أساسية قبل الانتقال إلى المتوسط، والتدريب المتكرر بالفيديو يبني الثقة.'},
+ {y:'السنة الخامسة ابتدائي',t:2,s:'النشاط العلمي',topic:'الدارة الكهربائية البسيطة والمصباح',why:'تجربة الفصل الثاني المحبّبة، والرسم المتحرك يوضح مسار التيار بأمان تام.'},
+ {y:'السنة الخامسة ابتدائي',t:3,s:'اللغة العربية',topic:'مراجعة شاملة — أهم قواعد السنة في فيديو واحد',why:'الفصل الثالث فصل المراجعة والاستعداد للانتقال إلى المتوسط — فيديو تجميعي يختصر السنة كاملة.'}
+];
+var foundTopics=[];
+function findTopics(){
+  var year=gv('tYear'),term=parseInt(gv('tTerm'),10)||1;
+  var local=TOPIC_BANK.filter(function(t){return t.y===year&&t.t===term});
+  function show(list,src){
+    foundTopics=list;
+    var box=$('topicOut');if(!box)return;
+    box.innerHTML='<p class="small muted">'+esc(src)+'</p>'+(list.length?list.map(function(t,i){
+      return '<div class="ai-scene"><b>'+esc(t.topic)+'</b><div class="small">'+esc(t.s)+' — '+esc(year)+'</div><div class="small muted"><b>لماذا الآن؟</b> '+esc(t.why)+'</div>'+
+      '<div class="row" style="margin-top:.4rem"><button class="btn ghost" onclick="useTopic('+i+')">استعمل هذا الموضوع كفكرة في المنشئ</button></div></div>';
+    }).join(''):'<p class="muted small">لا اقتراحات مطابقة — جرّب فصلاً آخر.</p>');
+  }
+  if(gc('tUseAi')&&aiReadySilent()){
+    toast('جارٍ توليد اقتراحات مواضيع من المنهاج…');
+    var prompt='أنت خبير في منهاج التعليم الابتدائي الجزائري. اقترح 4 مواضيع دروس تصلح فيديوهات أنيميشن تعليمية قصيرة لتلاميذ '+year+' في الفصل '+(['','الأول','الثاني','الثالث'][term])+'، متنوعة المواد (اللغة العربية، الرياضيات، النشاط العلمي، التربية الإسلامية أو المدنية، والفرنسية للسنوات 3–5)، ولكل موضوع سبب تربوي أو زمني مقنع لاختياره الآن تحديداً.\nأعد JSON فقط بهذا الشكل: {"topics":[{"s":"المادة","topic":"عنوان الدرس","why":"لماذا الآن — جملة أو جملتان"}]}';
+    aiAsk(prompt).then(function(txt){
+      var d=parseAiJSON(txt);
+      var list=(d.topics||[]).map(function(t){return {s:String(t.s||''),topic:String(t.topic||''),why:String(t.why||'')}}).filter(function(t){return t.topic});
+      if(!list.length)throw new Error('empty');
+      logAi('اكتشاف مواضيع',true,'وافق كما هو');
+      show(list,'اقتراحات مولّدة بالمساعد الذكي من منهاج '+year+' — الفصل '+term+':');
+    }).catch(function(){
+      logAi('اكتشاف مواضيع',false,'فشل');
+      show(local,'تعذّر التوليد الذكي هذه المرة — هذه اقتراحات جاهزة من بنك المواضيع المحلي:');
+    });
+  }else{
+    show(local,'اقتراحات من بنك المواضيع المحلي — فعّل «استعمال المساعد الذكي» بعد ربط مفتاحك لاقتراحات مولّدة خصيصاً:');
+  }
+}
+function useTopic(i){
+  var t=foundTopics[i];if(!t)return;
+  setV('aiIdea',t.topic+' — '+t.s+' — '+gv('tYear'));
+  go('studio');
+  toast('وُضعت الفكرة في حقل «توليد مشاهد من فكرة» — حدّد عدد المشاهد ثم اضغط زر التوليد');
+}
+
+/* ================= تذكيرات النشر الأسبوعية (Phase 3) ================= */
+var DAY_NAMES=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+function addReminder(){
+  var title=gv('rTitle').trim();
+  if(!title)return toast('اكتب عنوان الفيديو أولاً');
+  var time=gv('rTime');
+  if(!time)return toast('اختر وقت النشر');
+  state.schedule=state.schedule||[];
+  state.schedule.push({id:Date.now(),title:title,platform:gv('rPlatform'),day:gv('rDay'),time:time,lastFired:''});
+  setV('rTitle','');renderSchedule();scheduleSave();
+  toast('حُفظ التذكير — سيُنبّهك الاستوديو في الموعد ما دامت الصفحة مفتوحة');
+}
+function delReminder(id){state.schedule=(state.schedule||[]).filter(function(r){return r.id!==id});renderSchedule();scheduleSave()}
+function renderSchedule(){
+  var box=$('schedList');if(!box)return;
+  var list=state.schedule||[];
+  box.innerHTML=list.length?list.map(function(r){
+    return '<div class="switchrow"><div><b>'+esc(r.title)+'</b><div class="small muted">كل '+esc(r.day)+' — '+esc(r.time)+' • '+esc(r.platform)+'</div></div><button class="btn ghost" onclick="delReminder('+r.id+')">حذف</button></div>';
+  }).join(''):'<p class="muted small">لا تذكيرات بعد — أضف موعد نشرك الأسبوعي المعتاد.</p>';
+  renderRemindersToday();
+}
+function renderRemindersToday(){
+  var box=$('schedToday');if(!box)return;
+  var dn=DAY_NAMES[new Date().getDay()];
+  var today=(state.schedule||[]).filter(function(r){return r.day===dn});
+  box.innerHTML=today.length?('<p style="margin:.4rem 0"><b>تذكيرات اليوم ('+dn+'):</b> '+today.map(function(r){return esc(r.title)+' — الساعة '+esc(r.time)}).join(' • ')+'</p>'):'<p class="small muted" style="margin:.4rem 0">لا تذكيرات مجدولة اليوم ('+dn+').</p>';
+}
+function fireReminder(r){
+  toast('تذكير النشر: حان موعد نشر «'+r.title+'» على '+r.platform);
+  var b=$('remBanner');
+  if(b)b.innerHTML='<div class="rem-banner">تذكير النشر: حان الآن موعد نشر «'+esc(r.title)+'» على '+esc(r.platform)+' — النشر يدوي: انسخ «حزمة النشر» من منشئ الفيديو والصقها في المنصة.</div>';
+  if('Notification' in window&&Notification.permission==='granted'){
+    try{new Notification('تذكير نشر — استوديو الأنيميشن التعليمي',{body:'حان موعد نشر «'+r.title+'» على '+r.platform})}catch(e){}
+  }
+}
+function checkReminders(){
+  renderRemindersToday();
+  var list=state.schedule||[];
+  if(!list.length)return;
+  var now=new Date();
+  var dn=DAY_NAMES[now.getDay()];
+  var hm=('0'+now.getHours()).slice(-2)+':'+('0'+now.getMinutes()).slice(-2);
+  var todayStr=now.toISOString().slice(0,10),fired=false;
+  list.forEach(function(r){
+    if(r.day===dn&&r.time===hm&&r.lastFired!==todayStr){r.lastFired=todayStr;fired=true;fireReminder(r)}
+  });
+  if(fired)scheduleSave();
+}
+function askNotifyPerm(){
+  if(!('Notification' in window))return toast('هذا المتصفح لا يدعم إشعارات النظام — سيعمل التنبيه داخل الصفحة');
+  Notification.requestPermission().then(function(p){
+    toast(p==='granted'?'مُفعّلة: ستصلك إشعارات نظام أيضاً ما دامت الصفحة مفتوحة':'بقي التنبيه داخل الصفحة فقط');
+  });
+}
+
+/* ================= صور المشاهد بالذكاء الاصطناعي (Phase 3) ================= */
+var imgPromptsCache=null,sceneImgData={};
+function localImagePrompt(sc,i){
+  var styleKey=(sc.style&&STYLES[sc.style])?sc.style:(gv('pStyle')||'board');
+  var styleEn={board:'whiteboard hand-drawn illustration',night:'cinematic night scene, deep blue and gold',paper:'paper collage cut-out art',water:'soft watercolor painting',chalk:'chalk drawing on a green board'}[styleKey]||'flat educational illustration';
+  return 'Children\'s educational animation still frame, scene '+(i+1)+' of an Arabic primary-school lesson video titled "'+(gv('pTitle')||'')+'" ('+(gv('pField')||'')+', '+(gv('pCat')||'')+'). Scene title: "'+sc.title+'". Scene content: '+sc.text+' Visual style: '+styleEn+', warm friendly colors, simple clear shapes for young children aged 6-11, a kind Algerian primary-school teacher character and happy pupils in a bright classroom, clean composition, empty space at the bottom third for subtitles, absolutely no text, no letters, no words, no numbers anywhere in the image, 16:9.';
+}
+function renderSceneImages(announce){
+  var box=$('sceneImgs');if(!box)return;
+  box.innerHTML=state.scenes.length?state.scenes.map(function(sc,i){
+    var p=(imgPromptsCache&&imgPromptsCache[i])||localImagePrompt(sc,i);
+    return '<div class="imgprompt"><b>المشهد '+(i+1)+' — '+esc(sc.title)+'</b>'+
+    '<textarea class="pack-out" rows="3" readonly id="imgp'+i+'" dir="ltr" style="text-align:left">'+esc(p)+'</textarea>'+
+    '<div class="row" style="margin-top:.35rem"><button class="btn ghost" onclick="copyText(document.getElementById(\'imgp'+i+'\').value,\'تم نسخ وصف صورة المشهد '+(i+1)+'\')">نسخ الوصف</button>'+
+    '<button class="btn ghost" onclick="genSceneImage('+i+')">توليد الصورة فعلياً (إن ضبطت نموذج صور)</button></div>'+
+    (sceneImgData[i]?'<img src="'+sceneImgData[i]+'" alt="صورة مولّدة للمشهد '+(i+1)+'" style="width:100%;border-radius:10px;margin-top:.5rem">':'')+
+    '</div>';
+  }).join(''):'<p class="small muted">لا مشاهد بعد.</p>';
+  if(announce)toast('حُدّثت أوصاف الصور من المشاهد الحالية');
+}
+function enhanceImagePrompts(){
+  if(!aiReady())return;
+  if(!state.scenes.length)return toast('لا مشاهد بعد');
+  toast('جارٍ تحسين أوصاف الصور بالمساعد…');
+  var prompt='أنت خبير برومبتات توليد الصور التعليمية للأطفال. لكل مشهد من مشاهد فيديو «'+gv('pTitle')+'» ('+gv('pField')+' — '+gv('pCat')+') اكتب وصف صورة واحداً دقيقاً بالإنجليزية (40–70 كلمة) يصلح لنموذج توليد صور: أسلوب رسوم تعليمية ودودة للأطفال، شخصيات جزائرية الملامح واللباس، ألوان دافئة، تكوين نظيف، مساحة سفلية فارغة للترجمة، وبلا أي نص أو حروف أو أرقام داخل الصورة إطلاقاً.\nالمشاهد:\n'+
+  state.scenes.map(function(s,i){return (i+1)+'. '+s.title+' — '+s.text}).join('\n')+
+  '\nأعد JSON فقط بهذا الشكل: {"prompts":["...","..."]} بنفس عدد المشاهد وترتيبها تماماً.';
+  aiAsk(prompt).then(function(txt){
+    var d=parseAiJSON(txt);
+    if(!d.prompts||!d.prompts.length)throw new Error('empty');
+    imgPromptsCache=d.prompts.map(function(x){return String(x)});
+    logAi('أوصاف صور المشاهد',true,'وافق كما هو');
+    renderSceneImages();
+    toast('تم تحسين أوصاف الصور بالمساعد الذكي'+aiModelNote());
+  }).catch(function(e){
+    logAi('أوصاف صور المشاهد',false,'فشل');
+    toast('تعذّر تحسين الأوصاف: '+((e&&e.message)||e)+' — الأوصاف المحلية بالأسفل جاهزة للنسخ على أي حال');
+  });
+}
+function genSceneImage(i){
+  var o=aiLoad(),c=o.oai||{};
+  if(aiProvider()!=='openai'||!c.key||!c.img)return toast('لتوليد الصور فعلياً: اختر المزوّد المتوافق مع OpenAI في «الإعدادات» واضبط مفتاحه وحقل «نموذج توليد الصور»');
+  var prompt=(imgPromptsCache&&imgPromptsCache[i])||localImagePrompt(state.scenes[i],i);
+  var base=(c.base||'').replace(/\/+$/,'');
+  toast('جارٍ توليد صورة المشهد '+(i+1)+' بنموذج '+c.img+'…');
+  fetch(base+'/images/generations',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+c.key},body:JSON.stringify({model:c.img,prompt:prompt,n:1,size:'1024x1024'})}).then(function(r){
+    return r.json().catch(function(){return {}}).then(function(j){
+      if(!r.ok)throw new Error(((j.error&&j.error.message)||('خطأ HTTP '+r.status)));
+      var d=j.data&&j.data[0];
+      var url=d&&(d.url||(d.b64_json?('data:image/png;base64,'+d.b64_json):null));
+      if(!url)throw new Error('لم تصل صورة من النموذج');
+      sceneImgData[i]=url;
+      renderSceneImages();
+      toast('تم توليد صورة المشهد '+(i+1)+' — تظهر داخل بطاقة «صور المشاهد»');
+    });
+  }).catch(function(e){toast('تعذّر توليد الصورة: '+((e&&e.message)||e))});
 }
 
 /* ================= Dashboard & members ================= */
@@ -2035,6 +2740,9 @@ document.addEventListener('DOMContentLoaded',function(){
     if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)setTheme(false);else setTheme(true);
   }
   renderSkills(); renderBackups();
+  /* Publish reminders are checked on load and every 30 seconds while the
+     page is open (a static page has no background server to wake it). */
+  checkReminders(); setInterval(checkReminders,30000);
   if('speechSynthesis' in window){speechSynthesis.getVoices();populateVoices();if('onvoiceschanged' in speechSynthesis)speechSynthesis.onvoiceschanged=populateVoices}
 });
 </script>
