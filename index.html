@@ -216,6 +216,19 @@ footer.sig b{color:var(--gold)}
 .ai-badge i{width:8px;height:8px;border-radius:50%;background:var(--bad);flex:0 0 8px}
 .ai-badge.on i{background:var(--ok)}
 
+/* ---------- Production pipeline & publish pack (Phase 1) ---------- */
+.pipe-steps{display:flex;gap:.4rem;flex-wrap:wrap;margin:.6rem 0}
+.pstep{flex:1 1 100px;display:flex;align-items:center;gap:.45rem;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:.45rem .6rem;font-weight:800;font-size:.85rem;color:var(--muted)}
+.pstep .n{width:24px;height:24px;flex:0 0 24px;border-radius:50%;background:var(--card);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:.8rem}
+.pstep.cur{border-color:var(--gold);color:var(--ink);background:rgba(232,184,75,.10)}
+.pstep.cur .n{background:var(--gold);color:#231a02;border-color:var(--gold)}
+.pstep.done{color:var(--ink)}
+.pstep.done .n{background:var(--ok);color:#04231f;border-color:var(--ok)}
+.pipe-bar{height:8px;background:var(--bg2);border-radius:99px;overflow:hidden;margin:.4rem 0 .8rem}
+.pipe-bar i{display:block;height:100%;background:var(--gold);border-radius:99px;transition:width .4s var(--ease-out)}
+.pack-out{width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:10px;color:var(--ink);padding:.55rem .7rem;font-size:.95rem;resize:vertical;font-family:inherit}
+input[type="color"]{padding:.25rem;height:2.75rem}
+
 /* ---------- Responsive ---------- */
 .hamb{display:none}
 @media (max-width:1020px){ .g4{grid-template-columns:repeat(2,1fr)} .g3{grid-template-columns:repeat(2,1fr)} .studio-wrap{grid-template-columns:1fr} .stage-box{position:static} }
@@ -392,6 +405,13 @@ footer.sig b{color:var(--gold)}
     <div class="page" id="page-studio">
       <h2 style="font-size:1.5rem">منشئ الفيديو التعليمي</h2>
       <p class="muted">حرّك بالكود داخل المتصفح: معاينة حية على مسرح Canvas، تعليق صوتي عربي، وتصدير فيديو حقيقي (WebM) — ولتنفيذ أدقّ انسخ البرومبت الجاهز للمهارة المختارة.</p>
+      <div class="card" style="margin-bottom:1rem" id="pipeCard">
+        <h3>خط إنتاج الفيديو — 6 محطات بموافقتك</h3>
+        <p class="small muted">امضِ محطةً محطة: راجع كل مرحلة ثم اضغط «موافقة ومتابعة». عند كل موافقة تُحفظ نسخة من عملك في «سجل النسخ السابقة» (آخر 10 نسخ) أسفل بطاقة المساعد الذكي، فلا يضيع أي تقدّم.</p>
+        <div class="pipe-steps" id="pipeSteps"></div>
+        <div class="pipe-bar"><i id="pipeBarFill" style="width:0%"></i></div>
+        <div id="pipeBody"></div>
+      </div>
       <div class="studio-wrap">
         <div>
           <div class="card" data-reveal="left">
@@ -432,6 +452,21 @@ footer.sig b{color:var(--gold)}
             <div class="switchrow"><label><input type="checkbox" id="optMusic" onchange="touch()"> موسيقى خلفية هادئة مولّدة</label></div>
             <div class="switchrow"><label><input type="checkbox" id="optCine" checked onchange="touch()"> إطار سينمائي (شريطان أسودان + توقيع)</label></div>
             <div class="switchrow"><label><input type="checkbox" id="optSubs" checked onchange="touch()"> ترجمة مصاحبة (نص المشهد أسفل الشاشة)</label></div>
+            <div class="field" style="margin-top:.5rem"><label for="pLower">نص الشريط السفلي (اختياري — يظهر أسفل الفيديو طوال العرض)</label><input id="pLower" placeholder="مثال: درس اليوم: الكسور — تابعوا حتى النهاية" oninput="touch()"></div>
+          </div>
+
+          <div class="card" style="margin-top:1rem" data-reveal="left">
+            <h3>قوالب السيناريو الجاهزة</h3>
+            <p class="small muted">بنية مشاهد جاهزة حسب المادة والسنة — اختر قالباً فيملأ السيناريو والمشاهد بهيكل كامل قابل للتعديل، مع عبارتي الافتتاح والختام من «حزمة هوية الأستاذ» (في الإعدادات).</p>
+            <div class="field"><label for="tplSel">القالب</label><select id="tplSel" onchange="renderTemplateHint()"></select></div>
+            <p class="small muted" id="tplHint"></p>
+            <button class="btn block" onclick="askApplyTemplate()">تطبيق القالب على السيناريو والمشاهد</button>
+          </div>
+
+          <div class="card" style="margin-top:1rem" data-reveal="left">
+            <h3>السيناريو</h3>
+            <div class="field" style="margin:0"><label for="pScript">نص الدرس كاملاً — يُملأ من القالب أو تكتبه بنفسك، وهو مرجعك في محطة السيناريو قبل تقسيمه إلى مشاهد</label>
+            <textarea id="pScript" rows="6" placeholder="اكتب سيناريو الدرس هنا…" oninput="touch()"></textarea></div>
           </div>
 
           <div class="card" style="margin-top:1rem" data-reveal="left" >
@@ -488,6 +523,12 @@ footer.sig b{color:var(--gold)}
             <div class="row" style="margin-top:.6rem"><button class="btn teal grow" onclick="askNewProject()">بدء عمل جديد</button></div>
             <p class="small muted" style="margin-top:.5rem">«بدء عمل جديد» يحفظ عملك الحالي في «مشاريعي» أولاً ثم يفرّغ المنشئ لعمل آخر — وهكذا تحتفظ بكل أعمالك وتستأنف أيّاً منها متى شئت من صفحة «مشاريعي».</p>
           </div>
+          <div class="card" style="margin-top:1rem">
+            <h3>حزمة النشر</h3>
+            <p class="small muted">تُولَّد من فيديوك الحالي (العنوان والمادة والسنة والمشاهد وهوية الأستاذ): عنوان ووصف ووسوم ونصوص فيسبوك ويوتيوب ونص الصورة المصغّرة — انسخ كل عنصر بضغطة واحدة وانشر يدوياً في دقيقة. تتحدّث تلقائياً بعد كل تصدير.</p>
+            <button class="btn teal block" onclick="renderPublishPack(true)">توليد / تحديث حزمة النشر</button>
+            <div id="packBody" style="margin-top:.7rem"></div>
+          </div>
         </div>
       </div>
     </div>
@@ -517,7 +558,7 @@ footer.sig b{color:var(--gold)}
         <h3>أفكار إضافات قيد التطوير</h3>
         <ul>
           <li><b>مكتبة شخصيات عربية</b> — شخصية «الأستاذ الصغير» بتعابير جاهزة لمشاهد القصص (بأسلوب Claude Animation Base).</li>
-          <li><b>قوالب جاهزة حسب المادة</b> — قالب كسور، قالب حرف جديد، قالب تجربة علمية… تُملأ بضغطة واحدة.</li>
+          <li><b>قوالب السيناريو الجاهزة</b> — أصبحت متاحة الآن داخل «منشئ الفيديو»: درس قواعد، درس قراءة، مسألة رياضيات، تجربة علمية، قصة قيمة — تُملأ بضغطة واحدة ثم تُعدَّل.</li>
           <li><b>ربط مع مكتبة القصص</b> — تحويل أي قصة من «مكتبة قصص الأطفال – غلوج يوسف» إلى سيناريو مشاهد تلقائياً.</li>
           <li><b>أصوات متعددة</b> — اختيار صوت راوٍ أو راوية أو طفل من أصوات الجهاز المتاحة.</li>
         </ul>
@@ -578,6 +619,34 @@ footer.sig b{color:var(--gold)}
           <button class="btn ghost" onclick="exportAllData()">تصدير كل المشاريع JSON</button></div>
           <p class="small muted" style="margin-top:.6rem">يبقى تصدير JSON متاحاً لنقل العمل بين أجهزتك، أما الحفظ اليومي فتلقائي ودائم على هذا الجهاز.</p>
         </div>
+      </div>
+      <div class="card" style="margin-top:1rem" data-reveal>
+        <h3>حزمة هوية الأستاذ</h3>
+        <p class="small muted">قسم واحد يحفظ هويتك وأسلوبك مرة واحدة: تُحقن هذه الحزمة تلقائياً في <b>كل</b> طلب يذهب إلى مساعد Gemini — فيكتب كل سيناريو ومشهد بأسلوبك دون أن تعيد الشرح كل مرة — وتدخل أيضاً في قوالب السيناريو وحزمة النشر. تُحفظ الحزمة تلقائياً على هذا الجهاز، وتُصدَّر وتُستورد مع النسخة الاحتياطية، ولا تتضمن أبداً كلمات مرور أو مفاتيح API.</p>
+        <div class="grid g2" style="gap:.7rem">
+          <div class="field"><label for="idName">الاسم</label><input id="idName" value="غلوج يوسف" oninput="identityChanged()"></div>
+          <div class="field"><label for="idRole">الصفة</label><input id="idRole" value="ناظر التعليم الابتدائي" oninput="identityChanged()"></div>
+        </div>
+        <div class="field"><label for="idSchool">المدرسة</label><input id="idSchool" value="مدرسة 08 ماي 45 أولاد رشاش — ولاية خنشلة" oninput="identityChanged()"></div>
+        <div class="grid g2" style="gap:.7rem">
+          <div class="field"><label for="idColor1">لونك الرئيسي</label><input type="color" id="idColor1" value="#e8b84b" style="width:100%" onchange="identityChanged()"></div>
+          <div class="field"><label for="idColor2">لونك المساعد</label><input type="color" id="idColor2" value="#2ec4b6" style="width:100%" onchange="identityChanged()"></div>
+        </div>
+        <div class="grid g2" style="gap:.7rem">
+          <div class="field"><label for="idOpen">عبارتك الافتتاحية</label><input id="idOpen" value="أهلاً بكم يا أبطال" oninput="identityChanged()"></div>
+          <div class="field"><label for="idClose">عبارتك الختامية</label><input id="idClose" value="أحسنتم يا أبطال — إلى اللقاء في درس جديد" oninput="identityChanged()"></div>
+        </div>
+        <div class="field"><label>أسلوب شرحك</label>
+          <div class="switchrow"><label><input type="checkbox" id="idStSimple" checked onchange="identityChanged()"> شرح بسيط بلغة سهلة قريبة من التلميذ</label></div>
+          <div class="switchrow"><label><input type="checkbox" id="idStLife" checked onchange="identityChanged()"> أمثلة من الحياة اليومية</label></div>
+          <div class="switchrow"><label><input type="checkbox" id="idStQ" checked onchange="identityChanged()"> أسئلة تفاعلية للتلاميذ أثناء الشرح</label></div>
+        </div>
+        <div class="field"><label for="idTopics">مواضيعك المفضلة</label><textarea id="idTopics" rows="2" placeholder="مثال: الكسور والأعداد العشرية، قصص الأنبياء والقيم، تجارب علمية بسيطة بأدوات من البيت" oninput="identityChanged()">الكسور والأعداد، قصص القيم والأخلاق، تجارب علمية بسيطة</textarea></div>
+        <div class="row">
+          <button class="btn ghost" onclick="exportIdentity()">تصدير حزمة الهوية JSON</button>
+          <label class="btn ghost" style="margin:0">استيراد حزمة الهوية<input type="file" accept=".json,application/json" class="hidden" onchange="importIdentity(this)"></label>
+        </div>
+        <p class="small muted" style="margin-top:.5rem">ملف الحزمة يحتوي بيانات الهوية فقط (الاسم والصفة والمدرسة والألوان والعبارات والأسلوب والمواضيع) — لا كلمات مرور ولا مفاتيح API فيه أبداً.</p>
       </div>
       <div class="card" style="margin-top:1rem" data-reveal>
         <h3>المساعد الذكي (Gemini)</h3>
@@ -669,6 +738,7 @@ var state={
   page:'dash', history:[],
   playing:false, sceneIdx:0, sceneStart:0,
   fx:{fxDraw:true,fxConfetti:true},
+  pipeline:{cur:0,done:[false,false,false,false,false,false]},
   accent:'#e8b84b',
   voiceName:'', projectId:null,
   scenes:[
@@ -697,8 +767,9 @@ function collectSnapshot(){
     users:state.users, adminClaimed:state.adminClaimed,
     session:state.user?{id:state.user.id,guest:!!state.user.guest}:null,
     projects:state.projects, fx:state.fx, scenes:state.scenes, sceneIdx:state.sceneIdx, projectId:state.projectId||null,
+    pipeline:state.pipeline, identity:collectIdentity(),
     studio:{title:gv('pTitle'),cat:gv('pCat'),field:gv('pField'),skill:gv('pSkill'),ratio:gv('pRatio'),res:gv('pRes'),style:gv('pStyle'),speed:gv('pSpeed'),vname:state.voiceName||'',
-      voice:gc('optVoice'),music:gc('optMusic'),cine:gc('optCine'),subs:gc('optSubs')},
+      voice:gc('optVoice'),music:gc('optMusic'),cine:gc('optCine'),subs:gc('optSubs'),lower:gv('pLower'),script:gv('pScript')},
     settings:{dark:document.body.classList.contains('dark'),accent:state.accent||'#e8b84b',sig:gv('setSig'),school:gv('setSchool')}
   };
 }
@@ -739,6 +810,7 @@ function applyStudioFields(snap){
   if(st.vname!=null){state.voiceName=st.vname;populateVoices()}
   if(st.speed){setV('pSpeed',st.speed);var sv=$('speedVal');if(sv)sv.textContent=st.speed+'×'}
   setC('optVoice',!!st.voice);setC('optMusic',!!st.music);setC('optCine',st.cine!==false);setC('optSubs',st.subs!==false);
+  setV('pLower',st.lower);setV('pScript',st.script);
   var se=snap.settings||{};
   if(se.sig!=null)setV('setSig',se.sig);
   if(se.school!=null)setV('setSchool',se.school);
@@ -751,6 +823,8 @@ function applySnapshot(snap){
   state.adminClaimed=!!snap.adminClaimed;
   state.projects=snap.projects||[];
   if(snap.fx)state.fx=snap.fx;
+  if(snap.pipeline&&Array.isArray(snap.pipeline.done))state.pipeline=snap.pipeline;
+  if(snap.identity)applyIdentityFields(snap.identity);
   if(snap.scenes&&snap.scenes.length)state.scenes=snap.scenes;
   state.projectId=snap.projectId||null;
   state.sceneIdx=Math.min(snap.sceneIdx||0,Math.max(0,state.scenes.length-1));
@@ -856,7 +930,7 @@ function go(p){
   var pg=$('page-'+p); if(pg)pg.classList.add('on');
   document.querySelectorAll('.navbtn').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-page')===p)});
   $('sidebar').classList.remove('open');
-  if(p==='studio'){buildPrompt();renderScenes();renderTimeline();drawFrame(performance.now());refreshAiUI()}
+  if(p==='studio'){buildPrompt();renderScenes();renderTimeline();drawFrame(performance.now());refreshAiUI();renderPipeline();renderPublishPack(false)}
   if(p==='members')renderMembers();
   if(p==='settings'){renderBackups();renderAccInfo();refreshAiUI()}
   window.scrollTo({top:0});
@@ -978,7 +1052,9 @@ function buildPrompt(){
   'المشاهد:\n'+lines+'\n'+
   'شروط: نصوص عربية دقيقة 100% بخط Cairo واضح، إيقاع هادئ مناسب لأطفال الطور الابتدائي، ألوان دافئة، '+
   ($('optVoice').checked?'تعليق صوتي عربي فصيح، ':'')+($('optSubs').checked?'ترجمة مصاحبة أسفل الشاشة، ':'')+
-  'وخاتمة تحمل توقيع: '+$('setSig').value+' — '+$('setSchool').value+'. صدّر الناتج MP4.';
+  'وخاتمة تحمل توقيع: '+$('setSig').value+' — '+$('setSchool').value+'. صدّر الناتج MP4.'+
+  (($('pLower')&&$('pLower').value)?'\nشريط سفلي يظهر أسفل الفيديو طوال العرض: '+$('pLower').value:'')+
+  (($('pScript')&&$('pScript').value.trim())?'\nالسيناريو المرجعي للدرس:\n'+$('pScript').value.trim():'');
   var vs=$('vidSummary');
   if(vs){var tot=state.scenes.reduce(function(a,x){return a+x.dur},0);
     vs.textContent='الفيديو الذي سيُولَّد عند التصدير الآن: «'+$('pTitle').value+'» • '+state.scenes.length+' مشاهد • '+tot+' ثانية • '+$('pRatio').value+' — '+$('pRes').value+'p • مهارة '+s.name+' • النمط: '+$('pStyle').selectedOptions[0].text}
@@ -1057,6 +1133,14 @@ function drawFrame(now){
     for(var k=0;k<26;k++){ctx.fillStyle=['#e8b84b','#2ec4b6','#ef6f8f','#8b7fd4'][k%4];
       var cx=(k*53+((now/6)%(W)))%W, cy=((k*89)+((now/3)%(H*.6)))%(H*.6)+20;
       ctx.fillRect(cx,cy,8,12);}
+  }
+  /* lower-third banner (station 5 touch) */
+  var lt=gv('pLower');
+  if(lt){
+    ctx.font='800 '+Math.round(H*.034)+'px Cairo';
+    var lw=Math.min(W*.86,ctx.measureText(lt).width+44);
+    ctx.fillStyle=st.accent;roundRect(W/2-lw/2,H*.70,lw,H*.062,10);ctx.fill();
+    ctx.fillStyle='#231a02';ctx.textAlign='center';ctx.fillText(lt,W/2,H*.70+H*.043);
   }
   /* cinematic frame + signature */
   if($('optCine').checked){
@@ -1169,6 +1253,7 @@ function exportVideo(){
     a.download=($('pTitle').value||'video').replace(/[\\/:*?"<>|]/g,'-')+'.'+ext;a.click();
     setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
     $('recBtn').textContent='تصدير الفيديو';toast('تم تصدير الفيديو بنجاح ('+ext.toUpperCase()+') بالمشاهد والإعدادات الحالية');
+    renderPublishPack(false);
   };
   state.sceneIdx=0;state.sceneStart=performance.now();renderTimeline();
   recorder.start(250);
@@ -1301,6 +1386,11 @@ function geminiAsk(prompt){
   var key=aiKey();
   if(!key)return Promise.reject(new Error('nokey'));
   if(key.length<20||/\s/.test(key))return Promise.reject(new Error('shortkey'));
+  /* «حزمة هوية الأستاذ» is injected into EVERY request that goes to the
+     assistant, so every script and scene is written in the teacher's own
+     style without re-explaining it each time. */
+  var idb=identityBlock();
+  if(idb)prompt=idb+'\n\n'+prompt;
   var models=['gemini-3.8-flash','gemini-3.5-flash-lite'];
   /* Transient or model-specific failures fall through to the next model in
      order; the caller only sees an error after both models have failed,
@@ -1437,7 +1527,7 @@ function testAiKey(){
   }
 }
 /* ---- undo of the last applied AI change ---- */
-function studioState(){return {title:gv('pTitle'),cat:gv('pCat'),field:gv('pField'),skill:gv('pSkill'),ratio:gv('pRatio'),res:gv('pRes'),style:gv('pStyle'),speed:gv('pSpeed'),voice:gc('optVoice'),music:gc('optMusic'),cine:gc('optCine'),subs:gc('optSubs'),vname:state.voiceName||'',sig:gv('setSig'),school:gv('setSchool'),accent:state.accent||'#e8b84b',scenes:JSON.parse(JSON.stringify(state.scenes))}}
+function studioState(){return {title:gv('pTitle'),cat:gv('pCat'),field:gv('pField'),skill:gv('pSkill'),ratio:gv('pRatio'),res:gv('pRes'),style:gv('pStyle'),speed:gv('pSpeed'),voice:gc('optVoice'),music:gc('optMusic'),cine:gc('optCine'),subs:gc('optSubs'),vname:state.voiceName||'',sig:gv('setSig'),school:gv('setSchool'),accent:state.accent||'#e8b84b',lower:gv('pLower'),script:gv('pScript'),scenes:JSON.parse(JSON.stringify(state.scenes))}}
 function applyStudioState(u){
   if(!u)return;
   setV('pTitle',u.title);setV('pCat',u.cat);setV('pField',u.field);setV('pStyle',u.style);
@@ -1446,6 +1536,8 @@ function applyStudioState(u){
   if(u.res)setV('pRes',u.res);
   if(u.speed){setV('pSpeed',u.speed);var sv=$('speedVal');if(sv)sv.textContent=u.speed+'×'}
   setC('optVoice',!!u.voice);setC('optMusic',!!u.music);setC('optCine',u.cine!==false);setC('optSubs',u.subs!==false);
+  if(u.lower!=null)setV('pLower',u.lower);
+  if(u.script!=null)setV('pScript',u.script);
   if(u.vname!=null){state.voiceName=u.vname;populateVoices()}
   if(u.sig!=null)setV('setSig',u.sig);
   if(u.school!=null)setV('setSchool',u.school);
@@ -1651,6 +1743,206 @@ function applyAiChange(){
 }
 function discardAiChange(){aiPendingChange=null;aiPendingChangeReq='';$('aiChgOut').innerHTML='';toast('تم تجاهل اقتراح التغيير')}
 
+/* ================= حزمة هوية الأستاذ (Phase 1) =================
+   One section holding the teacher's identity and style. It is read from
+   the settings fields, saved with every snapshot/backup, exported and
+   imported as its own JSON (identity data only — never passwords or API
+   keys), and injected into every Gemini request via geminiAsk(). */
+function collectIdentity(){
+  return {name:gv('idName'),role:gv('idRole'),school:gv('idSchool'),color1:gv('idColor1'),color2:gv('idColor2'),
+    open:gv('idOpen'),close:gv('idClose'),simple:gc('idStSimple'),life:gc('idStLife'),questions:gc('idStQ'),topics:gv('idTopics')};
+}
+function applyIdentityFields(o){
+  if(!o)return;
+  setV('idName',o.name);setV('idRole',o.role);setV('idSchool',o.school);
+  setV('idColor1',o.color1);setV('idColor2',o.color2);
+  setV('idOpen',o.open);setV('idClose',o.close);
+  setC('idStSimple',o.simple!==false);setC('idStLife',o.life!==false);setC('idStQ',o.questions!==false);
+  setV('idTopics',o.topics);
+}
+function identityChanged(){scheduleSave()}
+function identityBlock(){
+  var d=collectIdentity(),parts=[];
+  if(d.name)parts.push('الأستاذ: '+d.name+(d.role?' — '+d.role:'')+(d.school?' — '+d.school:''));
+  if(d.open)parts.push('العبارة الافتتاحية المفضلة: «'+d.open+'»');
+  if(d.close)parts.push('العبارة الختامية المفضلة: «'+d.close+'»');
+  var st=[];if(d.simple)st.push('شرح بسيط بلغة سهلة قريبة من التلميذ');if(d.life)st.push('أمثلة من الحياة اليومية');if(d.questions)st.push('أسئلة تفاعلية للتلاميذ أثناء الشرح');
+  if(st.length)parts.push('أسلوب الشرح: '+st.join('، '));
+  if(d.topics)parts.push('المواضيع المفضلة: '+d.topics);
+  if(!parts.length)return '';
+  return 'حزمة هوية الأستاذ — التزم بها في كل ما تكتبه (الأسلوب والعبارات والافتتاح والختام):\n'+parts.join('\n');
+}
+function exportIdentity(){
+  download('huwiyat-al-ustadh.json',JSON.stringify({type:'anim-studio-identity',identity:collectIdentity()},null,2));
+  toast('تم تصدير حزمة الهوية — بيانات هوية فقط، بلا كلمات مرور أو مفاتيح');
+}
+function importIdentity(input){
+  var f=input.files[0];if(!f)return;
+  var r=new FileReader();
+  r.onload=function(){
+    try{
+      var j=JSON.parse(r.result);var o=j.identity||j;
+      if(!o||typeof o!=='object'||(!o.name&&!o.open&&!o.school))throw 0;
+      applyIdentityFields(o);scheduleSave();
+      toast('تم استيراد حزمة الهوية وحفظها على هذا الجهاز');
+    }catch(e){toast('ملف حزمة هوية غير صالح')}
+  };
+  r.readAsText(f);input.value='';
+}
+
+/* ================= خط إنتاج الفيديو — 6 محطات (Phase 1) ================= */
+var STATIONS=[
+ {name:'الفكرة والموضوع',desc:'حدّد عنوان الفيديو وفئته (السنة) ومادته — يدوياً في «إعدادات الفيديو»، أو ابدأ من قالب جاهز، أو اكتب فكرة للمساعد الذكي فيولّد المشاهد منها.'},
+ {name:'السيناريو',desc:'راجع نص الدرس كاملاً في بطاقة «السيناريو»: يُملأ من القالب الجاهز أو تكتبه بنفسك، وهو المرجع الذي تُبنى منه المشاهد.'},
+ {name:'المشاهد',desc:'قسّم السيناريو إلى مشاهد بعناوين ونصوص ومدد — يدوياً في بطاقة «المشاهد»، أو بتوليد المساعد، ورتّبها كما تشاء.'},
+ {name:'الصوت',desc:'فعّل التعليق الصوتي العربي واختر صوت الراوي من أصوات جهازك، وفعّل الموسيقى الخلفية الهادئة إن أردتها.'},
+ {name:'الترجمة واللمسات',desc:'الترجمة المصاحبة، نص الشريط السفلي، الإطار السينمائي بتوقيعك — والمقدمة والخاتمة هما أول مشهد وآخر مشهد (بعبارتي هويتك الافتتاحية والختامية).'},
+ {name:'التصدير',desc:'راجع ملخص «الفيديو الذي سيُولَّد عند التصدير الآن» أسفل المسرح، فإذا رضيت عنه وافق فيبدأ التصدير فوراً (MP4 إن دعمه المتصفح وإلا WebM)، وتُولَّد معه «حزمة النشر».'}
+];
+function pipeSummary(i){
+  if(i===0)return 'العنوان الحالي: «'+(gv('pTitle')||'—')+'» • '+gv('pCat')+' • '+gv('pField')+' • مهارة '+curSkill().name;
+  if(i===1){var s=gv('pScript');return s?('السيناريو مكتوب: '+s.trim().length+' حرفاً — راجعه وعدّله قبل المتابعة'):'السيناريو فارغ بعد — اكتبه في بطاقة «السيناريو» أو املأه من قالب جاهز'}
+  if(i===2)return state.scenes.length+' مشاهد • المدة الكلية '+state.scenes.reduce(function(a,x){return a+x.dur},0)+' ثانية';
+  if(i===3)return 'التعليق الصوتي: '+(gc('optVoice')?'مفعّل':'موقوف')+' • صوت الراوي: '+(state.voiceName||'الافتراضي — أول صوت عربي')+' • الموسيقى الخلفية: '+(gc('optMusic')?'مفعّلة':'موقوفة');
+  if(i===4)return 'الترجمة المصاحبة: '+(gc('optSubs')?'مفعّلة':'موقوفة')+' • الإطار السينمائي: '+(gc('optCine')?'مفعّل':'موقوف')+' • الشريط السفلي: '+(gv('pLower')?'«'+gv('pLower')+'»':'غير مضبوط')+' • المقدمة: «'+(state.scenes[0]?state.scenes[0].title:'—')+'» • الخاتمة: «'+(state.scenes.length?state.scenes[state.scenes.length-1].title:'—')+'»';
+  var vs=$('vidSummary');
+  if(vs&&vs.textContent)return vs.textContent;
+  var tot=state.scenes.reduce(function(a,x){return a+x.dur},0);
+  return '«'+(gv('pTitle')||'—')+'» • '+state.scenes.length+' مشاهد • '+tot+' ثانية • '+gv('pRatio')+' — '+gv('pRes')+'p • مهارة '+curSkill().name;
+}
+function renderPipeline(){
+  var box=$('pipeSteps');if(!box)return;
+  var P=state.pipeline||{cur:0,done:[]};
+  box.innerHTML=STATIONS.map(function(s,i){
+    var cls=i===P.cur?'cur':(P.done[i]?'done':'');
+    return '<div class="pstep '+cls+'"><span class="n">'+(P.done[i]?'✓':(i+1))+'</span>'+esc(s.name)+'</div>';
+  }).join('');
+  var doneCount=(P.done||[]).filter(Boolean).length;
+  var fill=$('pipeBarFill');if(fill)fill.style.width=Math.round(doneCount/6*100)+'%';
+  var i=Math.min(P.cur||0,5),s=STATIONS[i];
+  var body=$('pipeBody');if(!body)return;
+  body.innerHTML='<p style="margin:.2rem 0"><b>المحطة '+(i+1)+' من 6 — '+esc(s.name)+'</b></p>'+
+  '<p class="small muted">'+esc(s.desc)+'</p>'+
+  '<p class="small"><b>الحالة الآن:</b> '+esc(pipeSummary(i))+'</p>'+
+  '<div class="row"><button class="btn grow" onclick="pipeApprove()">'+(i===5?'موافقة وتصدير الفيديو':'موافقة ومتابعة')+'</button>'+
+  (i>0?'<button class="btn ghost" onclick="pipeBack()">المحطة السابقة</button>':'')+
+  '<button class="btn ghost" onclick="pipeReset()">إعادة ضبط الخط</button></div>';
+}
+function pipeApprove(){
+  var P=state.pipeline,i=Math.min(P.cur||0,5);
+  /* Every station approval first pushes the full current studio state into
+     the 10-version history, so each station is recoverable. */
+  saveAiUndo('محطة «'+STATIONS[i].name+'» — موافقة');
+  P.done[i]=true;
+  if(i<5){P.cur=i+1;renderPipeline();scheduleSave();refreshAiUI();toast('تمت الموافقة على محطة «'+STATIONS[i].name+'» — انتقلت إلى محطة «'+STATIONS[i+1].name+'»')}
+  else{renderPipeline();scheduleSave();refreshAiUI();toast('اكتمل خط الإنتاج — يبدأ التصدير الآن بالمشاهد والإعدادات الحالية');exportVideo()}
+}
+function pipeBack(){var P=state.pipeline;if((P.cur||0)>0){P.cur--;renderPipeline();scheduleSave()}}
+function pipeReset(){state.pipeline={cur:0,done:[false,false,false,false,false,false]};renderPipeline();scheduleSave();toast('أُعيد ضبط خط الإنتاج إلى المحطة الأولى — عملك نفسه لم يتغيّر')}
+
+/* ================= قوالب السيناريو الجاهزة (Phase 1) ================= */
+function tplCtx(){
+  var d=collectIdentity();
+  return {cat:gv('pCat'),open:d.open||'أهلاً بكم يا أبطال',close:d.close||'أحسنتم يا أبطال — إلى اللقاء في درس جديد'};
+}
+var TEMPLATES=[
+ {id:'grammar',name:'درس قواعد',field:'اللغة العربية',desc:'قاعدة لغوية: افتتاح، مثال من الحياة، استنتاج القاعدة، مثال محلول، تدريب، ختام',build:function(c){return [
+  {title:c.open,text:'أهلاً بكم في درس قواعد جديد لتلاميذ '+c.cat+'. اليوم نتعرّف على قاعدة مهمة في لغتنا العربية الجميلة.',dur:5},
+  {title:'مثال من حياتنا',text:'لاحظوا هذه الجملة من حياتنا اليومية: (اكتب جملة المثال هنا). ما الذي تلاحظونه فيها يا أبطال؟',dur:6},
+  {title:'نستنتج القاعدة',text:'القاعدة هي: (اكتب نص القاعدة هنا بكلمات بسيطة واضحة)، واحفظوها بهذا المثال القصير.',dur:6},
+  {title:'مثال محلول معاً',text:'نطبّق القاعدة الآن على مثال جديد خطوة بخطوة: (اكتب المثال وطريقة تطبيقه هنا).',dur:6},
+  {title:'تدرّبوا أنتم',text:'دوركم الآن: (اكتب جملة أو جملتين للتدريب هنا). فكّروا جيداً قبل أن تجيبوا.',dur:6},
+  {title:c.close,text:'راجعوا القاعدة في كراسكم وطبّقوها في جملة من إنشائكم. '+c.close,dur:5}]}},
+ {id:'reading',name:'درس قراءة',field:'اللغة العربية',desc:'نص قراءة: تهيئة، قراءة نموذجية، أسئلة فهم، مفردات جديدة، ختام',build:function(c){return [
+  {title:c.open,text:'أهلاً بكم في درس قراءة ممتع لتلاميذ '+c.cat+'. قصتنا اليوم تحمل فكرة جميلة، فهيّا نكتشفها معاً.',dur:5},
+  {title:'قبل أن نقرأ',text:'انظروا إلى الصورة والعنوان: عمّ تتحدث قصتنا في رأيكم؟ (اترك لحظة لتوقّعات التلاميذ).',dur:5},
+  {title:'نقرأ النص',text:'(اكتب هنا فقرة النص الأولى أو لخّصها). استمعوا جيداً إلى القراءة النموذجية ثم اقرؤوا معي.',dur:7},
+  {title:'أسئلة الفهم',text:'من الشخصية الرئيسية في القصة؟ وماذا حدث في النهاية؟ (اكتب سؤالين أو ثلاثة من أسئلة الفهم).',dur:6},
+  {title:'كلمات جديدة',text:'تعلّمنا اليوم كلمات جديدة: (اكتب الكلمات ومعانيها ببساطة)، واستعملوا كل كلمة في جملة.',dur:6},
+  {title:c.close,text:'أعيدوا قراءة النص في البيت بصوت عالٍ أمام عائلتكم. '+c.close,dur:5}]}},
+ {id:'math',name:'مسألة رياضيات',field:'الرياضيات',desc:'مسألة: عرضها، فهم المعطيات، خطة الحل، الحل خطوة بخطوة، التحقق، ختام',build:function(c){return [
+  {title:c.open,text:'أهلاً بكم يا أبطال الرياضيات من تلاميذ '+c.cat+'. مسألة اليوم من حياتنا اليومية، فهيّا نحلّها معاً.',dur:5},
+  {title:'نقرأ المسألة',text:'(اكتب نص المسألة هنا كاملاً). اقرؤوها مرة ثانية بتمعّن قبل أن نبدأ.',dur:6},
+  {title:'ما المعطيات؟ وما المطلوب؟',text:'المعطيات هي: (اكتب الأعداد والمعلومات المعروفة). والمطلوب منا هو: (اكتب السؤال المطلوب).',dur:6},
+  {title:'خطة الحل',text:'لنحلّ المسألة سنستعمل: (اكتب العملية أو العمليات: جمع، طرح، ضرب، قسمة…) بهذا الترتيب.',dur:5},
+  {title:'الحل خطوة بخطوة',text:'(اكتب خطوات الحل واحدة واحدة مع النتيجة النهائية وجملة الجواب الكاملة).',dur:7},
+  {title:c.close,text:'تحقّقوا دائماً من حلكم بإعادة الحساب بطريقة أخرى. '+c.close,dur:5}]}},
+ {id:'science',name:'تجربة علمية',field:'النشاط العلمي',desc:'تجربة: سؤال محيّر، الأدوات، الخطوات، الملاحظة، الاستنتاج، ختام',build:function(c){return [
+  {title:c.open,text:'أهلاً بكم يا علماء المستقبل من تلاميذ '+c.cat+'. سؤالنا اليوم محيّر: (اكتب سؤال التجربة هنا)؟',dur:5},
+  {title:'ماذا نحتاج؟',text:'لتجربتنا نحتاج أدوات بسيطة من البيت والمدرسة: (اكتب قائمة الأدوات هنا).',dur:5},
+  {title:'خطوات التجربة',text:'ننفّذ الخطوات بالترتيب: أولاً (….)، ثم (….)، وأخيراً (….). انتبهوا وراقبوا جيداً.',dur:7},
+  {title:'ماذا لاحظنا؟',text:'لاحظنا أن: (اكتب ما حدث فعلاً أثناء التجربة). هل توقّعتم هذه النتيجة؟',dur:6},
+  {title:'الاستنتاج',text:'نستنتج من تجربتنا أن: (اكتب الخلاصة العلمية بجملة بسيطة واحدة).',dur:6},
+  {title:c.close,text:'جرّبوا التجربة في البيت مع عائلتكم واشرحوا لهم الاستنتاج. '+c.close,dur:5}]}},
+ {id:'story',name:'قصة قيمة',field:'القصص والقيم',desc:'قصة تربوية: افتتاح، بداية، أحداث، عقدة، حل، عبرة وختام',build:function(c){return [
+  {title:c.open,text:'أهلاً بكم يا أصدقائي من تلاميذ '+c.cat+'. قصتنا اليوم جميلة ومفيدة، وفيها عبرة نتعلمها معاً.',dur:5},
+  {title:'بداية القصة',text:'كان يا ما كان: (عرّف بشخصية القصة ومكانها وزمانها في جملتين).',dur:6},
+  {title:'تتوالى الأحداث',text:'(اكتب الحدث الأول والثاني من القصة بتسلسل واضح وبسيط).',dur:7},
+  {title:'المشكلة',text:'لكن حدثت مشكلة: (اكتب العقدة أو الموقف الصعب الذي واجهته الشخصية). ماذا سيفعل في رأيكم؟',dur:6},
+  {title:'الحل',text:'(اكتب كيف حُلّت المشكلة وبأي تصرّف حسن). وهكذا انتهت القصة نهاية سعيدة.',dur:6},
+  {title:'العبرة',text:'العبرة من قصتنا: (اكتب القيمة التربوية بجملة واحدة: الصدق، الأمانة، مساعدة الآخرين…). '+c.close,dur:6}]}}
+];
+function renderTemplates(){
+  var sel=$('tplSel');if(!sel)return;
+  var cur=sel.value;
+  sel.innerHTML=TEMPLATES.map(function(t){return '<option value="'+t.id+'">'+esc(t.name)+' — '+esc(t.field)+'</option>'}).join('');
+  if(cur&&TEMPLATES.some(function(t){return t.id===cur}))sel.value=cur;
+  renderTemplateHint();
+}
+function renderTemplateHint(){
+  var sel=$('tplSel'),hint=$('tplHint');if(!sel||!hint)return;
+  var t=TEMPLATES.find(function(x){return x.id===sel.value});if(!t){hint.textContent='';return}
+  var match=t.field===gv('pField');
+  hint.textContent=t.desc+' • '+(match?'يطابق مادة الفيديو الحالية ('+t.field+').':'مادته: '+t.field+' — عند التطبيق ستتغيّر مادة الفيديو إليها.')+' تُبنى المشاهد لفئة: '+gv('pCat')+'.';
+}
+function askApplyTemplate(){
+  var t=TEMPLATES.find(function(x){return x.id===($('tplSel')&&$('tplSel').value)});if(!t)return;
+  $('modalRoot').innerHTML='<div class="modal"><div class="box"><h3>تطبيق قالب «'+esc(t.name)+'»</h3>'+
+  '<p>سيملأ القالب بطاقة «السيناريو» ويستبدل مشاهدك الحالية ('+state.scenes.length+' مشاهد) ببنية «'+esc(t.name)+'» الجاهزة ('+t.build(tplCtx()).length+' مشاهد) لفئة '+esc(gv('pCat'))+'، مع عبارتي الافتتاح والختام من حزمة هويتك. مشاهدك الحالية تُحفظ أولاً في «سجل النسخ السابقة» فتستطيع استعادتها متى شئت. هل تريد المتابعة؟</p>'+
+  '<div class="row"><button class="btn" onclick="applyTemplate()">نعم، طبّق القالب</button><button class="btn ghost" onclick="closeModal()">إلغاء</button></div></div></div>';
+}
+function applyTemplate(){
+  var t=TEMPLATES.find(function(x){return x.id===($('tplSel')&&$('tplSel').value)});if(!t)return;
+  closeModal();
+  saveAiUndo('قبل تطبيق قالب: '+t.name);
+  var scenes=t.build(tplCtx());
+  state.scenes=scenes;state.sceneIdx=0;
+  setV('pScript',scenes.map(function(s,i){return 'المشهد '+(i+1)+' — '+s.title+':\n'+s.text}).join('\n\n'));
+  if(t.field)setV('pField',t.field);
+  renderScenes();syncSceneUI();saveNow(true);refreshAiUI();renderPipeline();
+  toast('طُبّق قالب «'+t.name+'» — عدّل النصوص بين القوسين بمحتوى درسك');
+}
+
+/* ================= حزمة النشر (Phase 1) ================= */
+function fmtClock(sec){sec=Math.max(0,Math.round(sec));var m=Math.floor(sec/60),s=sec%60;return (m<10?'0':'')+m+':'+(s<10?'0':'')+s}
+function packData(){
+  var title=gv('pTitle')||'فيديو تعليمي',field=gv('pField'),cat=gv('pCat');
+  var total=state.scenes.reduce(function(a,x){return a+x.dur},0);
+  var d=collectIdentity();
+  var who=(d.name||'غلوج يوسف')+(d.role?' — '+d.role:'');
+  var tags=['#تعليم_ابتدائي','#الطور_الابتدائي','#'+field.replace(/\s+/g,'_'),'#'+cat.replace(/\s+/g,'_'),'#أنيميشن_تعليمي','#دروس_مصورة','#المدرسة_الجزائرية'];
+  var t=0,chapters=state.scenes.map(function(s,i){var line=fmtClock(t)+' '+s.title;t+=s.dur;return line});
+  var fullTitle=title+' | '+field+' — '+cat;
+  var desc='فيديو أنيميشن تعليمي: '+title+'\nالمادة: '+field+' • الفئة: '+cat+'\nعدد المشاهد: '+state.scenes.length+' • المدة: '+total+' ثانية\nمن إعداد '+who+(d.school?'\n'+d.school:'');
+  var fb=(d.open?d.open+'\n':'')+'جديدنا اليوم: '+fullTitle+'\n'+desc+'\nشاهدوا الفيديو كاملاً وشاركوه مع من يهمّه الدرس.\n'+tags.join(' ');
+  var yt=fullTitle+'\n\n'+desc+'\n\nمحاور الفيديو:\n'+chapters.join('\n')+'\n\n'+tags.join(' ')+'\n\nمن إعداد '+who;
+  var words=title.split(/\s+/).filter(Boolean);
+  var short=words.slice(0,4).join(' ');
+  var thumb='النص المقترح للصورة المصغّرة: «'+short+'»\nبخط Cairo عريض وكبير بلون التوهج '+(d.color1||'#e8b84b')+' على خلفية النمط البصري للفيديو، مع وجه شخصية مبتسمة أو عنصر كبير من الدرس (كسر، كتاب، أداة التجربة…) وعدد قليل من الكلمات (3–4 كلمات كحد أقصى).';
+  return {title:fullTitle,desc:desc,tags:tags.join(' '),fb:fb,yt:yt,thumb:thumb};
+}
+function renderPublishPack(announce){
+  var box=$('packBody');if(!box)return;
+  var p=packData();
+  function row(id,label,val,rows){
+    return '<div class="field"><label for="'+id+'">'+label+'</label><textarea class="pack-out" id="'+id+'" rows="'+rows+'" readonly>'+esc(val)+'</textarea>'+
+    '<div class="row" style="margin-top:.35rem"><button class="btn ghost" onclick="copyText(document.getElementById(\''+id+'\').value,\'تم نسخ: '+label+'\')">نسخ — '+label+'</button></div></div>';
+  }
+  box.innerHTML=row('pkTitle','العنوان الجذاب',p.title,2)+row('pkDesc','وصف الفيديو',p.desc,4)+row('pkTags','الوسوم (هاشتاغات)',p.tags,2)+
+  row('pkFb','نص منشور فيسبوك',p.fb,6)+row('pkYt','نص وصف يوتيوب (مع محاور بزمن كل مشهد)',p.yt,8)+row('pkThumb','اقتراح نص الصورة المصغّرة',p.thumb,4);
+  if(announce)toast('تم توليد حزمة النشر من فيديوك الحالي — انسخ ما تشاء بضغطة واحدة');
+}
+
 /* ================= Dashboard & members ================= */
 function renderDash(){
   $('statProjects').textContent=state.projects.length;
@@ -1675,7 +1967,7 @@ function renderAccInfo(){
   var u=state.user;if(!u)return;
   $('accInfo').innerHTML='<p><b>'+esc(u.name)+'</b><br><span class="muted small">'+esc(u.role)+(u.admin?' — المشرف':'')+'<br>'+esc(u.school||'')+'</span></p>';
 }
-function renderAll(){renderSkills();renderGH();renderAddons();renderProjects();renderDash();renderAccInfo();refreshAiUI();
+function renderAll(){renderSkills();renderGH();renderAddons();renderProjects();renderDash();renderAccInfo();refreshAiUI();renderTemplates();renderPipeline();
   var sel=$('pSkill');sel.innerHTML=SKILLS.map(function(s){return '<option value="'+s.id+'">'+esc(s.name)+' — '+esc(s.ar)+'</option>'}).join('');
   sel.value=state.pendingSkill||'handdraw';onSkillChange();renderScenes();renderTimeline();
 }
