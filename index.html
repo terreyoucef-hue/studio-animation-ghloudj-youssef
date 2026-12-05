@@ -6,6 +6,12 @@
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
 <title>استوديو الأنيميشن التعليمي – غلوج يوسف</title>
+    <meta name="description" content="أنشئ فيديوهات أنيميشن تعليمية للطور الابتدائي من هاتفك — استوديو مجاني بلا حساب للأستاذ غلوج يوسف." />
+    <meta property="og:title" content="استوديو الأنيميشن التعليمي – غلوج يوسف" />
+    <meta property="og:description" content="أنشئ فيديوهات أنيميشن تعليمية للطور الابتدائي من هاتفك — استوديو مجاني بلا حساب للأستاذ غلوج يوسف." />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ar_DZ" />
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "استوديو الأنيميشن التعليمي – غلوج يوسف", "description": "أنشئ فيديوهات أنيميشن تعليمية للطور الابتدائي من هاتفك — استوديو مجاني بلا حساب للأستاذ غلوج يوسف.", "inLanguage": "ar", "applicationCategory": "EducationalApplication", "operatingSystem": "Web", "author": {"@type": "Person", "name": "الأستاذ غلوج يوسف"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
@@ -166,7 +172,7 @@ footer.sig b{color:var(--gold)}
   background:
    radial-gradient(420px 300px at 82% 18%, rgba(232,184,75,.28), transparent 62%),
    radial-gradient(460px 340px at 12% 88%, rgba(46,196,182,.22), transparent 62%),
-   radial-gradient(380px 300px at 55% 112%, rgba(139,127,212,.20), transparent 62%);
+   radial-gradient(380px 300px at 55% 112%, rgba(232,184,75,.20), transparent 62%);
   animation:heroDrift 16s ease-in-out infinite alternate}
 @keyframes heroDrift{from{transform:translate3d(-2%,-1%,0) scale(1)}to{transform:translate3d(2%,2%,0) scale(1.06)}}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
@@ -248,7 +254,18 @@ svg.chart{width:100%;height:auto;display:block}
   .hamb{display:inline-flex}
   .bar-row .nm{width:105px}
 }
-</style>
+
+/* ===== مجموعة A: انتقالات وعناصر واجهة أصلية + حماية الهاتف ===== */
+body{overflow-x:hidden}
+img,svg,canvas,video{max-width:100%}
+.btn{transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease}
+.btn:hover:not(:disabled){transform:translateY(-1px)}
+.card{transition:transform .2s ease,box-shadow .2s ease}
+.card:hover{transform:translateY(-2px)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#kbAnswer{white-space:pre-wrap}
+#imgEditCanvas{max-width:100%}
+    </style>
 </head>
 <body>
 
@@ -279,7 +296,7 @@ svg.chart{width:100%;height:auto;display:block}
         <button type="button" class="pwd-eye" onclick="togglePwd('liPwd',this)" aria-label="إظهار كلمة المرور">إظهار</button></div>
       </div>
       <button class="btn block" type="submit">دخول الاستوديو</button>
-      <p class="small muted" style="margin-top:.6rem">ليس لديك حساب؟ أنشئه من تبويب «حساب جديد» — أول حساب يُنشأ على هذا الجهاز يصبح حساب المشرف، ولا يظهر قسم «المشاركون» إلا له.</p>
+      <p class="small muted" style="margin-top:.6rem">ليس لديك حساب؟ أنشئه من تبويب «حساب جديد» — أول حساب يُنشأ على هذا الجهاز يصبح حساب الإدارة، ولا يظهر قسم «المشاركون» إلا له.</p>
     </form>
 
     <!-- Register -->
@@ -288,7 +305,7 @@ svg.chart{width:100%;height:auto;display:block}
       <div class="field"><label for="rgId">اسم مستخدم أو بريد أو هاتف (للدخول به)</label><input id="rgId" placeholder="معرّف الدخول الجديد" required></div>
       <div class="field"><label for="rgRole">الصفة</label>
         <select id="rgRole">
-          <option>أستاذ(ة) التعليم الابتدائي</option><option>ناظر / مشرف</option><option>مدير مؤسسة</option>
+          <option>أستاذ(ة) التعليم الابتدائي</option><option>ناظر</option><option>مدير مؤسسة</option>
           <option>مفتش تربوي</option><option>أستاذ(ة) طور آخر</option><option>وليّ تلميذ</option><option>مهتم بالأنيميشن التعليمي</option>
         </select></div>
       <div class="field"><label for="rgSchool">المؤسسة (اختياري)</label><input id="rgSchool" placeholder="مثال: مدرسة 08 ماي 45 أولاد رشاش"></div>
@@ -304,7 +321,7 @@ svg.chart{width:100%;height:auto;display:block}
 
     <div class="divider">أو</div>
     <button class="btn ghost block" onclick="enterGuest()">الدخول كزائر — تصفّح مكتبة المهارات فقط</button>
-    <p class="small muted" style="text-align:center;margin-top:.9rem">الزائر يطّلع على المهارات التسع وبرومبتاتها، أما الأعضاء فيصلون إلى منشئ الفيديو والمشاريع والإضافات، وقسم «المشاركون» خاص بالمشرف وحده.</p>
+    <p class="small muted" style="text-align:center;margin-top:.9rem">الزائر يطّلع على المهارات التسع وبرومبتاتها، أما الأعضاء فيصلون إلى منشئ الفيديو والمشاريع والإضافات، وقسم «المشاركون» خاص بإدارة المنصة وحدها.</p>
   </div>
 </section>
 
@@ -388,7 +405,7 @@ svg.chart{width:100%;height:auto;display:block}
         </div>
       </div>
       <div class="card" style="margin-top:1rem" data-reveal>
-        <h3>توصية المشرف حسب مجالك</h3>
+        <h3>توصية الإدارة حسب مجالك</h3>
         <div class="row" id="recoRow"></div>
       </div>
     </div>
@@ -683,7 +700,7 @@ svg.chart{width:100%;height:auto;display:block}
     <!-- ===== Members (admin) ===== -->
     <div class="page" id="page-members">
       <h2 style="font-size:1.5rem">المشاركون</h2>
-      <p class="muted">الحسابات المسجّلة على هذا الجهاز — محفوظة تلقائياً وتُستعاد عند إعادة الفتح دون إعادة تسجيل. الإدارة سرية للمشرف وحده.</p>
+      <p class="muted">الحسابات المسجّلة على هذا الجهاز — محفوظة تلقائياً وتُستعاد عند إعادة الفتح دون إعادة تسجيل. الإدارة سرية ولا تظهر إلا لإدارة المنصة.</p>
       <div class="card" style="overflow-x:auto" data-reveal>
         <table><thead><tr><th>الاسم</th><th>معرّف الدخول</th><th>الصفة</th><th>المؤسسة</th><th>الدور</th><th></th></tr></thead>
         <tbody id="membersBody"></tbody></table>
@@ -785,7 +802,9 @@ svg.chart{width:100%;height:auto;display:block}
       </div>
     </div>
 
-    <footer class="sig">من إعداد <b>الأستاذ غلوج يوسف</b> — ناظر التعليم الابتدائي — مدرسة 08 ماي 45 أولاد رشاش، ولاية خنشلة — جميع الحقوق محفوظة 2026</footer>
+    <footer class="sig">من إعداد <b>الأستاذ غلوج يوسف</b> — ناظر التعليم الابتدائي — مدرسة 08 ماي 45 أولاد رشاش، ولاية خنشلة — جميع الحقوق محفوظة 2026<br />
+        <span>من إعداد الأستاذ غلوج يوسف ناظر التعليم الابتدائي مدرسة 08 ماي 45 أولاد رشاش ولاية خنشلة جميع الحقوق محفوظة 2026</span>
+      </footer>
   </div>
 </section>
 
@@ -1004,7 +1023,7 @@ function doRegister(e){
   var isAdmin=!state.adminClaimed;
   var u={name:name,id:id,pwd:hashish(pwd),role:$('rgRole').value,school:$('rgSchool').value.trim(),admin:isAdmin};
   state.users.push(u); if(isAdmin)state.adminClaimed=true;
-  enterApp(u); toast(isAdmin?'مرحباً بك — حسابك هو حساب المشرف على هذا الجهاز':'تم إنشاء حسابك، مرحباً بك في الاستوديو');
+  enterApp(u); toast(isAdmin?'مرحباً بك — حسابك هو حساب إدارة المنصة على هذا الجهاز':'تم إنشاء حسابك، مرحباً بك في الاستوديو');
   return false;
 }
 function doLogin(e){
@@ -1021,7 +1040,7 @@ function enterGuest(){enterApp({name:'زائر',id:'guest',role:'زائر — ت
 function enterApp(u){
   state.user=u;
   $('authView').classList.add('hidden');$('appView').classList.remove('hidden');
-  $('userName').textContent=u.name;$('userRole').textContent=u.role+(u.admin?' — المشرف':'');
+  $('userName').textContent=u.name;$('userRole').textContent=u.role+(u.admin?' — الإدارة':'');
   $('userAv').textContent=u.name.trim().charAt(0)||'ض';
   document.querySelectorAll('.member-only').forEach(function(el){el.classList.toggle('hidden',!!u.guest)});
   document.querySelectorAll('.admin-only').forEach(function(el){el.classList.toggle('hidden',!u.admin)});
@@ -1042,7 +1061,7 @@ function changePwd(){
 /* ================= Navigation ================= */
 function go(p){
   if(state.user&&state.user.guest&&(p==='studio'||p==='projects'||p==='addons'||p==='follow')){toast('هذه الصفحة للأعضاء — أنشئ حساباً مجانياً للوصول إليها');p='skills'}
-  if(p==='members'&&!(state.user&&state.user.admin)){toast('قسم المشاركين خاص بالمشرف');return}
+  if(p==='members'&&!(state.user&&state.user.admin)){toast('قسم المشاركين خاص بإدارة المنصة');return}
   if(state.page&&state.page!==p)state.history.push(state.page);
   state.page=p;
   document.querySelectorAll('.page').forEach(function(el){el.classList.remove('on')});
@@ -2663,14 +2682,14 @@ function renderDash(){
 }
 function renderMembers(){
   $('membersBody').innerHTML=state.users.map(function(u,i){
-    return '<tr><td><b>'+esc(u.name)+'</b></td><td dir="ltr" style="text-align:left">'+esc(u.id)+'</td><td>'+esc(u.role)+'</td><td>'+esc(u.school||'—')+'</td><td>'+(u.admin?'<span class="tag gold">المشرف</span>':'عضو')+'</td>'+
+    return '<tr><td><b>'+esc(u.name)+'</b></td><td dir="ltr" style="text-align:left">'+esc(u.id)+'</td><td>'+esc(u.role)+'</td><td>'+esc(u.school||'—')+'</td><td>'+(u.admin?'<span class="tag gold">الإدارة</span>':'عضو')+'</td>'+
     '<td>'+(u.admin?'':'<button class="btn ghost" onclick="delMember('+i+')">حذف</button>')+'</td></tr>';
   }).join('')||'<tr><td colspan="6" class="muted">لا مشاركون بعد.</td></tr>';
 }
 function delMember(i){var u=state.users[i];if(u.admin)return;state.users.splice(i,1);renderMembers();saveNow(true);toast('تم حذف العضو')}
 function renderAccInfo(){
   var u=state.user;if(!u)return;
-  $('accInfo').innerHTML='<p><b>'+esc(u.name)+'</b><br><span class="muted small">'+esc(u.role)+(u.admin?' — المشرف':'')+'<br>'+esc(u.school||'')+'</span></p>';
+  $('accInfo').innerHTML='<p><b>'+esc(u.name)+'</b><br><span class="muted small">'+esc(u.role)+(u.admin?' — الإدارة':'')+'<br>'+esc(u.school||'')+'</span></p>';
 }
 function renderAll(){renderSkills();renderGH();renderAddons();renderProjects();renderDash();renderAccInfo();refreshAiUI();renderTemplates();renderPipeline();
   var sel=$('pSkill');sel.innerHTML=SKILLS.map(function(s){return '<option value="'+s.id+'">'+esc(s.name)+' — '+esc(s.ar)+'</option>'}).join('');
